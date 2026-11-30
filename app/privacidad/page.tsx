@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { negocio, direccionCompleta } from "@/lib/negocio";
 import { PaginaLegal, Seccion, Lista, enlaceLegal } from "@/components/PaginaLegal";
-import { analiticaActiva, FECHA_ANALITICA } from "@/lib/analitica";
+import { analiticaActiva } from "@/lib/analitica";
 
 // Política de privacidad (21/09/2026).
 //
@@ -36,7 +36,8 @@ export const metadata = {
 // manada, proveedor de correo identificado). Si se publica otro día, poner esa fecha.
 // 28/10/2026: medición de visitas sin cookies (Cloudflare Web Analytics). La
 // vigencia y los párrafos cambian solos al activarla en lib/analitica.ts.
-const VIGENCIA = analiticaActiva ? FECHA_ANALITICA : "16 de octubre de 2026";
+// 30/11/2026: pago con tarjeta por link de Greenpay (observación del BNCR).
+const VIGENCIA = "1 de diciembre de 2026";
 
 export default function PrivacidadPage() {
   const direccion = direccionCompleta();
@@ -48,6 +49,11 @@ export default function PrivacidadPage() {
         En AllPetcr.com pedimos solo los datos que necesitamos para venderte y entregarte tus productos. No los
         vendemos ni los usamos para publicidad de terceros. Esta política cumple con la Ley 8968 de
         Protección de la Persona frente al Tratamiento de sus Datos Personales.
+      </p>
+      <p>
+        <strong>AllPetcr.com no almacena información de tarjetas de crédito o débito.</strong> Los pagos con
+        tarjeta se hacen en la página del procesador de pagos (Greenpay
+        {enLinea ? ` o el ${pago.banco}` : ""}), que es quien recibe esos datos.
       </p>
 
       <Seccion id="responsable" titulo="1. Quién es responsable de tus datos">
@@ -73,6 +79,13 @@ export default function PrivacidadPage() {
               ? "Si pagás en el sitio, también te pedimos un correo para enviarte el comprobante."
               : "Estos datos viajan en el mensaje de WhatsApp que vos enviás."}
           </li>
+          {!enLinea && (
+            <li>
+              <strong>Al pagar con tarjeta por link de pago:</strong> los datos de tu tarjeta los escribís en
+              la página de Greenpay; nosotros no los vemos ni los guardamos. De Greenpay solo recibimos si el
+              pago se aprobó, el monto y la fecha. Para enviarte el link usamos tu WhatsApp o tu correo.
+            </li>
+          )}
           {enLinea && (
             <li>
               <strong>Al pagar con tarjeta:</strong> los datos de tu tarjeta los escribís en la página del{" "}
@@ -99,7 +112,9 @@ export default function PrivacidadPage() {
             foto), lo usamos para conocerla y recomendarte productos que le sirvan. La foto se guarda
             privada, sin la ubicación ni los demás datos que la cámara esconde en el archivo, y no la
             publicamos sin pedirte permiso. Solo te mandamos promociones si marcaste la
-            casilla para recibirlas, y podés pedir que dejemos de hacerlo cuando quieras.
+            casilla para recibirlas, y podés pedir que dejemos de hacerlo cuando quieras. Los mensajes que
+            necesitamos para atender tu compra (confirmación, link de pago, entrega y comprobante) no son
+            publicidad y no dependen de esa casilla.
           </li>
           <li>
             <strong>Comprobante de compra:</strong> si pedís factura a tu nombre, necesitamos los datos
@@ -154,6 +169,10 @@ export default function PrivacidadPage() {
             <strong>DigitalOcean:</strong> la empresa donde están alojados el sitio y nuestro sistema de
             ventas. Sus servidores están en Estados Unidos, así que tus datos se guardan allá, con acceso
             restringido.
+          </li>
+          <li>
+            <strong>Greenpay:</strong> procesa los pagos con tarjeta por link de pago y recibe los datos
+            de la tarjeta que escribís en su página, bajo sus propias reglas de seguridad y confidencialidad.
           </li>
           {enLinea && (
             <li>

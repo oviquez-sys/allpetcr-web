@@ -653,8 +653,8 @@ export default function CheckoutCliente({
             {verificando ? "Verificando precios y existencias…" : "Verificar y preparar pedido"}
           </button>
           <p className="mt-3 text-[12.5px] font-light text-navy-400">
-            No se cobra nada en línea. Confirmamos existencias y total antes de
-            preparar el pedido.
+            Este paso no cobra nada. Confirmamos existencias y total por WhatsApp; si pagás
+            con tarjeta, te enviamos un link de pago seguro de Greenpay.
           </p>
           </fieldset>
           <p role="alert" className="mt-4 text-sm text-red-700">{errorPedido}</p>

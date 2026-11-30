@@ -80,8 +80,9 @@ export default async function EntregasPage() {
       <li>Completá tus datos y verificá los precios y existencias.</li>
       <li>Revisá el mensaje preparado y envialo por WhatsApp.</li>
       <li>Coordiná con la tienda la entrega, el total y el medio de pago.</li>
+      <li>Si pagás con tarjeta, te enviamos un link de pago seguro de Greenpay por el total que aceptaste.</li>
     </ol>
-    <p className="mt-5">La web no cobra ni reserva productos al preparar el mensaje.</p>
+    <p className="mt-5">La web no cobra ni reserva productos al preparar el mensaje. AllPetcr.com no almacena datos de tarjetas.</p>
     {campana?.activa && (
       <p className="mt-3">
         Si participás en el <Link href="/navidad" className="underline underline-offset-2">sorteo de Navidad</Link>,

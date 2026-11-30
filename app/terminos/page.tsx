@@ -22,6 +22,10 @@ import { PaginaLegal, Seccion, Lista, enlaceLegal } from "@/components/PaginaLeg
 //   desglose), 189-191 (resumen, aceptación expresa, comprobante), 192
 //   (seguridad de pago), 194 (plazo de entrega; si no se informa son 24 h),
 //   195 (reclamos), 196 (reseñas).
+// 30/11/2026: observaciones del BNCR al pedir el link de pago de Greenpay:
+// sección propia de cancelación (con plazo), un solo lugar para la devolución
+// del dinero (misma tarjeta, nunca otra), garantía con plazos y productos, y
+// "no almacenamos datos de tarjetas" dicho sin rodeos.
 // Borrador para revisión de un abogado; no reemplaza asesoría legal.
 export const metadata = {
   title: "Términos y condiciones",
@@ -32,7 +36,7 @@ export const metadata = {
 
 // 16/10/2026: auditoría de prelanzamiento (envío y total final por WhatsApp,
 // beneficio de La manada, plazo mínimo de garantía). Si se publica otro día, poner esa fecha.
-const VIGENCIA = "5 de noviembre de 2026";
+const VIGENCIA = "1 de diciembre de 2026";
 
 export default function TerminosPage() {
   const direccion = direccionCompleta();
@@ -137,7 +141,8 @@ export default function TerminosPage() {
           <p>
             La compra queda hecha cuando te respondemos por WhatsApp con las existencias, el total, el plazo y
             la forma de entrega y el medio de pago, y vos lo aceptás. Si algún producto ya no está disponible,
-            te lo decimos y podés cambiarlo, quitarlo o cancelar el pedido.
+            te lo decimos y podés cambiarlo, quitarlo o cancelar el pedido. Si elegís pagar con tarjeta, en ese
+            mismo momento te enviamos el link de pago por el total que aceptaste.
           </p>
         </Seccion>
       )}
@@ -172,9 +177,27 @@ export default function TerminosPage() {
       ) : (
         <Seccion id="pago" titulo="6. Pago y comprobante">
           <p>
-            El sitio no cobra en línea: no te vamos a pedir datos de tarjeta en esta página. El pago se hace por
-            el medio que acordemos al confirmar el pedido: efectivo, tarjeta o SINPE Móvil. Con cada compra te
-            entregamos el comprobante que exige la ley.
+            Este sitio no cobra ni te pide datos de tarjeta. El pago se hace después de que aceptás el resumen
+            de tu compra, por el medio que escojas:
+          </p>
+          <Lista>
+            <li>
+              <strong>Tarjeta de débito o crédito, a distancia:</strong> te enviamos por WhatsApp o por correo
+              un <strong>link de pago</strong> por el monto exacto que aceptaste. El pago lo procesa Greenpay, en su
+              propia página segura y certificada: ahí, y solo ahí, escribís los datos de tu tarjeta.
+            </li>
+            <li>
+              <strong>AllPetcr.com no recibe ni almacena información de tarjetas de crédito o débito.</strong>{" "}
+              Solo recibimos la confirmación de que el pago se aprobó, con el monto y la fecha.
+            </li>
+            <li>
+              <strong>SINPE Móvil o efectivo</strong>, según lo que acordemos al confirmar. Si retirás en la
+              tienda, ahí también podés pagar con tarjeta.
+            </li>
+          </Lista>
+          <p>
+            Con cada compra te entregamos el comprobante electrónico que exige la ley, al correo que nos
+            indiqués.
           </p>
         </Seccion>
       )}
@@ -192,7 +215,7 @@ export default function TerminosPage() {
           </li>
           <li>
             Si no cumplimos el plazo de entrega que aceptaste, podés cancelar la compra y te devolvemos todo lo
-            que pagaste, sin ninguna deducción.
+            que pagaste, sin ninguna deducción (ver «Devolución del dinero»).
           </li>
           <li>
             Si la entrega no se puede hacer porque la dirección está incompleta o no hay nadie para recibir,
@@ -205,7 +228,29 @@ export default function TerminosPage() {
         </Lista>
       </Seccion>
 
-      <Seccion id="retracto" titulo="8. Derecho de retracto (compras por el sitio o WhatsApp)">
+      <Seccion id="cancelacion" titulo="8. Cancelación de un pedido">
+        <Lista>
+          <li>
+            <strong>Antes de pagar:</strong> podés cancelar en cualquier momento, sin costo, con solo avisarnos
+            o no pagar el link. Mientras no pagués no hay compra.
+          </li>
+          <li>
+            <strong>Después de pagar:</strong> podés cancelar sin costo y sin dar explicaciones{" "}
+            <strong>hasta que el pedido salga a entrega o te avisemos que está listo para retirar</strong>.
+            Te devolvemos el 100 % de lo que pagaste.
+          </li>
+          <li>
+            <strong>Si el pedido ya salió o ya lo recibiste:</strong> aplica el derecho de retracto de la
+            sección siguiente.
+          </li>
+          <li>
+            Para cancelar, escribinos por WhatsApp al {negocio.telefonoVisible} o al correo {negocio.correo},
+            con tu número de pedido o tu nombre. Te confirmamos la cancelación por el mismo medio.
+          </li>
+        </Lista>
+      </Seccion>
+
+      <Seccion id="retracto" titulo="9. Derecho de retracto (compras por el sitio o WhatsApp)">
         <p>
           Si compraste por este sitio o por WhatsApp, podés arrepentirte de la compra dentro de los{" "}
           <strong>ocho (8) días hábiles</strong> siguientes a la entrega, sin tener que dar explicaciones y sin
@@ -228,8 +273,8 @@ export default function TerminosPage() {
           <li>
             <strong>Tu dinero:</strong> te devolvemos todo lo que pagaste, incluido el envío original, en un
             plazo máximo de <strong>ocho (8) días naturales</strong> contados desde que recibimos el producto
-            (o desde tu aviso, si todavía no te lo habíamos entregado). La devolución se hace por el mismo medio
-            con que pagaste.
+            (o desde tu aviso, si todavía no te lo habíamos entregado), como se explica en «Devolución del
+            dinero».
           </li>
         </Lista>
         <p>
@@ -240,18 +285,48 @@ export default function TerminosPage() {
         </p>
       </Seccion>
 
-      <Seccion id="cambios-garantia" titulo="9. Cambios y garantía">
+      <Seccion id="devolucion-dinero" titulo="10. Devolución del dinero">
+        <p>
+          Esta sección aplica a toda devolución de dinero: cancelación, retracto, garantía, producto no
+          disponible, error de precio o entrega fuera de plazo.
+        </p>
+        <Lista>
+          <li>
+            Si pagaste con tarjeta de débito o crédito, el reintegro se hace{" "}
+            <strong>a la misma tarjeta con la que pagaste</strong>, por medio del procedimiento del procesador
+            de pagos. <strong>No se hace a otra tarjeta, ni en efectivo, ni por transferencia.</strong>
+          </li>
+          <li>Si pagaste por SINPE Móvil, te lo devolvemos al mismo número; si pagaste en efectivo, en la tienda.</li>
+          <li>
+            Gestionamos el reintegro a más tardar en <strong>ocho (8) días naturales</strong> desde que se
+            aceptó la cancelación o recibimos el producto devuelto.
+          </li>
+          <li>
+            Cuánto tarda en verse el dinero en tu estado de cuenta depende de los procesos del procesador de
+            pagos y del banco que emitió tu tarjeta. Te avisamos por WhatsApp o correo cuando lo hayamos
+            tramitado, para que podás darle seguimiento.
+          </li>
+        </Lista>
+      </Seccion>
+
+      <Seccion id="cambios-garantia" titulo="11. Cambios y garantía">
         <p>
           Además del retracto, podés pedir un cambio según lo que explicamos en{" "}
           <Link href="/devoluciones" className={enlaceLegal}>Cambios y devoluciones</Link>.
         </p>
         <p>
-          <strong>Garantía:</strong> todos los productos tienen la garantía que establece la Ley 7472. Si un
+          <strong>Garantía:</strong> todos los productos que vendemos, sin excepción, tienen la garantía que
+          establece la Ley 7472. Si un
           producto sale defectuoso, llegó dañado o no es el que compraste, lo cambiamos por otro igual, te damos
           otro de valor equivalente o te devolvemos el dinero, según prefieras y según haya existencias. En
           estos casos, el transporte corre por nuestra cuenta. La garantía legal tiene un plazo mínimo de
           treinta (30) días hábiles desde la entrega; si ofrecemos un plazo mayor, ese plazo prevalece. Estas
           condiciones no reducen los derechos que te reconoce la legislación de Costa Rica.
+        </p>
+        <p>
+          En alimentos, premios, arena y productos de higiene, la garantía cubre el producto que llegó vencido,
+          con el empaque dañado o en mal estado. Avisanos dentro de ese plazo de 30 días hábiles y antes de la
+          fecha de vencimiento impresa, con el empaque y una foto.
         </p>
         <p>
           Los aparatos (fuentes de agua, comederos automáticos, lámparas y juguetes eléctricos o de batería)
@@ -262,7 +337,7 @@ export default function TerminosPage() {
         </p>
       </Seccion>
 
-      <Seccion id="reclamos" titulo="10. Consultas y reclamos">
+      <Seccion id="reclamos" titulo="12. Consultas y reclamos">
         <p>
           Si algo no salió bien, escribinos al correo {negocio.correo} o por WhatsApp al{" "}
           {negocio.telefonoVisible}. Es gratis. Te respondemos a más tardar en{" "}
@@ -281,7 +356,7 @@ export default function TerminosPage() {
         )}
       </Seccion>
 
-      <Seccion id="uso" titulo="11. Uso de los productos">
+      <Seccion id="uso" titulo="13. Uso de los productos">
         <p>
           Elegí la talla y el tipo de producto de acuerdo con el tamaño y la edad de tu mascota, y seguí las
           indicaciones del empaque. Los juguetes no son indestructibles: supervisá a tu mascota mientras juega y
@@ -289,28 +364,29 @@ export default function TerminosPage() {
         </p>
       </Seccion>
 
-      <Seccion id="propiedad" titulo="12. Contenido del sitio">
+      <Seccion id="propiedad" titulo="14. Contenido del sitio">
         <p>
           Los textos, fotos, logotipo y diseño de este sitio pertenecen a AllPetcr.com o a sus proveedores. No se
           pueden copiar ni usar con fines comerciales sin autorización.
         </p>
       </Seccion>
 
-      <Seccion id="datos" titulo="13. Tus datos">
+      <Seccion id="datos" titulo="15. Tus datos">
         <p>
           Cómo usamos y protegemos tus datos personales está explicado en la{" "}
-          <Link href="/privacidad" className={enlaceLegal}>Política de privacidad</Link>.
+          <Link href="/privacidad" className={enlaceLegal}>Política de privacidad</Link>. AllPetcr.com no
+          almacena información de tarjetas de crédito o débito.
         </p>
       </Seccion>
 
-      <Seccion id="cambios-terminos" titulo="14. Cambios a estos términos">
+      <Seccion id="cambios-terminos" titulo="16. Cambios a estos términos">
         <p>
           Podemos actualizar estos términos. La fecha de vigencia de arriba indica la versión actual. Un cambio
           nunca afecta una compra que ya hiciste.
         </p>
       </Seccion>
 
-      <Seccion id="ley" titulo="15. Ley aplicable">
+      <Seccion id="ley" titulo="17. Ley aplicable">
         <p>
           Estos términos se rigen por las leyes de la República de Costa Rica, en especial la Ley 7472 de
           Promoción de la Competencia y Defensa Efectiva del Consumidor y su reglamento. La compra se considera
