@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { negocio } from "@/lib/negocio";
 
 interface Mascota {
   nombre: string;
@@ -57,9 +58,10 @@ function listaDeNombres(nombres: string[]) {
 /**
  * `conSorteo` (17/11/2026, decisión de Oscar): durante la Navidad AllPet 2026,
  * registrar al menos una mascota con nombre, especie y edad aproximada da 1
- * número extra para el sorteo, una sola vez por persona. La foto sigue
- * siendo opcional y privada. Lo da el ERP; aquí solo se pide la edad y se
- * muestra lo que el ERP confirmó.
+ * número extra para el sorteo, una sola vez por persona. Desde el 04/12/2026
+ * la foto da OTRO número (también una vez por persona); sigue siendo
+ * opcional y privada. Los da el ERP; aquí solo se pide la edad y se muestra
+ * lo que el ERP confirmó.
  */
 export default function FormularioMascotas({ token, conSorteo = false }: { token: string; conSorteo?: boolean }) {
   const [mascotas, setMascotas] = useState<Mascota[]>([vacia()]);
@@ -67,7 +69,7 @@ export default function FormularioMascotas({ token, conSorteo = false }: { token
   const [cargandoFoto, setCargandoFoto] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [listo, setListo] = useState(false);
-  const [extra, setExtra] = useState<{ numeroExtra: boolean; numeros: number | null } | null>(null);
+  const [extra, setExtra] = useState<{ numeroExtra: boolean; numeroExtraFoto: boolean; numeros: number | null } | null>(null);
 
   const cambiar = (i: number, campo: keyof Mascota, valor: string) =>
     setMascotas((ms) => ms.map((m, j) => (j === i ? { ...m, [campo]: valor } : m)));
@@ -121,7 +123,7 @@ export default function FormularioMascotas({ token, conSorteo = false }: { token
       if (!r.ok) {
         setError(d.error ?? "No pudimos guardarlo. Probá de nuevo.");
       } else {
-        setExtra({ numeroExtra: d.numeroExtra === true, numeros: typeof d.numeros === "number" ? d.numeros : null });
+        setExtra({ numeroExtra: d.numeroExtra === true, numeroExtraFoto: d.numeroExtraFoto === true, numeros: typeof d.numeros === "number" ? d.numeros : null });
         setListo(true);
         // La confirmación es más corta que el formulario: sin esto quedaba
         // a la vista el pie de página y el cliente no veía el «listo».
@@ -153,10 +155,15 @@ export default function FormularioMascotas({ token, conSorteo = false }: { token
           {nombres.length > 1 ? "Gracias por presentárnoslos. Los esperamos en la tienda."
             : "Gracias por presentárnoslo. Lo esperamos en la tienda."}
         </p>
-        {extra?.numeroExtra && (
+        {(extra?.numeroExtra || extra?.numeroExtraFoto) && (
           <p className="mt-5 rounded-lg bg-emerald-50 px-4 py-3 text-[15px] font-medium text-emerald-800">
-            🎄 Sumaste 1 número extra para el sorteo de Navidad
+            🎄 Sumaste {extra.numeroExtra && extra.numeroExtraFoto ? "2 números extra" : "1 número extra"} para el sorteo de Navidad
             {extra.numeros ? `: ya llevás ${extra.numeros}.` : "."}
+          </p>
+        )}
+        {conSorteo && extra?.numeroExtra && !extra.numeroExtraFoto && fotos.length === 0 && (
+          <p className="mt-3 text-[14px] text-navy-400">
+            ¿Te faltó la foto? Mandala por WhatsApp al {negocio.telefonoVisible} y te sumamos el otro número.
           </p>
         )}
         {conSorteo && (
@@ -189,7 +196,7 @@ export default function FormularioMascotas({ token, conSorteo = false }: { token
                 <img src={m.foto} alt={`Foto de ${m.nombre || "tu peludo"}`} className="h-full w-full object-cover" />
               ) : (
                 <span className="px-3 text-[13px] leading-tight text-dorado-700">
-                  {cargandoFoto === i ? "Cargando…" : <>📷<br />Subí su foto</>}
+                  {cargandoFoto === i ? "Cargando…" : conSorteo ? <>📷<br />Subí su foto<br /><strong className="font-semibold">+1 número</strong></> : <>📷<br />Subí su foto</>}
                 </span>
               )}
               <input id={`m${i}-foto`} type="file" accept="image/*" className="sr-only"

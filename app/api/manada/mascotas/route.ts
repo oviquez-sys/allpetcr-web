@@ -27,12 +27,14 @@ export async function POST(request: Request) {
   }
   try {
     // Durante el sorteo de Navidad el ERP dice si esta vez se ganó el número
-    // extra (`numero_extra`) y cuántos números lleva la persona (`numeros`).
-    const r = await erpPost<{ numero_extra?: boolean; numeros?: number } | null>(
+    // extra por los datos (`numero_extra`), el de la foto (`numero_extra_foto`,
+    // 04/12/2026) y cuántos números lleva la persona (`numeros`).
+    const r = await erpPost<{ numero_extra?: boolean; numero_extra_foto?: boolean; numeros?: number } | null>(
       "/api/manada/mascotas/", { token: datos.token, mascotas: datos.mascotas });
     return NextResponse.json({
       ok: true,
       numeroExtra: r?.numero_extra === true,
+      numeroExtraFoto: r?.numero_extra_foto === true,
       numeros: typeof r?.numeros === "number" ? r.numeros : null,
     }, { status: 201 });
   } catch (e) {

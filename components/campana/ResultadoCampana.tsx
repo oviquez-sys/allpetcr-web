@@ -46,9 +46,9 @@ export default function ResultadoCampana({
           vez por persona, con nombre, especie y edad; foto opcional. */}
       {mascotaUrl ? (
         <div className="mt-6 rounded-xl bg-emerald-50 p-5 text-left ring-1 ring-emerald-200">
-          <p className="text-[16px] font-semibold text-emerald-900">🐾 Ganá 1 número extra</p>
+          <p className="text-[16px] font-semibold text-emerald-900">🐾 Ganá hasta 2 números extra</p>
           <p className="mt-1 text-[14.5px] leading-relaxed text-emerald-900/80">
-            Contanos de tu mascota: cómo se llama, qué animal es y su edad. Perros, gatos, conejos, hámsters y demás. Tarda un minuto.
+            Contanos de tu mascota (cómo se llama, qué animal es y su edad) y sumás 1 número. Con su foto, sumás otro. Perros, gatos, conejos, hámsters y demás. Tarda un minuto.
           </p>
           <Link href={mascotaUrl}
             className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-full bg-emerald-700 px-6 text-[15px] font-semibold text-white hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 sm:w-auto">
@@ -56,7 +56,7 @@ export default function ResultadoCampana({
           </Link>
         </div>
       ) : bonoMascota ? (
-        <p className="mt-3 text-[14px] font-medium text-emerald-800">Incluye el número extra por tu mascota. 🐾</p>
+        <p className="mt-3 text-[14px] font-medium text-emerald-800">Incluye los números extra por tu mascota. 🐾</p>
       ) : sinDatos && onOtraPersona ? (
         <p className="mt-4 text-[14px] text-navy-400">
           ¿Te falta registrar a tu mascota para el número extra?{" "}

@@ -40,12 +40,12 @@ export default async function MascotaPage({ searchParams }: { searchParams: Prom
             {conSorteo ? (
               <>
                 <p className="mt-4 rounded-lg bg-emerald-50 px-4 py-3 text-[15px] font-medium text-emerald-800">
-                  🎄 Ganá 1 número extra para el sorteo de Navidad
+                  🎄 Ganá hasta 2 números extra para el sorteo de Navidad
                 </p>
                 <p className="mt-3 text-[15px] font-light leading-relaxed text-navy-400">
                   {estado.nombre ? `${estado.nombre}, d` : "D"}ecinos cómo se llama, qué animal es (perro, gato, conejo, hámster u otro) y su edad
-                  aproximada. Raza, peso y foto son opcionales. Así te avisamos cuando se le esté acabando el
-                  alimento y te saludamos en su cumpleaños.
+                  aproximada: eso te da 1 número. Si además subís su foto, sumás otro. Raza y peso son opcionales.
+                  Así te avisamos cuando se le esté acabando el alimento y te saludamos en su cumpleaños.
                 </p>
               </>
             ) : (
