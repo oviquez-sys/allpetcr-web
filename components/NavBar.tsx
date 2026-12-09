@@ -75,15 +75,31 @@ export default function NavBar({ navegacion, fraseManada = null, ofertas = null,
   // vuelve. Así la barra «Filtrar · Ordenar» del catálogo y el contenido
   // tienen lugar. No se esconde si el buscador tiene el foco o el menú está
   // abierto.
+  //
+  // 09/12/2026 — parpadeo en el celular al registrarse: esconder o mostrar
+  // la fila cambia el alto de la página ~60 px; el navegador corrige el
+  // desplazamiento, eso parecía otro movimiento y la fila volvía a cambiar
+  // (ida y vuelta). Ahora: (1) mientras se escribe en CUALQUIER campo no se
+  // toca (el teclado del celular mueve la página sola); (2) después de cada
+  // cambio se ignoran 400 ms de movimiento; (3) hace falta moverse 30 px.
   const [buscadorOculto, setBuscadorOculto] = useState(false);
   useEffect(() => {
     let ultimo = window.scrollY;
+    let quietoHasta = 0;
+    let oculto = false;
     const alMover = () => {
       const y = window.scrollY;
-      if (Math.abs(y - ultimo) < 10) return;
-      const escribiendo = document.activeElement?.id === "buscar-mov";
-      setBuscadorOculto(!escribiendo && y > ultimo && y > 180);
+      const ahora = performance.now();
+      const el = document.activeElement;
+      const escribiendo = el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement;
+      if (escribiendo || ahora < quietoHasta) { ultimo = y; return; }
+      if (Math.abs(y - ultimo) < 30) return;
+      const ocultar = y > ultimo && y > 180;
       ultimo = y;
+      if (ocultar === oculto) return;
+      oculto = ocultar;
+      quietoHasta = ahora + 400;
+      setBuscadorOculto(ocultar);
     };
     window.addEventListener("scroll", alMover, { passive: true });
     return () => window.removeEventListener("scroll", alMover);

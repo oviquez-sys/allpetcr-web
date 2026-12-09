@@ -10,7 +10,11 @@ import { yaParticipaEnNavegador, type EstadoCampana } from "@/lib/campana";
  * corre la campaña. A quien ya participa le recuerda cómo sumar números.
  */
 export default function AvisoCampanaBarra({ estado }: { estado: Exclude<EstadoCampana, "ninguna"> }) {
-  const [participa, setParticipa] = useState(false);
+  // null = todavía no se leyó la cookie. Antes se mostraba «Ganate una
+  // canasta…» y al instante cambiaba a «Ya estás participando»: ese salto se
+  // veía como un parpadeo arriba en cada página (09/12/2026). Ahora el texto
+  // aparece una sola vez, ya decidido; la franja roja ocupa su lugar igual.
+  const [participa, setParticipa] = useState<boolean | null>(null);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- lectura única de una cookie al montar
   useEffect(() => setParticipa(yaParticipaEnNavegador()), []);
 
@@ -22,6 +26,9 @@ export default function AvisoCampanaBarra({ estado }: { estado: Exclude<EstadoCa
         <span>{estado === "finalizada" ? "El sorteo de Navidad finalizó · Gracias por participar" : "Inscripciones cerradas · Sorteo el 24 de diciembre"}</span>
       </Link>
     );
+  }
+  if (participa === null) {
+    return <span aria-hidden="true" className="invisible">🎄 Ganate una canasta con 15 productos →</span>;
   }
   if (participa) {
     return (
