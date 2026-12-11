@@ -26,6 +26,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import type { Producto } from "./types";
+import { limpiarPreferencia } from "./preferencias";
 
 const CLAVE = "allpet.carrito.v1";
 
@@ -35,6 +36,8 @@ export interface LineaCarrito {
   /** Copia del momento en que se agregó, solo para detectar cambios. */
   nombreGuardado: string;
   precioGuardado: number;
+  /** Color o talla que prefiere el cliente (lib/preferencias.ts, 11/12/2026). */
+  preferencia?: string;
 }
 
 /** Línea ya resuelta contra el catálogo vigente, lista para mostrar. */
@@ -49,13 +52,18 @@ export interface LineaResuelta {
   precioAnterior: number;
   /** Precio vigente × cantidad. 0 si no se puede comprar. */
   subtotal: number;
+  /** Color o talla que prefiere ("" si no escribió nada). */
+  preferencia: string;
 }
 
 interface CarritoContexto {
   lineas: LineaCarrito[];
   /** Total de unidades, para el contador de la cabecera. */
   unidades: number;
-  agregar: (producto: Producto, cantidad?: number) => void;
+  /** `preferencia`: color o talla escrito en la ficha; si viene, reemplaza
+   *  el que tenía la línea. */
+  agregar: (producto: Producto, cantidad?: number, preferencia?: string) => void;
+  cambiarPreferencia: (sku: string, preferencia: string) => void;
   quitar: (sku: string) => void;
   cambiarCantidad: (sku: string, cantidad: number) => void;
   vaciar: () => void;
@@ -88,6 +96,7 @@ function leerAlmacen(): LineaCarrito[] {
         cantidad: Math.min(Math.floor(l.cantidad), MAX_POR_LINEA),
         nombreGuardado: typeof l.nombreGuardado === "string" ? l.nombreGuardado : "",
         precioGuardado: Number.isFinite(l.precioGuardado) ? l.precioGuardado : 0,
+        ...(limpiarPreferencia(l.preferencia) ? { preferencia: limpiarPreferencia(l.preferencia) } : {}),
       }));
   } catch {
     return [];
@@ -174,16 +183,17 @@ export function ProveedorCarrito({ children }: { children: React.ReactNode }) {
     return () => cancelAnimationFrame(id);
   }, []);
 
-  const agregar = useCallback((producto: Producto, cantidad = 1) => {
+  const agregar = useCallback((producto: Producto, cantidad = 1, preferencia?: string) => {
     // Se vende con consulta previa (lib/publicacion.ts): nunca al carrito.
     if (producto.solo_consulta) return;
+    const pref = limpiarPreferencia(preferencia);
     const prev = instantanea();
     const existente = prev.find((l) => l.sku === producto.sku);
     guardar(
       existente
         ? prev.map((l) =>
             l.sku === producto.sku
-              ? { ...l, cantidad: Math.min(l.cantidad + cantidad, MAX_POR_LINEA) }
+              ? { ...l, cantidad: Math.min(l.cantidad + cantidad, MAX_POR_LINEA), ...(pref ? { preferencia: pref } : {}) }
               : l,
           )
         : [
@@ -193,6 +203,7 @@ export function ProveedorCarrito({ children }: { children: React.ReactNode }) {
               cantidad: Math.min(cantidad, MAX_POR_LINEA),
               nombreGuardado: producto.nombre,
               precioGuardado: producto.precio_venta,
+              ...(pref ? { preferencia: pref } : {}),
             },
           ],
     );
@@ -214,6 +225,16 @@ export function ProveedorCarrito({ children }: { children: React.ReactNode }) {
     );
   }, []);
 
+  const cambiarPreferencia = useCallback((sku: string, preferencia: string) => {
+    const pref = limpiarPreferencia(preferencia);
+    guardar(instantanea().map((l) => {
+      if (l.sku !== sku) return l;
+      const { preferencia: _anterior, ...resto } = l;
+      void _anterior;
+      return pref ? { ...resto, preferencia: pref } : resto;
+    }));
+  }, []);
+
   const vaciar = useCallback(() => guardar([]), []);
 
   const contiene = useCallback(
@@ -227,8 +248,8 @@ export function ProveedorCarrito({ children }: { children: React.ReactNode }) {
   );
 
   const valor = useMemo(
-    () => ({ lineas, unidades, agregar, quitar, cambiarCantidad, vaciar, contiene, listo }),
-    [lineas, unidades, agregar, quitar, cambiarCantidad, vaciar, contiene, listo],
+    () => ({ lineas, unidades, agregar, cambiarPreferencia, quitar, cambiarCantidad, vaciar, contiene, listo }),
+    [lineas, unidades, agregar, cambiarPreferencia, quitar, cambiarCantidad, vaciar, contiene, listo],
   );
 
   return <Ctx.Provider value={valor}>{children}</Ctx.Provider>;
@@ -275,6 +296,7 @@ export function resolverCarrito(
       precioCambio,
       precioAnterior: l.precioGuardado,
       subtotal: comprable && producto ? producto.precio_venta * l.cantidad : 0,
+      preferencia: l.preferencia ?? "",
     };
   });
   const total = items.reduce((s, i) => s + i.subtotal, 0);

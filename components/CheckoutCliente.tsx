@@ -16,6 +16,7 @@ import CajaSorteo from "@/components/campana/CajaSorteo";
 import { useBeneficiosCampana } from "@/components/campana/useBeneficiosCampana";
 import { resumirBeneficios, zonasLegibles, type BeneficiosErp } from "@/lib/campana";
 import { clavePedido } from "@/lib/clavePedido";
+import { LEYENDA_PREFERENCIA } from "@/lib/preferencias";
 
 type Entrega = "retiro" | "coordinar";
 
@@ -221,13 +222,20 @@ export default function CheckoutCliente({
         { numero: null, beneficios: null, inscrito: null };
       try {
         const lineasPedido = lineas.map(({ sku, cantidad }) => ({ sku, cantidad }));
+        // Color o talla preferida (11/12/2026): el ERP recibe las líneas por
+        // código, así que la preferencia va en la nota del pedido.
+        const notaPreferencias = lineas.filter((l) => l.preferencia)
+          .map((l) => `${catalogo.find((p) => p.sku === l.sku)?.nombre ?? l.sku} (${l.sku}): ${l.preferencia}`)
+          .join(" · ");
+        const notaConPreferencias = [notaPreferencias && `Preferencias: ${notaPreferencias}`, nota.trim()]
+          .filter(Boolean).join(" | ");
         const datosPedido = {
           nombre, telefono, entrega: entrega === "coordinar" ? "ENV" : "RET", lineas: lineasPedido,
           provincia: entrega === "coordinar" ? direccion.provincia : "",
           canton: entrega === "coordinar" ? direccion.canton : "",
           distrito: entrega === "coordinar" ? direccion.distrito : "",
           senas: entrega === "coordinar" ? direccion.senas : "",
-          nota, origen: leerOrigen(),
+          nota: notaConPreferencias, origen: leerOrigen(),
         };
         const r = await fetch("/api/pedidos/por-confirmar", {
           method: "POST",
@@ -252,6 +260,7 @@ export default function CheckoutCliente({
       setAnotado(anotacion);
       setMensajePreparado(crearTextoPedido(resultado, {
         nombre, telefono, entrega, direccion, nota, codigoManada, origen: leerOrigen(),
+        preferencias: Object.fromEntries(lineas.filter((l) => l.preferencia).map((l) => [l.sku, l.preferencia!])),
         numeroPedido: anotacion.numero ?? undefined,
         sorteo: resumirBeneficios(anotacion.beneficios,
           anotacion.inscrito === "si" || anotacion.inscrito === "ya"),
@@ -670,6 +679,7 @@ export default function CheckoutCliente({
                 <li key={i.sku} className="flex justify-between gap-3 text-sm">
                   <span className="text-navy-400">
                     <span className="text-navy-400">{i.cantidad} ×</span> {i.producto!.nombre}
+                    {i.preferencia && <span className="block text-[12.5px] text-navy-500">Preferencia: {i.preferencia}</span>}
                   </span>
                   <span className="shrink-0 text-navy-500">{formatoColones(i.subtotal)}</span>
                 </li>
@@ -681,6 +691,11 @@ export default function CheckoutCliente({
                 {formatoColones(totalComprable)}
               </span>
             </div>
+            {comprables.some((i) => i.preferencia) && (
+              <p className="mt-4 rounded-lg bg-crema-100 px-3 py-2.5 text-[12.5px] leading-relaxed text-navy-400">
+                {LEYENDA_PREFERENCIA}
+              </p>
+            )}
             <CajaSorteo resumen={resumenSorteo} cargando={cargandoSorteo} mostrarEnvio={entrega === "coordinar"} />
             <p className="mt-3 text-[12.5px] font-light leading-relaxed text-navy-400">
               Este es el subtotal de los productos. Si elegís envío, te confirmamos por WhatsApp la

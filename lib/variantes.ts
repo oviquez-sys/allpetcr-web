@@ -25,11 +25,23 @@ import { normalizar } from "./busqueda";
 
 const TALLA_FINAL = /\s+talla\s+(XXXL|XXL|XL|XXS|XS|S|M|L|\d+(?:[.,]\d+)?(?:\s?cm)?)\s*$/i;
 
+// 11/12/2026: «Pechera Ruffwear Front Range talla S Red Canyon». La talla va
+// en medio y lo que sigue es el color: se agrupan por lo de antes de «talla»
+// y cada botón dice talla y color («S · Red Canyon»). Solo tallas en letras
+// (o «L/XL»), para no confundir medidas con otra cosa.
+const LETRA = "XXXL|XXL|XL|XXS|XS|S|M|L";
+const TALLA_MEDIO = new RegExp(`\\s+talla\\s+((?:${LETRA})(?:\\/(?:${LETRA}))?)\\s+(\\S.*)$`, "i");
+
 const ORDEN_LETRAS = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL"];
 
-export function separarTalla(nombre: string): { base: string; talla: string } | null {
+export function separarTalla(nombre: string): { base: string; talla: string; detalle?: string } | null {
   const m = nombre.match(TALLA_FINAL);
-  if (!m) return null;
+  if (!m) {
+    const medio = nombre.match(TALLA_MEDIO);
+    if (!medio) return null;
+    const baseMedio = nombre.slice(0, medio.index).trim();
+    return baseMedio ? { base: baseMedio, talla: medio[1].toUpperCase(), detalle: medio[2].trim() } : null;
+  }
   const base = nombre.slice(0, m.index).trim();
   if (!base) return null;
   return { base, talla: m[1].replace(/\s?cm$/i, " cm").toUpperCase().replace(" CM", " cm") };
@@ -37,7 +49,8 @@ export function separarTalla(nombre: string): { base: string; talla: string } | 
 
 /** Para ordenar tallas: letras en su orden natural, números de menor a mayor. */
 export function pesoTalla(talla: string): number {
-  const i = ORDEN_LETRAS.indexOf(talla.toUpperCase());
+  // «L/XL» se ordena por la primera.
+  const i = ORDEN_LETRAS.indexOf(talla.toUpperCase().split("/")[0]);
   if (i >= 0) return i;
   const n = parseFloat(talla.replace(",", "."));
   return Number.isFinite(n) ? 100 + n : 1000;
@@ -71,9 +84,23 @@ function elegirPrincipal(tallas: Producto[]): Producto {
 }
 
 function ordenarTallas(tallas: Producto[]): Producto[] {
-  return [...tallas].sort(
-    (a, b) => pesoTalla(separarTalla(a.nombre)?.talla ?? "") - pesoTalla(separarTalla(b.nombre)?.talla ?? ""),
-  );
+  return [...tallas].sort((a, b) => {
+    const ta = separarTalla(a.nombre), tb = separarTalla(b.nombre);
+    return pesoTalla(ta?.talla ?? "") - pesoTalla(tb?.talla ?? "") ||
+      (ta?.detalle ?? "").localeCompare(tb?.detalle ?? "", "es");
+  });
+}
+
+/** Texto del botón de una variante: «M», o «S · Red Canyon». */
+export function etiquetaVariante(nombre: string): string {
+  const s = separarTalla(nombre);
+  if (!s) return "";
+  return s.detalle ? `${s.talla} · ${s.detalle}` : s.talla;
+}
+
+/** «S · M · L» sin repetir (para la tarjeta del catálogo). */
+export function listaTallas(tallas: Producto[]): string {
+  return [...new Set(tallas.map((t) => separarTalla(t.nombre)?.talla).filter(Boolean))].join(" · ");
 }
 
 /**

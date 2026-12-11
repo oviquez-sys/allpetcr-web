@@ -62,3 +62,11 @@ describe("resolverCarrito", () => {
     expect(hayProblemas).toBe(false);
   });
 });
+
+describe("preferencia de color o talla (11/12/2026)", () => {
+  it("viaja con la línea resuelta", () => {
+    const { items } = resolverCarrito([{ ...linea("A1", 1, 10000), preferencia: "azul" }], catalogo);
+    expect(items[0].preferencia).toBe("azul");
+    expect(resolverCarrito([linea("A1", 1, 10000)], catalogo).items[0].preferencia).toBe("");
+  });
+});

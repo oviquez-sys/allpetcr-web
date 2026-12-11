@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { useCarrito, resolverCarrito, sePuedePedir } from "@/lib/carrito";
+import { LEYENDA_PREFERENCIA } from "@/lib/preferencias";
 import { formatoColones, presentacionVisible, tinteDeSku } from "@/lib/formato";
 import { enOferta } from "@/lib/ofertas";
 import { TEXTO_CONSULTA } from "@/lib/publicacion";
@@ -187,6 +188,11 @@ export default function CarritoCliente({ productos, campanaAbierta = false }: {
                         {presentacionVisible(p?.presentacion)}
                       </p>
                     )}
+                    {item.preferencia && (
+                      <p className="mt-1 text-[13px] text-navy-500">
+                        <span className="text-navy-400">Preferencia:</span> {item.preferencia}
+                      </p>
+                    )}
 
                     {item.descatalogado && (
                       <p className="mt-2 text-xs font-medium text-dorado-800">
@@ -253,6 +259,11 @@ export default function CarritoCliente({ productos, campanaAbierta = false }: {
               </li>
             );
           })}
+          {items.some((i) => i.preferencia) && (
+            <li className="rounded-card bg-crema-100 px-4 py-3 text-[13px] leading-relaxed text-navy-400">
+              {LEYENDA_PREFERENCIA}
+            </li>
+          )}
         </ul>
 
         <aside className="lg:sticky lg:top-40 lg:self-start">

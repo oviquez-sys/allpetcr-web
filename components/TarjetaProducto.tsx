@@ -5,7 +5,7 @@ import Image from "next/image";
 import type { Producto } from "@/lib/types";
 import { formatoColones, nombreResumido, tinteDeSku } from "@/lib/formato";
 import BotonAgregar from "./BotonAgregar";
-import { separarTalla } from "@/lib/variantes";
+import { listaTallas, separarTalla } from "@/lib/variantes";
 import { enOferta, fechaCorta } from "@/lib/ofertas";
 import { marcaVisible } from "@/lib/marcaVisible";
 
@@ -151,7 +151,7 @@ function TarjetaProducto({ producto, cargaPrioritaria = false, tallas, diferida 
         </Link>
         {agrupado && (
           <p className="mt-1 text-xs text-navy-400 sm:text-[13px]">
-            Tallas {agrupado.map((t) => separarTalla(t.nombre)?.talla).join(" · ")}
+            Tallas {listaTallas(agrupado)}
           </p>
         )}
 

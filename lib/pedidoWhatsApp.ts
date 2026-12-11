@@ -15,6 +15,8 @@ export interface DatosPedidoWhatsApp {
     lng: number | null;
   };
   nota?: string;
+  /** Color o talla que prefiere, por código (11/12/2026). */
+  preferencias?: Record<string, string>;
   /** Código de La manada (o el WhatsApp con que se registró). La tienda lo
    *  valida antes de confirmar el total: el sitio no aplica el descuento. */
   codigoManada?: string;
@@ -40,7 +42,8 @@ export function crearTextoPedido(
     const presentacion = presentacionVisible(item.presentacion);
     lineas.push(
       `• ${item.cantidad} × ${item.nombre}${presentacion ? ` (${presentacion})` : ""} ` +
-      `[Código: ${item.sku}] — ${formatoColones(item.subtotal)}`,
+      `[Código: ${item.sku}] — ${formatoColones(item.subtotal)}` +
+      (datos.preferencias?.[item.sku] ? `\n   Preferencia: ${datos.preferencias[item.sku]}` : ""),
     );
   }
 

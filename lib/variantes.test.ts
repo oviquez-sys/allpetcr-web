@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { agruparTallas, separarTalla, tallasDe } from "./variantes";
+import { agruparTallas, etiquetaVariante, listaTallas, separarTalla, tallasDe } from "./variantes";
 import type { Producto } from "./types";
 
 const base: Producto = { sku: "X", nombre: "X", categoria_id: 1, presentacion: "", descripcion: "", mascota: "", imagen: "/a.jpg", precio_venta: 1000, disponible: true };
@@ -45,5 +45,28 @@ describe("agruparTallas", () => {
   it("tallasDe devuelve las hermanas de una ficha", () => {
     expect(tallasDe(lista[0], lista).map((t) => t.sku)).toEqual(["2", "3", "4"]);
     expect(tallasDe(lista[1], lista)).toEqual([]);
+  });
+});
+
+describe("talla en medio del nombre (11/12/2026)", () => {
+  const rw = [
+    p("r1", "Pechera Ruffwear Front Range talla S Red Canyon"),
+    p("r2", "Pechera Ruffwear Front Range talla XS Blue Pool"),
+    p("r3", "Pechera Ruffwear Front Range talla L/XL Red Canyon"),
+    p("r4", "Pechera Ruffwear Front Range talla S Pink Mountains"),
+  ];
+  it("separa talla y color", () => {
+    expect(separarTalla("Pechera Ruffwear Front Range talla L/XL Red Canyon"))
+      .toEqual({ base: "Pechera Ruffwear Front Range", talla: "L/XL", detalle: "Red Canyon" });
+    expect(etiquetaVariante("Pechera Ruffwear Front Range talla S Red Canyon")).toBe("S · Red Canyon");
+  });
+  it("las agrupa ordenadas por talla y luego color", () => {
+    const items = agruparTallas(rw);
+    expect(items).toHaveLength(1);
+    expect(items[0].tallas.map((t) => t.sku)).toEqual(["r2", "r4", "r1", "r3"]);
+    expect(listaTallas(items[0].tallas)).toBe("XS · S · L/XL");
+  });
+  it("no toma medidas en medio del nombre como talla", () => {
+    expect(separarTalla("Collar talla 30 cm rojo")).toBeNull();
   });
 });

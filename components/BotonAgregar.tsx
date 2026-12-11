@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useCarrito } from "@/lib/carrito";
+import { leerPendiente } from "@/lib/preferencias";
 import { TEXTO_CONSULTA } from "@/lib/publicacion";
 import type { Producto } from "@/lib/types";
 
@@ -41,7 +42,8 @@ export default function BotonAgregar({ producto, tamano = "grande", className = 
   }, []);
 
   const alPulsar = () => {
-    agregar(producto, 1);
+    // Color o talla escrita en la ficha (lib/preferencias.ts), si hay.
+    agregar(producto, 1, leerPendiente(producto.sku));
     // Aviso «Agregado · Ver carrito» abajo de la pantalla (AvisoAgregado.tsx).
     // En la tarjeta el botón es chico y el cambio de color solo no alcanza.
     window.dispatchEvent(new CustomEvent("allpet:agregado", { detail: { nombre: producto.nombre } }));

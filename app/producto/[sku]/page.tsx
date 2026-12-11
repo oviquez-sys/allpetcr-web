@@ -15,7 +15,9 @@ import { ahorro, enOferta, fechaCorta } from "@/lib/ofertas";
 import CuentaRegresiva from "@/components/CuentaRegresiva";
 import { negocio, urlWhatsApp, faltante } from "@/lib/negocio";
 import { recomendable, TEXTO_CONSULTA } from "@/lib/publicacion";
-import { claveVisual, separarTalla, tallasDe } from "@/lib/variantes";
+import { claveVisual, etiquetaVariante, separarTalla, tallasDe } from "@/lib/variantes";
+import { tipoPreferencia } from "@/lib/preferencias";
+import PreferenciaVariante from "@/components/PreferenciaVariante";
 
 // La ficha se arma en cada visita con la copia de hasta 60 s del catálogo
 // (ver "DOS PUERTAS" en lib/data.ts). El precio que se compromete lo vuelven
@@ -92,6 +94,11 @@ export default async function ProductoPage({
   // (ya están en el selector de talla), y de un producto con varias tallas
   // se recomienda una sola tarjeta.
   const tallas = tallasDe(producto, productos);
+  // Color o talla preferida (11/12/2026): solo donde puede variar.
+  // Si cada variante ya dice su color en el nombre («talla S Red Canyon»),
+  // los botones ya lo eligen: no se pregunta.
+  const colorEnVariantes = tallas.some((t) => separarTalla(t.nombre)?.detalle);
+  const preferencia = colorEnVariantes ? null : tipoPreferencia(producto, categorias, tallas.length > 1);
   const claveActual = claveVisual(producto);
   const yaRecomendado = new Set<string>([claveActual]);
   const relacionados = mismaCategoria
@@ -308,7 +315,7 @@ export default async function ProductoPage({
           {tallas.length > 1 && (
             <div className="mt-6">
               <p className="text-sm text-navy-400">
-                Talla: <span className="font-medium text-navy-500">{separarTalla(producto.nombre)?.talla}</span>
+                Talla: <span className="font-medium text-navy-500">{etiquetaVariante(producto.nombre)}</span>
               </p>
               {/* Cada talla es su propia página (su código y precio): elegir
                   una talla es ir a esa página. Las agotadas se ven tachadas
@@ -316,7 +323,7 @@ export default async function ProductoPage({
               <ul className="mt-2.5 flex flex-wrap gap-2" aria-label="Tallas disponibles">
                 {tallas.map((t) => {
                   const actual = t.sku === producto.sku;
-                  const talla = separarTalla(t.nombre)?.talla;
+                  const talla = etiquetaVariante(t.nombre);
                   return (
                     <li key={t.sku}>
                       <Link
@@ -393,6 +400,10 @@ export default async function ProductoPage({
             <p className="mt-6 max-w-prose rounded-card border border-dorado-300 bg-dorado-50 px-4 py-3 text-sm leading-relaxed text-dorado-900">
               {consulta.aviso}
             </p>
+          )}
+
+          {preferencia && producto.disponible && !consulta && (
+            <PreferenciaVariante sku={producto.sku} tipo={preferencia} />
           )}
 
           <div id="acciones-compra" className="mt-8 flex flex-wrap gap-3">

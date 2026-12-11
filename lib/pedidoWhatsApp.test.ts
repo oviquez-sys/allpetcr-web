@@ -12,6 +12,13 @@ const resultado = {
 };
 
 describe("crearTextoPedido", () => {
+  it("pone el color o talla preferida debajo del producto (11/12/2026)", () => {
+    const texto = crearTextoPedido(resultado, {
+      nombre: "Ana", telefono: "88887777", entrega: "retiro", preferencias: { A1: "1 azul y 1 rojo" },
+    });
+    expect(texto).toContain(`[Código: A1] — ${formatoColones(3000)}\n   Preferencia: 1 azul y 1 rojo`);
+  });
+
   it("usa nombre, presentación, código y total verificados por el servidor", () => {
     const texto = crearTextoPedido(resultado, {
       nombre: " Ana ", telefono: "8888-7777", entrega: "retiro",
