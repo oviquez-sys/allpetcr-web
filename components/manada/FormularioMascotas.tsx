@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { negocio } from "@/lib/negocio";
 
 interface Mascota {
@@ -69,6 +69,10 @@ export default function FormularioMascotas({ token, conSorteo = false }: { token
   const [cargandoFoto, setCargandoFoto] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [listo, setListo] = useState(false);
+  // Desde el 11/12/2026 el formulario también vive dentro de la confirmación
+  // del sorteo: al terminar se lleva la vista a este mismo bloque, no al
+  // inicio de la página.
+  const raiz = useRef<HTMLDivElement>(null);
   const [extra, setExtra] = useState<{ numeroExtra: boolean; numeroExtraFoto: boolean; numeros: number | null } | null>(null);
 
   const cambiar = (i: number, campo: keyof Mascota, valor: string) =>
@@ -127,7 +131,7 @@ export default function FormularioMascotas({ token, conSorteo = false }: { token
         setListo(true);
         // La confirmación es más corta que el formulario: sin esto quedaba
         // a la vista el pie de página y el cliente no veía el «listo».
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        requestAnimationFrame(() => raiz.current?.scrollIntoView({ block: "center", behavior: "smooth" }));
       }
     } catch {
       setError("Sin conexión. Revisá el internet y probá de nuevo.");
@@ -139,7 +143,7 @@ export default function FormularioMascotas({ token, conSorteo = false }: { token
     const nombres = mascotas.map((m) => m.nombre.trim());
     const fotos = mascotas.filter((m) => m.foto);
     return (
-      <div role="status" className="mt-8 rounded-card bg-white p-8 text-center ring-1 ring-crema-400">
+      <div ref={raiz} role="status" className="mt-8 rounded-card bg-white p-8 text-center ring-1 ring-crema-400">
         {fotos.length > 0 && (
           <div className="mb-5 flex justify-center -space-x-3">
             {fotos.map((m, i) => (

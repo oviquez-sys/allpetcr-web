@@ -1,5 +1,6 @@
 import Link from "next/link";
 import IconoPin from "./IconoPin";
+import FormularioMascotas from "@/components/manada/FormularioMascotas";
 import { REFERENCIA_LOCAL } from "@/lib/campana";
 
 /**
@@ -26,13 +27,16 @@ export default function ResultadoCampana({
   sinDatos?: boolean;
 }) {
   const primerNombre = (nombre ?? "").trim().split(/\s+/)[0];
+  // 11/12/2026 (pedido de Oscar): el formulario de la mascota aparece solo,
+  // aquí mismo, apenas se inscribe; ya no hace falta tocar un botón.
+  const tokenMascota = mascotaUrl ? new URLSearchParams(mascotaUrl.split("?")[1] ?? "").get("t") : null;
   return (
-    <div role="status" aria-live="polite" className="rounded-card bg-white p-6 text-center shadow-sm ring-1 ring-crema-400 sm:p-8">
+    <div className="rounded-card bg-white p-6 text-center shadow-sm ring-1 ring-crema-400 sm:p-8">
       <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-50" aria-hidden="true">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"
           strokeLinecap="round" strokeLinejoin="round" className="text-emerald-700"><path d="m20 6-11 11-5-5" /></svg>
       </div>
-      <p className="mt-4 font-display text-[1.75rem] leading-tight text-navy-500">¡Ya estás participando!</p>
+      <p role="status" className="mt-4 font-display text-[1.75rem] leading-tight text-navy-500">¡Ya estás participando!</p>
       <p className="mt-2 text-[16px] leading-relaxed text-navy-400">
         {primerNombre ? `${primerNombre}, ` : ""}
         {yaParticipaba ? "ya estabas inscrito: no hace falta registrarte de nuevo." : "quedaste inscrito en el sorteo."}
@@ -44,16 +48,16 @@ export default function ResultadoCampana({
 
       {/* Número extra por la mascota (decisión de Oscar, 17/11/2026): una
           vez por persona, con nombre, especie y edad; foto opcional. */}
-      {mascotaUrl ? (
+      {mascotaUrl && tokenMascota ? (
         <div className="mt-6 rounded-xl bg-emerald-50 p-5 text-left ring-1 ring-emerald-200">
-          <p className="text-[16px] font-semibold text-emerald-900">🐾 Ganá hasta 2 números extra</p>
-          <p className="mt-1 text-[14.5px] leading-relaxed text-emerald-900/80">
-            Contanos de tu mascota (cómo se llama, qué animal es y su edad) y sumás 1 número. Con su foto, sumás otro. Perros, gatos, conejos, hámsters y demás. Tarda un minuto.
-          </p>
-          <Link href={mascotaUrl}
-            className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-full bg-emerald-700 px-6 text-[15px] font-semibold text-white hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 sm:w-auto">
-            Registrar a mi mascota
-          </Link>
+          <p className="text-[16px] font-semibold text-emerald-900">🐾 Ahora registrá a tu mascota y ganá hasta 2 números extra</p>
+          <ul className="mt-2 space-y-1 text-[14.5px] leading-relaxed text-emerald-900/80">
+            <li><strong className="font-semibold">+1 número</strong> por contarnos cómo se llama, qué animal es y su edad.</li>
+            <li><strong className="font-semibold">+1 número</strong> por subir su foto.</li>
+          </ul>
+          <div className="mt-4 rounded-lg bg-white p-4 ring-1 ring-emerald-100">
+            <FormularioMascotas token={tokenMascota} conSorteo />
+          </div>
         </div>
       ) : bonoMascota ? (
         <p className="mt-3 text-[14px] font-medium text-emerald-800">Incluye los números extra por tu mascota. 🐾</p>

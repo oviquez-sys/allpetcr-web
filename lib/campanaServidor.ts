@@ -46,7 +46,9 @@ export interface RespuestaInscripcionErp {
 
 /** Enlace al formulario de la mascota, si el ERP dio la llave. */
 export function enlaceMascota(r: Pick<RespuestaInscripcionErp, "token_mascotas">): string | null {
-  return typeof r.token_mascotas === "string" && /^[A-Za-z0-9_-]{16,200}$/.test(r.token_mascotas)
+  // 11/12/2026: se aceptan también «.», «:» y «=» (llaves firmadas del ERP);
+  // va codificada en el enlace, así que no abre ninguna puerta.
+  return typeof r.token_mascotas === "string" && /^[A-Za-z0-9_\-.:=]{16,500}$/.test(r.token_mascotas)
     ? `/manada/mascota?t=${encodeURIComponent(r.token_mascotas)}`
     : null;
 }
