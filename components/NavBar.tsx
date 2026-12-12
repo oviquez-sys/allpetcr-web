@@ -295,6 +295,9 @@ export default function NavBar({ navegacion, fraseManada = null, ofertas = null,
                 {navegacion.map((seccion) => {
                   const tieneHijos = seccion.grupos.length > 0;
                   const desplegado = megaAbierto === seccion.id;
+                  // Perros y Gatos (12/12/2026): columnas con cada categoría y
+                  // sus subcategorías. Alimentos sigue siendo una lista simple.
+                  const enColumnas = seccion.grupos.some((g) => g.hijos?.length);
                   return (
                     <li
                       key={seccion.id}
@@ -333,8 +336,36 @@ export default function NavBar({ navegacion, fraseManada = null, ofertas = null,
                           id={`submenu-${seccion.id}`}
                           onMouseEnter={() => abrirMega(seccion.id)}
                           onMouseLeave={cerrarMega}
-                          className="absolute left-0 top-full z-50 w-max min-w-[270px] rounded-card border border-crema-300 bg-white p-3 shadow-[0_16px_48px_rgba(9,46,94,0.12)]"
+                          className={`absolute left-0 top-full z-50 rounded-card border border-crema-300 bg-white p-3 shadow-[0_16px_48px_rgba(9,46,94,0.12)] ${enColumnas ? "max-h-[calc(100vh-7.5rem)] w-[min(1180px,calc(100vw-6rem))] overflow-y-auto p-5" : "w-max min-w-[270px]"}`}
                         >
+                          {enColumnas ? (
+                            <ul className="grid grid-cols-4 gap-x-6 gap-y-5 xl:grid-cols-5">
+                              {seccion.grupos.map((g) => (
+                                <li key={g.href + g.label}>
+                                  <Link
+                                    href={g.href}
+                                    className="block rounded px-2 py-1 text-[13.5px] font-semibold text-navy-500 transition-colors hover:text-dorado-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500"
+                                  >
+                                    {g.label}
+                                  </Link>
+                                  {g.hijos && g.hijos.length > 0 && (
+                                    <ul className="mt-0.5">
+                                      {g.hijos.map((h) => (
+                                        <li key={h.href}>
+                                          <Link
+                                            href={h.href}
+                                            className="block rounded px-2 py-1 text-[13px] text-navy-400 transition-colors hover:bg-crema-200 hover:text-navy-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500"
+                                          >
+                                            {h.label}
+                                          </Link>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  )}
+                                </li>
+                              ))}
+                            </ul>
+                          ) : (
                           <ul className="space-y-0.5">
                             {seccion.grupos.map((g) => (
                               <li key={g.href + g.label}>
@@ -347,6 +378,7 @@ export default function NavBar({ navegacion, fraseManada = null, ofertas = null,
                               </li>
                             ))}
                           </ul>
+                          )}
                           <Link
                             href={seccion.href}
                             className="mt-2 block border-t border-crema-300 px-3 pt-3 text-xs font-medium text-dorado-700 transition-colors hover:text-navy-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500"
@@ -444,10 +476,24 @@ export default function NavBar({ navegacion, fraseManada = null, ofertas = null,
                         <li key={g.href + g.label}>
                           <Link
                             href={g.href}
-                            className="block rounded-lg py-2.5 pl-5 pr-2 text-sm font-light text-navy-400 transition-colors hover:bg-crema-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500"
+                            className={`block rounded-lg py-2.5 pl-5 pr-2 text-sm transition-colors hover:bg-crema-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 ${g.hijos?.length ? "font-medium text-navy-500" : "font-light text-navy-400"}`}
                           >
                             {g.label}
                           </Link>
+                          {g.hijos && g.hijos.length > 0 && (
+                            <ul>
+                              {g.hijos.map((h) => (
+                                <li key={h.href}>
+                                  <Link
+                                    href={h.href}
+                                    className="block rounded-lg py-2 pl-9 pr-2 text-sm font-light text-navy-400 transition-colors hover:bg-crema-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500"
+                                  >
+                                    {h.label}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
                         </li>
                       ))}
                     </ul>

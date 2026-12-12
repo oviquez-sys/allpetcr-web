@@ -44,10 +44,11 @@ describe("ofertas", () => {
     expect(resumenOfertas([p("Z")])).toBeNull();
   });
 
-  it("el menú lleva «Ofertas» primero solo mientras hay ofertas", () => {
+  it("el menú lleva «Ofertas» después de Perros y Gatos solo mientras hay ofertas", () => {
     const cats = [{ id: 1, nombre: "Juguetes", padre_id: null, orden: 1 }];
     expect(construirNavegacion(cats, [p("A")]).some((s) => s.id === "ofertas")).toBe(false);
     const nav = construirNavegacion(cats, [p("A", { precio_venta: 600, precio_antes: 1000, oferta })]);
-    expect(nav[0]).toMatchObject({ id: "ofertas", href: "/catalogo?ofertas=1" });
+    expect(nav.find((s) => s.id === "ofertas")).toMatchObject({ href: "/catalogo?ofertas=1" });
+    expect(nav.map((s) => s.id).indexOf("ofertas")).toBeGreaterThan(nav.map((s) => s.id).indexOf("gato"));
   });
 });

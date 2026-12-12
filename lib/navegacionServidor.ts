@@ -16,7 +16,7 @@ async function cargarNavegacion() {
  */
 export const getNavegacion = unstable_cache(
   cargarNavegacion,
-  ["navegacion-catalogo-v2"],
+  ["navegacion-catalogo-v3"],
   { revalidate: 60 },
 );
 

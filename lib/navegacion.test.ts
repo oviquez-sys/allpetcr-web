@@ -11,7 +11,10 @@ const producto: Producto = { sku: "nuevo", nombre: "Producto", categoria_id: 903
 describe("navegación del catálogo recibido", () => {
   it("incorpora categorías nuevas y descendientes sin depender del JSON exportado", () => {
     const menu = construirNavegacion(categorias, [producto]);
-    expect(menu.find((s) => s.id === "gato")?.grupos).toEqual([{ label: "Familia nueva", href: "/catalogo?cats=901&para=gato" }]);
+    expect(menu.find((s) => s.id === "gato")?.grupos).toEqual([{
+      label: "Familia nueva", href: "/catalogo?cats=901&para=gato",
+      hijos: [{ label: "Subcategoría", href: "/catalogo?cats=902&para=gato" }],
+    }]);
     expect(menu.find((s) => s.id === "perro")?.grupos).toEqual([]);
   });
   it("no ofrece categorías sin productos disponibles", () => {
@@ -45,8 +48,8 @@ describe("división de alimentos", () => {
     ]);
   });
 
-  it("va primero en el menú y desaparece si no hay alimento", () => {
-    expect(construirNavegacion(cats, productos)[0].id).toBe("alimentos");
+  it("va después de Perros y Gatos y desaparece si no hay alimento", () => {
+    expect(construirNavegacion(cats, productos).map((s) => s.id).slice(0, 3)).toEqual(["perro", "gato", "alimentos"]);
     expect(construirNavegacion(cats, [p("e", 30, "Perro")]).some((s) => s.id === "alimentos")).toBe(false);
   });
 
@@ -64,14 +67,15 @@ describe("secciones sin especie (adornos)", () => {
   const p = (sku: string, categoria_id: number, mascota: string, disponible = true): Producto =>
     ({ ...producto, sku, categoria_id, mascota, disponible });
 
-  it("un adorno con mascota Otros sale en su propia sección y no en Perros ni Gatos", () => {
+  it("los adornos salen al final de Perros y de Gatos, no en la barra", () => {
     const menu = construirNavegacion(cats, [p("a", 150, "Otros"), p("j", 30, "Perro")]);
-    expect(menu.find((s) => s.id === "adornos")).toEqual({ id: "adornos", label: "Adornos", href: "/catalogo?cats=150", grupos: [] });
-    expect(menu.find((s) => s.id === "perro")?.grupos.map((g) => g.label)).toEqual(["Juguetes"]);
-    expect(menu.find((s) => s.id === "gato")?.grupos).toEqual([]);
+    expect(menu.some((s) => s.id === "adornos")).toBe(false);
+    expect(menu.find((s) => s.id === "perro")?.grupos.map((g) => g.label)).toEqual(["Juguetes", "Adornos y decoración"]);
+    expect(menu.find((s) => s.id === "gato")?.grupos).toEqual([{ label: "Adornos y decoración", href: "/catalogo?cats=150" }]);
   });
 
-  it("no aparece si no hay adornos disponibles", () => {
-    expect(construirNavegacion(cats, [p("a", 150, "Otros", false)]).some((s) => s.id === "adornos")).toBe(false);
+  it("no aparecen si no hay adornos disponibles", () => {
+    const menu = construirNavegacion(cats, [p("a", 150, "Otros", false), p("j", 30, "Perro")]);
+    expect(menu.find((s) => s.id === "perro")?.grupos.map((g) => g.label)).toEqual(["Juguetes"]);
   });
 });

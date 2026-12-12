@@ -9,7 +9,7 @@ export type ClaveEspecie = (typeof ESPECIES)[number]["clave"];
 export function esParaEspecie(mascota: string, clave: ClaveEspecie): boolean {
   return (ESPECIES.find((e) => e.clave === clave)!.coincide as readonly string[]).includes(mascota);
 }
-export interface GrupoNav { label: string; href: string }
+export interface GrupoNav { label: string; href: string; hijos?: GrupoNav[] }
 export interface SeccionNav { id: string; label: string; href: string; grupos: GrupoNav[] }
 export interface DestacadaNav { nombre: string; detalle: string; href: string; imagen?: string; posicion?: string; tinte: string; icono: string }
 export function hrefCats(ids: number[]): string {
@@ -46,8 +46,13 @@ export const RAICES_ALIMENTO = ["Alimento", "Snacks y premios"];
  *  Cada una sale como sección propia del menú. El nombre es el del árbol
  *  oficial del ERP (`asegurar_categorias`). */
 export const RAICES_SIN_ESPECIE: { nombre: string; id: string; label: string }[] = [
-  { nombre: "Adornos y decoración", id: "adornos", label: "Adornos" },
+  // 12/12/2026: «Otras mascotas» (conejos, roedores, aves) es categoría nueva
+  // del ERP; la sección aparece sola el día que tenga productos.
+  { nombre: "Otras mascotas", id: "otras", label: "Otras mascotas" },
 ];
+/** Adornos (12/12/2026, pedido de Oscar): salen dentro de Perros y Gatos, al
+ *  final, en vez de ocupar un lugar en la barra. Llevan mascota «Otros». */
+export const RAIZ_ADORNOS = "Adornos y decoración";
 
 function porOrden(a: Categoria, b: Categoria): number {
   return a.orden - b.orden || a.nombre.localeCompare(b.nombre, "es");
@@ -89,19 +94,32 @@ export function construirAlimentos(categorias: Categoria[], productos: Producto[
 export function construirNavegacion(categorias: Categoria[], productos: Producto[]): SeccionNav[] {
   const raices = categorias.filter((c) => c.padre_id === null).sort(porOrden);
   const alimentos = construirAlimentos(categorias, productos);
-  // Ofertas (04/11/2026): primera mientras haya una promoción vigente con
+  // Ofertas (04/11/2026): solo mientras haya una promoción vigente con
   // productos disponibles; desaparece sola cuando termina.
   const ofertas: SeccionNav[] = resumenOfertas(productos)
     ? [{ id: "ofertas", label: "Ofertas", href: HREF_OFERTAS, grupos: [] }] : [];
-  // Alimentos va primero: es lo que la gente viene a comprar (mismo criterio
-  // que el orden del árbol en el ERP).
-  return [...ofertas, ...(alimentos ? [alimentos] : []), ...ESPECIES.map((e) => ({
+  // Orden (12/12/2026, pedido de Oscar): Perros · Gatos · Alimentos ·
+  // Ofertas · (Otras mascotas). Cada especie trae sus categorías con sus
+  // subcategorías, solo las que tienen algo para esa especie.
+  const hay = (ids: number[], clave?: ClaveEspecie) => productos.some((p) =>
+    p.disponible && p.categoria_id !== null && ids.includes(p.categoria_id) && (!clave || esParaEspecie(p.mascota, clave)));
+  const adornos = raices.find((c) => c.nombre === RAIZ_ADORNOS);
+  const grupoAdornos: GrupoNav[] = adornos && hay(idsRama(categorias, adornos.id))
+    ? [{ label: adornos.nombre, href: hrefCats([adornos.id]) }] : [];
+  const sinEspecie = new Set([RAIZ_ADORNOS, ...RAICES_SIN_ESPECIE.map((r) => r.nombre)]);
+  const especies: SeccionNav[] = ESPECIES.map((e) => ({
     id: e.clave, label: e.label, href: hrefEspecie(e.clave),
-    grupos: raices.filter((c) => {
-      const rama = idsRama(categorias, c.id);
-      return productos.some((p) => p.disponible && p.categoria_id !== null && rama.includes(p.categoria_id) && esParaEspecie(p.mascota, e.clave));
-    }).map((c) => ({ label: c.nombre, href: hrefCatsEspecie([c.id], e.clave) })),
-  })), ...construirSinEspecie(categorias, productos)];
+    grupos: [
+      ...raices.filter((c) => !sinEspecie.has(c.nombre) && hay(idsRama(categorias, c.id), e.clave)).map((c) => {
+        const hijos = categorias.filter((h) => h.padre_id === c.id).sort(porOrden)
+          .filter((h) => hay(idsRama(categorias, h.id), e.clave))
+          .map((h) => ({ label: h.nombre, href: hrefCatsEspecie([h.id], e.clave) }));
+        return { label: c.nombre, href: hrefCatsEspecie([c.id], e.clave), ...(hijos.length ? { hijos } : {}) };
+      }),
+      ...grupoAdornos,
+    ],
+  }));
+  return [...especies, ...(alimentos ? [alimentos] : []), ...ofertas, ...construirSinEspecie(categorias, productos)];
 }
 
 /** Secciones de RAICES_SIN_ESPECIE con existencia; sin desplegable. */
