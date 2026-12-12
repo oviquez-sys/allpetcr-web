@@ -19,7 +19,7 @@ import { puntajeFicha } from "@/lib/publicacion";
 import { armarVitrina, rangoMarca } from "@/lib/vitrina";
 import { connection } from "next/server";
 import { getCategoriasPublico, getProductosPublico } from "@/lib/data";
-import { urlWhatsApp } from "@/lib/negocio";
+import { negocio, urlWhatsApp } from "@/lib/negocio";
 export const metadata = { alternates: { canonical: "/" } };
 
 /**
@@ -65,7 +65,7 @@ export const metadata = { alternates: { canonical: "/" } };
 const pasos = [
   { n: "1", titulo: "Armá tu pedido", texto: "Sin registro y sin tarjeta." },
   { n: "2", titulo: "Confirmamos por WhatsApp", texto: "Te confirmamos existencias y total antes de que pagués." },
-  { n: "3", titulo: "Retirás o te lo enviamos", texto: "Retiro sin costo en Heredia o entrega en la GAM." },
+  { n: "3", titulo: "Retirás o te lo enviamos", texto: "Retiro sin costo o entrega el mismo día en Heredia (pedidos antes de las 4 p.m.)." },
 ];
 
 /** Categorías con foto (17/11/2026): nombre corto para la fila de la portada
@@ -138,7 +138,7 @@ export default async function HomePage() {
     // Alimentos solo aparece si hay alimento con existencia: una entrada que
     // lleva a una lista vacía promete algo que no hay.
     ...(totalAlimento > 0
-      ? [{ clave: "alimento", titulo: "Alimentos", href: hrefCats(idsAlimento), total: totalAlimento, imagen: "/categorias/alimentos.jpg", posicion: "50% 60%" }]
+      ? [{ clave: "alimento", titulo: "Alimento y snacks", href: hrefCats(idsAlimento), total: totalAlimento, imagen: "/categorias/alimentos.jpg", posicion: "50% 60%" }]
       : []),
   ].filter((e) => e.total > 0);
 
@@ -216,6 +216,25 @@ export default async function HomePage() {
         ]}
       />
 
+      {/* ── 1b. FRANJA DE CONFIANZA (12/12/2026, revisión del sitio) ────────
+          Fija debajo de la portada rotativa: quien llega por primera vez ve
+          por qué comprarle a AllPet aunque no espere la segunda lámina. La
+          promesa de entrega sale de lib/negocio.ts, igual que en todo el sitio. */}
+      <section aria-label="Por qué comprarnos" className="border-t border-crema-300 bg-crema-50">
+        <ul className="mx-auto grid max-w-contenido gap-x-8 gap-y-2.5 px-4 py-4 text-[13.5px] leading-snug text-navy-500 sm:grid-cols-3 sm:px-6">
+          {[
+            `Tienda real en Heredia: ${negocio.direccion.linea}`,
+            `${negocio.entrega.corta} (pedidos antes de las 4 p.m.)`,
+            "Te confirmamos existencias y total por WhatsApp antes de que pagués",
+          ].map((t) => (
+            <li key={t} className="flex items-start gap-2">
+              <svg className="mt-0.5 h-4 w-4 shrink-0 text-dorado-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* ── 2. ¿QUÉ ANDÁS BUSCANDO? (12/12/2026) ───────────────────────────
           Un solo bloque: Perros y Gatos como botones y debajo todas las
           categorías con foto. Antes había además tres fotos grandes
@@ -253,7 +272,7 @@ export default async function HomePage() {
                 </p>
               </div>
               <Link href="/catalogo" className={enlaceSecundario}>
-                Ver los {disponibles.length} productos
+                Ver todo el catálogo
               </Link>
             </div>
             <CarruselProductos productos={vitrina} nombrePorId={nombrePorId} />

@@ -44,13 +44,13 @@ export default function BotonWhatsAppFlotante() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escribinos por WhatsApp"
-      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-40 inline-flex h-12 items-center gap-2 rounded-full bg-emerald-700 pl-4 pr-5 text-sm font-medium text-white shadow-lg shadow-navy-900/20 transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 lg:hidden"
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-emerald-700 text-sm font-medium text-white shadow-lg shadow-navy-900/20 transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 lg:hidden"
     >
-      {/* Globo de conversación genérico (no el logo de WhatsApp). */}
+      {/* Globo de conversación genérico (no el logo de WhatsApp). Solo el
+          ícono desde el 12/12/2026: la pastilla con texto tapaba botones. */}
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20.5l1.6-4.6A8.4 8.4 0 1 1 21 11.5Z" />
       </svg>
-      WhatsApp
     </a>
   );
 }

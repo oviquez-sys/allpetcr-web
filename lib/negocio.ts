@@ -83,6 +83,22 @@ export const negocio = {
    *  las URLs canónicas y las vistas previas al compartir. */
   sitioUrl,
 
+  /**
+   * La promesa de entrega, igual en todo el sitio (12/12/2026, revisión: la
+   * portada decía «envíos en la GAM» y la página de envíos solo Heredia).
+   * Decisión de Oscar del 23/11/2026: entrega el mismo día en Heredia para
+   * pedidos hechos antes de las 4 p.m. Lunes a sábado porque el domingo la
+   * tienda no abre. Si cambia, cambia solo aquí.
+   */
+  entrega: {
+    /** Para franjas y botones (corta). */
+    corta: "Entrega el mismo día en Heredia",
+    /** Con la condición, para fichas y la página de envíos. */
+    larga: "Entrega el mismo día en Heredia si pedís antes de las 4 p.m., de lunes a sábado",
+    /** Lo de fuera de Heredia. */
+    resto: "Fuera de Heredia, el envío se cotiza por WhatsApp",
+  },
+
   redes: {
     facebook: "",
     instagram: "",

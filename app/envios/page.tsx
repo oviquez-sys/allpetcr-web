@@ -7,7 +7,7 @@ import { fechaLarga, zonasLegibles } from "@/lib/campana";
 export const metadata = {
   title: "Entregas y cómo comprar",
   description:
-    "Retiro sin costo en nuestra tienda de Heredia o envío a domicilio cotizado por WhatsApp. " +
+    "Retiro sin costo en nuestra tienda de Heredia, entrega el mismo día en Heredia o envío cotizado por WhatsApp. " +
     "Te confirmamos existencias, costo de envío y total antes de que pagués.",
   alternates: { canonical: "/envios" },
 };
@@ -49,6 +49,11 @@ export default async function EntregasPage() {
     <h2 className="mt-8 text-xl">Retiro en tienda</h2>
     <p className="mt-3 leading-relaxed">Retirá sin costo en nuestra tienda: {direccionCompleta()}. Esperá la confirmación de que tu pedido está listo antes de visitarnos.</p>
     <p className="mt-3 leading-relaxed">{negocio.horarioTexto}</p>
+
+    <h2 className="mt-8 text-xl">Entrega el mismo día en Heredia</h2>
+    <p className="mt-3 leading-relaxed">
+      {negocio.entrega.larga}. Te confirmamos la hora por WhatsApp.
+    </p>
 
     <h2 className="mt-8 text-xl">Envío a domicilio</h2>
     <p className="mt-3 leading-relaxed">

@@ -446,7 +446,7 @@ export default async function ProductoPage({
             </li>
             <li className="flex items-start gap-2.5">
               <IconoConfianza tipo="envio" />
-              <span>Envíos en la GAM, coordinados por WhatsApp</span>
+              <span>{negocio.entrega.larga}. {negocio.entrega.resto}.</span>
             </li>
             <li className="flex items-start gap-2.5">
               <IconoConfianza tipo="pago" />

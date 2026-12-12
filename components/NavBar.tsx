@@ -203,7 +203,7 @@ export default function NavBar({ navegacion, fraseManada = null, ofertas = null,
     <>
       {/* BARRA SUPERIOR — rediseño 26/09/2026. Una sola línea de 12px con
           tres datos verificables: la tienda existe, el retiro no cuesta y los
-          envíos cubren la GAM. "Repetir pedido" y "Contacto" pasan acá en
+          entrega el mismo día en Heredia (antes decía «envíos en la GAM», 12/12). "Repetir pedido" y "Contacto" pasan acá en
           escritorio: son tareas de quien ya compró, no de quien explora, y
           en la fila principal le quitaban aire al menú. En móvil siguen
           dentro del menú desplegable. */}
@@ -226,7 +226,7 @@ export default function NavBar({ navegacion, fraseManada = null, ofertas = null,
             ) : (
               <AvisoBarra frase={fraseManada} normal={<>
                 Tienda en Heredia · Retiro sin costo
-                <span className="hidden sm:inline"> · Envíos en la GAM</span>
+                <span className="hidden sm:inline"> · Entrega el mismo día en Heredia</span>
               </>} />
             )}
           </p>

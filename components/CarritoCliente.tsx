@@ -12,6 +12,7 @@ import { TEXTO_CONSULTA } from "@/lib/publicacion";
 import type { Producto } from "@/lib/types";
 import CajaSorteo from "@/components/campana/CajaSorteo";
 import { useBeneficiosCampana } from "@/components/campana/useBeneficiosCampana";
+import { CAMPANA_IMPRESA } from "@/lib/campana";
 
 function Cantidad({
   valor, onCambio, nombre,
@@ -287,6 +288,27 @@ export default function CarritoCliente({ productos, campanaAbierta = false }: {
                 {formatoColones(total)}
               </span>
             </div>
+
+            {/* Envío gratis (12/12/2026, revisión del sitio): antes el monto
+                que faltaba quedaba dentro del recuadro del sorteo y no se
+                veía. Tiene que SUPERAR el umbral, como calcula el ERP. */}
+            {campanaAbierta && total > 0 && (() => {
+              const umbral = CAMPANA_IMPRESA.umbral;
+              const falta = Math.max(0, umbral - total + 1);
+              return (
+                <div className="mt-5">
+                  <p className={`text-[13.5px] leading-snug ${falta ? "text-navy-500" : "font-semibold text-emerald-800"}`}>
+                    {falta
+                      ? <>Te faltan <strong>{formatoColones(falta)}</strong> para el envío gratis en nuestra zona de Heredia.</>
+                      : "Tu pedido tiene envío gratis en nuestra zona de Heredia."}
+                  </p>
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-crema-300" aria-hidden="true">
+                    <div className="h-full rounded-full bg-emerald-600 transition-[width] duration-300"
+                      style={{ width: `${Math.min(100, (total / (umbral + 1)) * 100)}%` }} />
+                  </div>
+                </div>
+              );
+            })()}
 
             <CajaSorteo resumen={resumen} cargando={cargando} invitarRegistro />
 
