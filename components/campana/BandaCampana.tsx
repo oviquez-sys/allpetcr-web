@@ -16,9 +16,9 @@ export default function BandaCampana({ zonas }: { zonas: string[] }) {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-label font-medium uppercase text-[#B3261E]">Navidad AllPet 2026</p>
-            <h2 id="titulo-banda-campana" className="mt-2 font-display text-seccion text-navy-500">Más compras, más números</h2>
+            <h2 id="titulo-banda-campana" className="mt-2 font-display text-seccion text-navy-500">Más compras, más chances</h2>
             <p className="mt-3 max-w-xl text-[16px] text-navy-400">
-              Registrate gratis y cada compra te acerca a la canasta. El sorteo es el 24 de diciembre.
+              Inscribite gratis. Cada compra te da un número más para el 24 de diciembre.
             </p>
           </div>
           <div className="shrink-0"><BotonCampana href="/navidad#registro" /></div>

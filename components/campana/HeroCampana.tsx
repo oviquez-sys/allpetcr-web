@@ -51,7 +51,7 @@ export default function HeroCampana({
           {/* La fecha del sorteo va arriba, como etiqueta: en un celular chico
               es lo que permite que el botón entre en la primera pantalla. */}
           <p className="inline-flex items-center gap-1.5 rounded-full bg-[#B3261E] px-3 py-1 text-[13px] font-semibold text-white sm:text-[14px]">
-            <IconoCalendario /> {estado === "finalizada" ? "Navidad AllPet 2026" : `Sorteo · ${fecha}`}
+            <IconoCalendario /> {estado === "finalizada" ? "Navidad AllPet 2026" : `Sorteo de Navidad · ${fecha.replace(/ de \d{4}$/, "")}`}
           </p>
 
           {estado === "finalizada" ? (
@@ -60,9 +60,9 @@ export default function HeroCampana({
             </Titulo>
           ) : (
             <Titulo id="titulo-campana" className="mt-2.5 font-display text-[1.62rem] leading-[1.08] text-navy-500 sm:text-[2.6rem] lg:mt-4 lg:text-[3.1rem]">
-              ¡Ganate una canasta con{" "}
-              <span className="whitespace-nowrap rounded-full bg-dorado-500 px-3 text-navy-900 [box-decoration-break:clone]">15 productos</span>{" "}
-              de AllPet!
+              Una canasta con{" "}
+              <span className="whitespace-nowrap rounded-full bg-dorado-500 px-3 text-navy-900 [box-decoration-break:clone]">15 regalos</span>{" "}
+              para tu peludo
             </Titulo>
           )}
 
@@ -79,7 +79,7 @@ export default function HeroCampana({
           ) : (
             <>
               <p className="mt-2 max-w-md text-[15.5px] font-medium leading-snug text-navy-500 sm:text-[18px] lg:mt-5">
-                Si ganás, elegís la canasta para perro o para gato.
+                Inscribirte es gratis y no tenés que comprar. Si ganás, elegís si la querés para perro o para gato.
               </p>
             </>
           )}

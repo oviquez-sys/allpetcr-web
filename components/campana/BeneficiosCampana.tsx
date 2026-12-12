@@ -14,12 +14,14 @@ export default function BeneficiosCampana({ zonas = [], variante = "claro" }: {
   const lugares = zonasLegibles(zonas);
   const items = [
     {
-      titulo: "Comprá más de ₡20.000 en tienda o en la web y ganá doble puntaje.",
-      detalle: "Cada compra te da 1 número para el sorteo; si supera ₡20.000, te da 1 más.",
+      titulo: "Compras de más de ₡20.000 valen doble",
+      detalle: "Cada compra, en tienda o en la web, te da 1 número. Si pasa de ₡20.000, te damos 2.",
     },
     {
-      titulo: "En pedidos web de más de ₡20.000, el envío es gratis en nuestra zona de cobertura en Heredia.",
-      detalle: lugares ? `Zona: ${lugares}, del cantón central de Heredia. Fuera de esa zona el envío se cotiza.` : "",
+      titulo: "Envío gratis en Heredia en pedidos web de más de ₡20.000",
+      detalle: lugares
+        ? `Vale en ${lugares.replace(/^Heredia\b/, "Heredia centro")}. Si estás fuera, te lo mandamos por Uber Flash o Correos de Costa Rica y te cotizamos sin compromiso.`
+        : "",
     },
   ];
   return (

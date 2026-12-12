@@ -101,16 +101,16 @@ export default function CarritoCliente({ productos, campanaAbierta = false }: {
             </svg>
           </div>
           <h1 className="mt-7 font-display text-headline text-navy-500">
-            Tu carrito está vacío
+            Tu carrito está vacío… por ahora <span aria-hidden="true">🐾</span>
           </h1>
           <p className="mt-3 text-[15px] font-light leading-relaxed text-navy-400">
-            Buscá lo que necesita tu mascota y agregalo desde el catálogo.
+            Buscá lo que tu perro o tu gato necesita y lo agregás en un toque.
           </p>
           <Link
             href="/catalogo"
             className="mt-8 inline-block rounded-full bg-navy-500 px-8 py-3.5 text-sm font-medium text-crema-100 transition-colors hover:bg-navy-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2"
           >
-            Ver catálogo
+            Ver productos
           </Link>
         </div>
       </div>
@@ -299,8 +299,8 @@ export default function CarritoCliente({ productos, campanaAbierta = false }: {
                 <div className="mt-5">
                   <p className={`text-[13.5px] leading-snug ${falta ? "text-navy-500" : "font-semibold text-emerald-800"}`}>
                     {falta
-                      ? <>Te faltan <strong>{formatoColones(falta)}</strong> para el envío gratis en nuestra zona de Heredia.</>
-                      : "Tu pedido tiene envío gratis en nuestra zona de Heredia."}
+                      ? <>Te faltan <strong>{formatoColones(falta)}</strong> para que el envío te salga gratis en Heredia. <span aria-hidden="true">🎁</span></>
+                      : <>¡Tu envío en Heredia sale gratis! <span aria-hidden="true">🎉</span></>}
                   </p>
                   <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-crema-300" aria-hidden="true">
                     <div className="h-full rounded-full bg-emerald-600 transition-[width] duration-300"
@@ -313,8 +313,8 @@ export default function CarritoCliente({ productos, campanaAbierta = false }: {
             <CajaSorteo resumen={resumen} cargando={cargando} invitarRegistro />
 
             <p className="mt-4 text-[11.5px] font-light leading-relaxed text-navy-400">
-              Los precios incluyen impuestos. El pedido se confirma por
-              WhatsApp: no se cobra nada en línea.
+              Precios con impuestos incluidos. Aquí no pagás nada todavía: te
+              confirmamos todo por WhatsApp.
             </p>
 
             {puedeSeguir ? (
@@ -322,7 +322,7 @@ export default function CarritoCliente({ productos, campanaAbierta = false }: {
                 href="/checkout"
                 className="mt-5 block rounded-full bg-navy-500 py-3.5 text-center text-sm font-medium text-crema-100 transition-colors hover:bg-navy-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2"
               >
-                Continuar con el pedido
+                Confirmar mi pedido
               </Link>
             ) : (
               <p className="mt-5 rounded-full bg-crema-300 py-3.5 text-center text-sm text-navy-400">
@@ -334,7 +334,7 @@ export default function CarritoCliente({ productos, campanaAbierta = false }: {
               href="/catalogo"
               className="mt-3 block rounded-full border border-crema-400 py-3 text-center text-sm text-navy-400 transition-colors hover:border-navy-300 hover:text-navy-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500"
             >
-              Seguir comprando
+              Seguir viendo productos
             </Link>
 
             <button

@@ -80,18 +80,17 @@ export default function RecompraCliente({ productos }: { productos: Producto[] }
             </svg>
           </div>
           <h1 className="mt-7 font-display text-headline text-navy-500">
-            Todavía no hay un pedido guardado
+            Aquí vas a ver tu último pedido
           </h1>
           <p className="mt-3 text-[15px] font-light leading-relaxed text-navy-400">
-            Cuando confirmés un pedido desde este navegador, lo vas a encontrar
-            acá para repetirlo en un toque. No guardamos nada en un servidor ni
-            hace falta crear una cuenta.
+            Cuando hagás tu primer pedido desde este celular o compu, lo vas a
+            poder repetir aquí en un toque. Sin crear cuenta.
           </p>
           <Link
             href="/catalogo"
             className="mt-8 inline-block rounded-full bg-navy-500 px-8 py-3.5 text-sm font-medium text-crema-100 transition-colors hover:bg-navy-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2"
           >
-            Ver catálogo
+            Hacer mi primer pedido
           </Link>
         </div>
       </div>
@@ -102,7 +101,7 @@ export default function RecompraCliente({ productos }: { productos: Producto[] }
 
   return (
     <div className="mx-auto max-w-contenido px-6 py-12">
-      <h1 className="font-display text-headline text-navy-500">Repetir pedido</h1>
+      <h1 className="font-display text-headline text-navy-500">Volver a pedir</h1>
       <p className="mt-2 text-sm font-light text-navy-400">
         Tu último pedido, de hace {dias} {dias === 1 ? "día" : "días"}. Los precios
         y las existencias son los de hoy, no los de ese momento.

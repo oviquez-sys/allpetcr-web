@@ -31,14 +31,14 @@ export default function PortadaPaseo({ href }: { href: string }) {
             La calle es de los dos.
           </h2>
           <p className="mt-2 max-w-md text-[15px] leading-relaxed text-navy-400 sm:mt-4 sm:text-[17px]">
-            Correas, arneses y collares para cada salida.
+            Correas, arneses y collares que aguantan el paseo diario.
           </p>
           <div className="mt-5 sm:mt-6">
             <Link
               href={href}
               className="inline-flex items-center gap-2.5 rounded-full bg-navy-500 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-navy-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2"
             >
-              Ver correas y arneses
+              Elegir correa o arnés
               <Flecha className="h-4 w-4" />
             </Link>
           </div>

@@ -35,7 +35,7 @@ export default function TiendaFisica() {
       texto: `${negocio.direccion.linea}, ${negocio.direccion.canton}, ${negocio.direccion.provincia}`,
     },
     !faltante(negocio.horarioTexto) && { titulo: "Horario", texto: negocio.horarioTexto },
-    { titulo: "Retiro en tienda", texto: "Sin costo. Te avisamos cuando tu pedido está listo." },
+    { titulo: "Retiro en tienda", texto: "Gratis. Te avisamos por WhatsApp cuando esté listo." },
   ].filter((d): d is { titulo: string; texto: string } => Boolean(d));
 
   const listaDatos = (
@@ -53,11 +53,11 @@ export default function TiendaFisica() {
     <section id="tienda" className="scroll-mt-24 bg-crema-200">
       <div className="mx-auto grid max-w-contenido gap-8 px-4 py-14 sm:gap-10 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-20 lg:py-28">
         <div className="flex flex-col justify-center">
-          <p className="text-label font-medium uppercase text-dorado-700">La tienda</p>
-          <h2 className="mt-4 font-display text-seccion text-navy-500">Nuestra tienda en Heredia</h2>
+          <p className="text-label font-medium uppercase text-dorado-700">Venite a conocernos</p>
+          <h2 className="mt-4 font-display text-seccion text-navy-500">Una tienda de verdad, en Heredia</h2>
           <p className="mt-5 max-w-md text-[15px] font-light leading-relaxed text-navy-400">
-            Vení a ver los productos en persona y preguntanos lo que
-            necesités. También podés retirar ahí tu pedido.
+            Tres parqueos, todo bien acomodado y los dueños atendiendo. Vení a ver
+            los productos en persona; también podés retirar ahí tu pedido.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link

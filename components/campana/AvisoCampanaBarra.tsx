@@ -28,7 +28,7 @@ export default function AvisoCampanaBarra({ estado }: { estado: Exclude<EstadoCa
     );
   }
   if (participa === null) {
-    return <span aria-hidden="true" className="invisible">🎄 Ganate una canasta con 15 productos →</span>;
+    return <span aria-hidden="true" className="invisible">🎄 Ganate una canasta navideña · Inscribite gratis →</span>;
   }
   if (participa) {
     return (
@@ -43,8 +43,8 @@ export default function AvisoCampanaBarra({ estado }: { estado: Exclude<EstadoCa
   return (
     <Link href="/navidad?o=web-barra#registro" className={clase}>
       <span aria-hidden="true">🎄</span>
-      <span><strong className="font-semibold">Ganate una canasta con 15 productos</strong>
-        <span className="hidden sm:inline"> · Registrate gratis para el sorteo</span></span>
+      <span><span className="hidden sm:inline">Sorteo 24 de diciembre: </span><strong className="font-semibold"><span className="sm:hidden">Ganate una canasta navideña</span><span className="hidden sm:inline">ganate una canasta con 15 productos</span></strong>
+        {" "}· Inscribite gratis</span>
       <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
     </Link>
   );

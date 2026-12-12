@@ -2,7 +2,7 @@ import RecompraCliente from "@/components/RecompraCliente";
 import { getProductos } from "@/lib/data";
 
 export const metadata = {
-  title: "Repetir pedido",
+  title: "Volver a pedir",
   description: "Volvé a pedir lo mismo de la última vez.",
   // Es una página personal: lo que muestra depende del navegador de quien
   // entra. Indexarla no tendría sentido — Google vería siempre la versión

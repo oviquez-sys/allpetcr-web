@@ -381,7 +381,7 @@ export default async function ProductoPage({
                   className="inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-600"
                   aria-hidden="true"
                 />
-                <span className="text-navy-400">Disponible en tienda</span>
+                <span className="text-navy-400">Hay en existencia</span>
               </>
             ) : (
               <>
@@ -432,7 +432,7 @@ export default async function ProductoPage({
                 rel="noopener noreferrer"
                 className="rounded-full border border-crema-500 px-8 py-3.5 text-sm font-medium text-navy-400 transition-colors hover:border-navy-300 hover:text-navy-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2"
               >
-                Consultar por WhatsApp
+                ¿Dudas? Preguntanos
               </a>
             )}
           </div>
@@ -442,15 +442,15 @@ export default async function ProductoPage({
           <ul className="mt-6 grid gap-3 rounded-card bg-crema-100 p-4 text-[13.5px] leading-snug text-navy-500 sm:grid-cols-3 sm:gap-4">
             <li className="flex items-start gap-2.5">
               <IconoConfianza tipo="tienda" />
-              <span>{producto.disponible ? "Retiro sin costo en la tienda de Heredia" : "Tienda física en Heredia"}</span>
+              <span>{producto.disponible ? "Retiro gratis en la tienda" : "Tienda física en Heredia"}</span>
             </li>
             <li className="flex items-start gap-2.5">
               <IconoConfianza tipo="envio" />
-              <span>{negocio.entrega.larga}. {negocio.entrega.resto}.</span>
+              <span>Te llega hoy en Heredia si pedís antes de las 4 p.m. {negocio.entrega.resto}.</span>
             </li>
             <li className="flex items-start gap-2.5">
               <IconoConfianza tipo="pago" />
-              <span>No se cobra en línea: confirmamos existencias y total antes de que pagués</span>
+              <span>Pagás hasta que confirmemos tu pedido</span>
             </li>
           </ul>
 

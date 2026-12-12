@@ -3,9 +3,8 @@ import { cookies } from "next/headers";
 import { connection } from "next/server";
 import HeroCampana from "@/components/campana/HeroCampana";
 import FormularioCampana from "@/components/campana/FormularioCampana";
-import BeneficiosCampana from "@/components/campana/BeneficiosCampana";
 import { leerCampana } from "@/lib/campanaServidor";
-import { CAMPANA_IMPRESA, estadoCampana, fechaLarga } from "@/lib/campana";
+import { CAMPANA_IMPRESA, estadoCampana, fechaLarga, zonasLegibles } from "@/lib/campana";
 import { COOKIE_RESULTADO_CAMPANA, googleConfigurado, limpiarFuente, verificar } from "@/lib/manada";
 import { negocio } from "@/lib/negocio";
 
@@ -107,26 +106,30 @@ export default async function NavidadPage({
               <div>
                 <h2 className="text-sm font-medium uppercase tracking-wider text-navy-500">El premio</h2>
                 <p className="mt-4 text-[15px] leading-relaxed text-navy-400">
-                  Una canasta con 15 productos <strong className="font-medium text-navy-500">escogidos por AllPetcr.com</strong>.
-                  Si ganás, elegís si la querés en versión para perro o para gato. Los productos no se pueden cambiar
-                  ni canjear por dinero.
+                  Una canasta con 15 productos <strong className="font-medium text-navy-500">escogidos por nosotros</strong>,
+                  en versión perro o gato: vos elegís.
                 </p>
               </div>
             )}
 
             {estado !== "finalizada" && (
               <div>
-                <h2 className="text-sm font-medium uppercase tracking-wider text-navy-500">Cómo sumar más números</h2>
+                <h2 className="text-sm font-medium uppercase tracking-wider text-navy-500">Más números, más chances</h2>
                 <ol className="mt-4 space-y-2 text-[15px] leading-relaxed text-navy-400">
-                  <li><strong className="font-medium text-navy-500">1.</strong> Registrarte te da 1 número.</li>
-                  <li><strong className="font-medium text-navy-500">2.</strong> Cada compra en la tienda o en la web, ya registrado, te da 1 número más.</li>
-                  <li><strong className="font-medium text-navy-500">3.</strong> Si la compra supera ₡20.000, te da otro número de bono.</li>
-                  <li><strong className="font-medium text-navy-500">4.</strong> Contarnos de tu mascota (nombre, qué animal es y edad: perro, gato, conejo, hámster u otro) te da 1 número extra, una sola vez.</li>
-                  <li><strong className="font-medium text-navy-500">5.</strong> Si además subís una foto de tu mascota, sumás otro número, una sola vez.</li>
+                  <li><strong className="font-medium text-navy-500">1.</strong> Te registrás: 1 número.</li>
+                  <li><strong className="font-medium text-navy-500">2.</strong> Cada compra, en la tienda o en la web: 1 número más.</li>
+                  <li><strong className="font-medium text-navy-500">3.</strong> Compra de más de ₡20.000: 1 número de bono.</li>
+                  <li><strong className="font-medium text-navy-500">4.</strong> Nos contás de tu mascota: 1 número extra (una sola vez).</li>
+                  <li><strong className="font-medium text-navy-500">5.</strong> Nos mandás su foto: 1 número extra (una sola vez).</li>
                 </ol>
-                <div className="mt-5">
-                  <BeneficiosCampana zonas={c?.envio_gratis?.zonas ?? []} />
-                </div>
+                {/* 12/12/2026: antes los recuadros de BeneficiosCampana repetían
+                    los pasos 2 y 3. Aquí queda solo lo que la lista no dice. */}
+                {c?.envio_gratis?.activo && (
+                  <p className="mt-5 rounded-card bg-white p-5 text-[14px] leading-relaxed text-navy-400 ring-1 ring-crema-400">
+                    <strong className="font-medium text-navy-500">Además, envío gratis en Heredia</strong> en pedidos web de más
+                    de ₡20.000{c.envio_gratis.zonas.length ? ` (${zonasLegibles(c.envio_gratis.zonas).replace(/^Heredia\b/, "Heredia centro")})` : ""}.
+                  </p>
+                )}
               </div>
             )}
 

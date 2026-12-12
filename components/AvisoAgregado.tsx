@@ -41,7 +41,7 @@ export default function AvisoAgregado() {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-dorado-300" aria-hidden="true"><path d="m20 6-11 11-5-5" /></svg>
           <span className="min-w-0 truncate">
             <span className="sr-only">Agregado al carrito: </span>
-            <span aria-hidden="true">Agregado: </span>{nombre}
+            <span aria-hidden="true">¡Listo! </span>{nombre}<span aria-hidden="true"> ya está en tu carrito</span>
           </span>
           <Link href="/carrito" className="shrink-0 rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-navy-500 hover:bg-crema-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
             Ver carrito

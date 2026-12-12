@@ -409,7 +409,7 @@ export default function CheckoutCliente({
       </nav>
 
       <h1 className="mt-4 font-display text-headline text-navy-500">
-        Confirmar pedido
+        Ya casi está
       </h1>
 
       {sinWhatsApp && (
@@ -521,7 +521,7 @@ export default function CheckoutCliente({
                 </p>
               ) : (
                 <p id="ayuda-telefono" className="mt-1.5 text-[12.5px] text-navy-400">
-                  Para confirmarte el pedido.
+                  Te escribimos a este número por WhatsApp para confirmarte el pedido.
                 </p>
               )}
             </div>
@@ -533,10 +533,10 @@ export default function CheckoutCliente({
             </legend>
             <div className="mt-4 space-y-3">
               {([
-                ["retiro", "Retiro en tienda", "Sin costo. Te avisamos cuando esté listo."],
-                ["coordinar", "Coordinar envío", campana
-                  ? `Completá la dirección. En pedidos de más de ₡20.000 a ${zonasLegibles(campana.zonas) || "nuestra zona de Heredia"}, el envío es gratis; si no, costo y plazo se confirman por WhatsApp.`
-                  : "Completá la dirección. Costo y plazo se confirman por WhatsApp."],
+                ["retiro", "Retiro en la tienda", "Gratis. Te avisamos por WhatsApp cuando esté listo."],
+                ["coordinar", "Envío a domicilio", campana
+                  ? `Gratis en ${(zonasLegibles(campana.zonas) || "nuestra zona de Heredia").replace(/^Heredia\b/, "Heredia centro")} si tu pedido pasa de ₡20.000. Al resto del país te lo mandamos por Uber Flash o Correos de Costa Rica; el costo te lo cotizamos por WhatsApp.`
+                  : "Te lo mandamos por Uber Flash o Correos de Costa Rica; el costo te lo cotizamos por WhatsApp."],
               ] as const).map(([valor, titulo, detalle]) => (
                 <label
                   key={valor}
@@ -606,7 +606,7 @@ export default function CheckoutCliente({
               maxLength={300}
               value={nota}
               onChange={(e) => setNota(e.target.value)}
-              placeholder="Alguna preferencia, marca alternativa, horario para retirar…"
+              placeholder="Ej.: si se acabó, acepto otra marca; paso a retirar el sábado en la mañana."
               className={`${claseCampo} resize-none border-crema-400`}
             />
           </div>
@@ -617,10 +617,8 @@ export default function CheckoutCliente({
                 <input type="checkbox" checked={inscribirSorteo} onChange={(e) => setInscribirSorteo(e.target.checked)}
                   className="mt-0.5 h-5 w-5 shrink-0 accent-navy-500" />
                 <span>
-                  <strong className="font-semibold">🎄 Quiero participar en el sorteo de Navidad</strong> con este nombre y
-                  teléfono, y acepto las{" "}
-                  <Link href="/navidad#bases" target="_blank" className="underline underline-offset-2">bases del sorteo</Link>.
-                  Así esta compra ya te suma números.
+                  <strong className="font-semibold">🎄 Sumame esta compra al sorteo de la canasta navideña</strong> (acepto las{" "}
+                  <Link href="/navidad#bases" target="_blank" className="underline underline-offset-2">bases del sorteo</Link>).
                 </span>
               </label>
             </div>
@@ -659,11 +657,11 @@ export default function CheckoutCliente({
             disabled={sinWhatsApp || verificando || problemasBloqueantes.length > 0}
             className="mt-6 w-full rounded-full bg-navy-500 py-4 text-sm font-medium text-crema-100 transition-colors hover:bg-navy-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-crema-400 disabled:text-navy-300 lg:w-auto lg:px-12"
           >
-            {verificando ? "Verificando precios y existencias…" : "Verificar y preparar pedido"}
+            {verificando ? "Verificando precios y existencias…" : "Revisar y enviar pedido"}
           </button>
           <p className="mt-3 text-[12.5px] font-light text-navy-400">
-            Este paso no cobra nada. Confirmamos existencias y total por WhatsApp; si pagás
-            con tarjeta, te enviamos un link de pago seguro de Greenpay.
+            Todavía no pagás nada. Te confirmamos por WhatsApp que haya existencias y el total.
+            Podés pagar en efectivo, SINPE Móvil o con tarjeta (te mandamos un link seguro de Greenpay).
           </p>
           </fieldset>
           <p role="alert" className="mt-4 text-sm text-red-700">{errorPedido}</p>
@@ -698,9 +696,8 @@ export default function CheckoutCliente({
             )}
             <CajaSorteo resumen={resumenSorteo} cargando={cargandoSorteo} mostrarEnvio={entrega === "coordinar"} />
             <p className="mt-3 text-[12.5px] font-light leading-relaxed text-navy-400">
-              Este es el subtotal de los productos. Si elegís envío, te confirmamos por WhatsApp la
-              cobertura, el costo y el plazo. Antes de que aceptés la compra te enviamos el resumen
-              completo: productos, envío, descuentos y total final.
+              Este es el subtotal de tus productos. Antes de que aceptés, te mandamos por WhatsApp el
+              total final con envío y descuentos.
             </p>
             <Link
               href="/carrito"

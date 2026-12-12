@@ -77,7 +77,7 @@ export const negocio = {
   horario: [{ dias: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], abre: "09:00", cierra: "19:00" }],
 
   /** Texto legible del horario, para mostrar en la página de contacto. */
-  horarioTexto: "Lunes a sábado, 9:00 a.m. – 7:00 p.m. Domingo: local cerrado. La web recibe pedidos todos los días.",
+  horarioTexto: "Tienda: lunes a sábado, 9 a.m. a 7 p.m. Web: abierta los 7 días.",
 
   /** Dominio final, sin barra al final. Necesario para el sitemap,
    *  las URLs canónicas y las vistas previas al compartir. */
@@ -92,11 +92,11 @@ export const negocio = {
    */
   entrega: {
     /** Para franjas y botones (corta). */
-    corta: "Entrega el mismo día en Heredia",
+    corta: "Entrega hoy en Heredia",
     /** Con la condición, para fichas y la página de envíos. */
     larga: "Entrega el mismo día en Heredia si pedís antes de las 4 p.m., de lunes a sábado",
     /** Lo de fuera de Heredia. */
-    resto: "Fuera de Heredia, el envío se cotiza por WhatsApp",
+    resto: "Al resto del país, por Uber Flash o Correos de Costa Rica, con costo cotizado por WhatsApp",
   },
 
   redes: {

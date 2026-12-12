@@ -30,11 +30,11 @@ export default function ContactoPage() {
   return (
     <section className="mx-auto max-w-2xl px-6 py-20">
       <h1 className="font-display text-headline leading-tight text-navy-500">
-        Contacto
+        Hablemos
       </h1>
       <p className="mt-3 text-[16.5px] font-light text-navy-400">
-        Escribinos por WhatsApp o visitanos en la tienda. Te ayudamos a elegir
-        lo que tu mascota realmente necesita.
+        ¿Dudas entre dos productos o no sabés qué talla? Escribinos por WhatsApp
+        o pasá por la tienda: te ayudamos a escoger.
       </p>
 
       {wa && (

@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { negocio, direccionCompleta } from "@/lib/negocio";
+import { negocio, urlWhatsApp } from "@/lib/negocio";
 import { connection } from "next/server";
 import { leerCampana } from "@/lib/campanaServidor";
 import { fechaLarga, zonasLegibles } from "@/lib/campana";
 
 export const metadata = {
-  title: "Entregas y cómo comprar",
+  title: "Envíos y retiro",
   description:
-    "Retiro sin costo en nuestra tienda de Heredia, entrega el mismo día en Heredia o envío cotizado por WhatsApp. " +
+    "Retiro gratis en nuestra tienda de Heredia, entrega el mismo día en Heredia o envío a todo el país por Uber Flash o Correos de Costa Rica. " +
     "Te confirmamos existencias, costo de envío y total antes de que pagués.",
   alternates: { canonical: "/envios" },
 };
@@ -28,55 +28,44 @@ export default async function EntregasPage() {
   const campana = (await leerCampana()).erp;
   const envioGratis = campana?.activa && campana.envio_gratis?.activo ? campana.envio_gratis : null;
   return <section className="mx-auto max-w-2xl px-6 py-16 text-navy-500">
-    <h1 className="font-display text-headline">Entregas y cómo comprar</h1>
+    <h1 className="font-display text-headline">Así te llega tu pedido</h1>
 
     {envioGratis && (
       <div className="mt-8 rounded-card border border-[#B3261E]/25 bg-[#FDF3F2] p-5">
-        <h2 className="text-xl">🎄 Envío gratis de Navidad</h2>
+        <h2 className="text-xl">🎄 Envío gratis hasta el {fechaLarga(envioGratis.hasta).replace(/ de \d{4}$/, "")}</h2>
         <p className="mt-2 leading-relaxed">
-          En pedidos web de más de ₡20.000 en productos, el envío es gratis en nuestra zona de cobertura en
-          Heredia{envioGratis.zonas.length ? `: distritos ${zonasLegibles(envioGratis.zonas)} del cantón central` : ""}.
-          Vale hasta el {fechaLarga(envioGratis.hasta)}.
+          Si tu pedido web pasa de ₡20.000, te lo llevamos gratis a{" "}
+          {envioGratis.zonas.length ? zonasLegibles(envioGratis.zonas).replace(/^Heredia\b/, "Heredia centro") : "nuestra zona de Heredia"}.
+          Vale hasta el {fechaLarga(envioGratis.hasta).replace(/ de \d{4}$/, "")}.
         </p>
         <p className="mt-2 text-[15px] leading-relaxed text-navy-400">
-          Un pedido de ₡20.000 exactos no califica: tiene que superar ese monto. El costo del envío no
-          cuenta para el monto. Fuera de esa zona, o en pedidos de ₡20.000 o menos, el envío se cotiza
-          como siempre. Al confirmar el pedido te mostramos si tu dirección califica.
+          Tiene que pasar de ₡20.000 en productos (₡20.000 exactos no califica). Para otras zonas o montos
+          menores, te cotizamos el envío.
         </p>
       </div>
     )}
 
-    <h2 className="mt-8 text-xl">Retiro en tienda</h2>
-    <p className="mt-3 leading-relaxed">Retirá sin costo en nuestra tienda: {direccionCompleta()}. Esperá la confirmación de que tu pedido está listo antes de visitarnos.</p>
+    <h2 className="mt-8 text-xl">Retiralo gratis en la tienda</h2>
+    <p className="mt-3 leading-relaxed">Estamos {negocio.direccion.linea}. Te escribimos por WhatsApp cuando tu pedido esté listo, y ahí pasás.</p>
     <p className="mt-3 leading-relaxed">{negocio.horarioTexto}</p>
 
-    <h2 className="mt-8 text-xl">Entrega el mismo día en Heredia</h2>
+    <h2 className="mt-8 text-xl">¿Lo necesitás hoy?</h2>
     <p className="mt-3 leading-relaxed">
-      {negocio.entrega.larga}. Te confirmamos la hora por WhatsApp.
+      Pedí antes de las 4 p.m. (lunes a sábado) y te lo llevamos hoy mismo en Heredia. Te confirmamos la hora por WhatsApp.
     </p>
 
-    <h2 className="mt-8 text-xl">Envío a domicilio</h2>
+    <h2 className="mt-8 text-xl">Envío a otras zonas</h2>
     <p className="mt-3 leading-relaxed">
-      {envioGratis ? "Fuera del envío gratis de Navidad, todavía" : "Todavía"} no tenemos tarifas fijas: el costo y el plazo dependen de la dirección de entrega, así que
-      te los cotizamos para cada pedido. Así funciona:
+      Fuera de Heredia te lo mandamos por Uber Flash o por Correos de Costa Rica, a cualquier parte del país.
+      El costo depende de tu dirección, así que te lo cotizamos en cada pedido. Son 3 pasos:
     </p>
     <ol className="mt-3 list-decimal space-y-3 pl-5 leading-relaxed">
-      <li>
-        Al confirmar el pedido elegí <strong>Coordinar envío</strong> y escribí provincia, cantón,
-        distrito y señas exactas. Marcar tu casa en el mapa es opcional, pero ayuda.
-      </li>
-      <li>
-        Enviá el mensaje por WhatsApp. Te respondemos en horario de atención con la cobertura (si
-        llegamos a tu zona), el costo del envío y el plazo de entrega.
-      </li>
-      <li>
-        Antes de que aceptés, te enviamos el resumen completo: productos, envío, cualquier otro cargo o
-        descuento y el total final. Si el envío no te conviene, podés cambiar a retiro en tienda o
-        cancelar, sin ningún costo.
-      </li>
+      <li>Elegí <strong>Envío a domicilio</strong> y poné tu dirección.</li>
+      <li>Te escribimos por WhatsApp con el costo, si va por Uber Flash o por Correos, y cuándo te llega.</li>
+      <li>Si te sirve, aceptás. Si no, lo retirás en la tienda o cancelás sin pagar nada.</li>
     </ol>
     <p className="mt-3 leading-relaxed">
-      El subtotal que ves en el carrito incluye únicamente los productos.
+      El subtotal del carrito es solo de productos; el envío va aparte.
     </p>
 
     <h2 className="mt-8 text-xl">Confirmación y pago</h2>
@@ -87,7 +76,7 @@ export default async function EntregasPage() {
       <li>Coordiná con la tienda la entrega, el total y el medio de pago.</li>
       <li>Si pagás con tarjeta, te enviamos un link de pago seguro de Greenpay por el total que aceptaste.</li>
     </ol>
-    <p className="mt-5">La web no cobra ni reserva productos al preparar el mensaje. AllPetcr.com no almacena datos de tarjetas.</p>
+    <p className="mt-5">En la web no pagás nada. Si pagás con tarjeta, es por un link seguro de Greenpay; nosotros no guardamos datos de tarjetas.</p>
     {campana?.activa && (
       <p className="mt-3">
         Si participás en el <Link href="/navidad" className="underline underline-offset-2">sorteo de Navidad</Link>,
@@ -98,6 +87,6 @@ export default async function EntregasPage() {
       ¿Tenés un código de <Link href="/manada" className="underline underline-offset-2">La manada</Link>?
       Escribilo al confirmar el pedido y te confirmamos el total con el descuento antes de que pagués.
     </p>
-    <Link href="/contacto" className="mt-8 inline-block rounded-full bg-navy-500 px-6 py-3 text-white">Consultar con la tienda</Link>
+    <a href={urlWhatsApp("Hola, tengo una consulta sobre un envío") || "/contacto"} target="_blank" rel="noopener noreferrer" className="mt-8 inline-block rounded-full bg-navy-500 px-6 py-3 text-white">Preguntanos por WhatsApp</a>
   </section>;
 }

@@ -31,30 +31,28 @@ export default function SobreNosotrosPage() {
         <div>
           <p className="text-label uppercase tracking-[0.14em] text-dorado-700">Sobre nosotros</p>
           <h1 className="mt-3 font-display text-headline leading-tight text-navy-500">
-            Ellos marcan el plan. Nosotros nos encargamos del resto.
+            Somos Oscar y Francisco, y esta es nuestra tienda
           </h1>
           <div className="mt-8 max-w-prose space-y-5 text-[16.5px] font-light leading-relaxed text-navy-400">
             <p>
-              Somos Oscar y Francisco, los dueños de AllPetcr.com. Abrimos en octubre de 2026 en Heredia, a
-              pocos pasos de la UNA.
+              Abrimos AllPetcr.com en octubre de 2026, en Heredia, a pocos pasos de la UNA.
             </p>
             <p>
-              Tu perro o tu gato no espera: quiere su comida a tiempo, su juguete favorito y su paseo. Nuestro
-              trabajo es que lo tengás sin complicarte.
+              Tu perro o tu gato no espera: quiere su comida a tiempo, su juguete favorito y su paseo. Nosotros
+              nos encargamos de que no le falte nada, sin que te compliqués.
             </p>
             <p>
-              Aquí no te atiende un call center: somos nosotros los que te recibimos en la tienda, te
-              contestamos el WhatsApp y armamos cada pedido. Cuando preguntás, te responde alguien que conoce
-              lo que vende.
+              Aquí no hay call center. Los mismos que te reciben en la tienda te contestan el WhatsApp y arman
+              tu pedido. Cuando preguntás, te responde alguien que conoce lo que vende.
             </p>
             <p>
-              Escogemos con cuidado lo que traemos para perros y gatos. Y si dudás entre dos productos,
-              preguntanos: te vamos a recomendar el que le sirve a tu mascota.
+              Escogemos con cuidado cada producto. Y si dudás entre dos, preguntanos: te recomendamos el que
+              le sirve a tu mascota.
             </p>
           </div>
 
           <div className="mt-10 rounded-card bg-crema-200 p-6 text-sm leading-relaxed text-navy-400">
-            <p className="font-medium text-navy-500">Visitanos</p>
+            <p className="font-medium text-navy-500">Vení a conocernos</p>
             <p className="mt-1">{direccionCompleta()}</p>
             <p className="mt-1">{negocio.horarioTexto}</p>
             <div className="mt-5 flex flex-wrap gap-3">

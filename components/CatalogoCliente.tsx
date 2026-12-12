@@ -334,7 +334,7 @@ export default function CatalogoCliente({
 
   return (
     <div className="mx-auto max-w-contenido px-4 py-6 sm:px-6 sm:py-12">
-      <h1 className="font-display text-[1.75rem] leading-tight text-navy-500 sm:text-headline">{soloOfertas ? "Ofertas" : especie ? `Productos para ${especie === "perro" ? "perros" : "gatos"}` : "Catálogo"}</h1>
+      <h1 className="font-display text-[1.75rem] leading-tight text-navy-500 sm:text-headline">{soloOfertas ? "Ofertas" : especie ? `Productos para ${especie === "perro" ? "perros" : "gatos"}` : "Todo para ellos"}</h1>
       {hayFiltros && <p className="mt-2 text-sm text-navy-400 sm:mt-3">{[busqueda && `Búsqueda: ${busqueda}`, ...catsElegidas.map((id) => nombrePorCategoria.get(id)), subActiva !== null && nombrePorCategoria.get(subActiva), ...marcas.map((m) => nombreMarca.get(m) ?? m), soloDisponibles && "Con existencias"].filter(Boolean).join(" · ")}</p>}
 
       {/* md, no lg: a ~900px (tablet) el panel de filtros a ancho completo
@@ -367,9 +367,9 @@ export default function CatalogoCliente({
               className="w-full min-w-0 appearance-none truncate bg-transparent outline-none"
             >
               <option value="relevancia">Disponibles primero</option>
-              <option value="precio-asc">Menor precio</option>
-              <option value="precio-desc">Mayor precio</option>
-              <option value="nombre">Nombre A–Z</option>
+              <option value="precio-asc">Más baratos primero</option>
+              <option value="precio-desc">Más caros primero</option>
+              <option value="nombre">De la A a la Z</option>
             </select>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="pointer-events-none absolute right-3.5" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </label>
@@ -600,7 +600,7 @@ export default function CatalogoCliente({
           <div className="mb-6 hidden flex-wrap items-center justify-between gap-4 border-b border-crema-400 pb-4 md:flex">
             <p role="status" aria-atomic="true" className="text-sm text-navy-400">
               {items.length}{" "}
-              {items.length === 1 ? "producto" : "productos"}
+              {items.length === 1 ? "producto" : "productos"} para perros y gatos
             </p>
             <label className="flex items-center gap-2 text-sm text-navy-400">
               Ordenar
@@ -610,9 +610,9 @@ export default function CatalogoCliente({
                 className="rounded-lg border border-crema-400 bg-white px-3 py-1.5 text-sm text-navy-500 outline-none focus:border-navy-300"
               >
                 <option value="relevancia">Disponibles primero</option>
-                <option value="precio-asc">Precio: menor a mayor</option>
-                <option value="precio-desc">Precio: mayor a menor</option>
-                <option value="nombre">Nombre A–Z</option>
+                <option value="precio-asc">Más baratos primero</option>
+                <option value="precio-desc">Más caros primero</option>
+                <option value="nombre">De la A a la Z</option>
               </select>
             </label>
           </div>
@@ -626,11 +626,11 @@ export default function CatalogoCliente({
               {busquedaDiferida.trim() ? (
                 <>
                   <p className="px-6 font-display text-xl text-navy-500">
-                    No encontramos «{busquedaDiferida.trim()}»
+                    No lo tenemos en la web… todavía
                   </p>
                   <p className="mx-auto mt-2 max-w-sm px-6 text-sm leading-relaxed text-navy-400">
-                    Puede que lo tengamos en la tienda o que te lo podamos conseguir. Escribinos y te
-                    respondemos.
+                    Buscaste «{busquedaDiferida.trim()}». Puede que esté en la tienda o que te lo
+                    consigamos. Escribinos y te decimos.
                   </p>
                 </>
               ) : (
@@ -701,7 +701,7 @@ export default function CatalogoCliente({
                 onClick={() => setVisibles((v) => v + 24)}
                 className="mt-4 rounded-full border border-crema-400 px-8 py-3 text-sm font-medium text-navy-500 transition-colors hover:border-navy-300 hover:bg-crema-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500"
               >
-                Cargar más
+                Ver más productos
               </button>
             </div>
           )}

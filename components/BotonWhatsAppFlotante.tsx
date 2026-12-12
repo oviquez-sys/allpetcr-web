@@ -26,7 +26,7 @@ export default function BotonWhatsAppFlotante() {
   const ruta = usePathname() ?? "";
   const href = urlWhatsApp("Hola, les escribo desde allpetcr.com");
   // En la portada y en /navidad (16/11/2026) el botón aparece recién al bajar:
-  // en un celular chico tapaba el botón «Registrarme para el sorteo».
+  // en un celular chico tapaba el botón «Quiero participar».
   const esperarScroll = ruta === "/" || ruta === "/navidad";
   const [bajo, setBajo] = useState(false);
   useEffect(() => {

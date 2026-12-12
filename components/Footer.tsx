@@ -23,17 +23,17 @@ const columnas = [
   },
   {
     // Cada enlace apunta a una página con contenido propio y vigente.
-    titulo: "Ayuda",
+    titulo: "Te ayudamos",
     enlaces: [
       { href: "/contacto", label: "Contacto" },
-      { href: "/envios", label: "Entregas y cómo comprar" },
+      { href: "/envios", label: "Envíos y retiro" },
       { href: "/devoluciones", label: "Cambios y devoluciones" },
       { href: "/terminos", label: "Términos y condiciones" },
       { href: "/privacidad", label: "Política de privacidad" },
     ],
   },
   {
-    titulo: "Nosotros",
+    titulo: "AllPet",
     enlaces: [
       { href: "/sobre-nosotros", label: "Sobre nosotros" },
       { href: "/manada?o=web-pie", label: "🐾 Unite a la manada" },
@@ -57,8 +57,8 @@ export default function Footer() {
                 sin inventar una variante de marca que no existe. */}
             <Marca variante="horizontal" monocromo className="h-7 w-auto text-white" />
             <p className="mt-4 max-w-xs text-sm font-light leading-relaxed text-navy-100">
-              Tienda de mascotas para perros y gatos. En línea y en Heredia,
-              Costa Rica.
+              Todo para ellos en un solo lugar. Tienda de perros y gatos en
+              Heredia, con pedidos en línea todos los días.
             </p>
 
             {/* NAP (nombre, dirección, teléfono). Es la señal principal del

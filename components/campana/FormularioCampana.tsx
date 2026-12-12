@@ -146,8 +146,8 @@ export default function FormularioCampana({ fuente, googleActivo, comoLlegar, fe
 
   return (
     <div className="rounded-card bg-white p-6 shadow-sm ring-1 ring-crema-400 sm:p-7">
-      <p className="text-center font-display text-[1.45rem] leading-tight text-navy-500">Registrate para el sorteo</p>
-      <p className="mt-1 text-center text-[14px] text-navy-400">Es gratis y no tenés que comprar nada.</p>
+      <p className="text-center font-display text-[1.45rem] leading-tight text-navy-500">Participá gratis por la canasta</p>
+      <p className="mt-1 text-center text-[14px] text-navy-400">No tenés que comprar nada. Te toma 30 segundos.</p>
 
       <form onSubmit={participar} noValidate className="mt-6 space-y-5" aria-busy={enviando}>
         <div>
@@ -183,7 +183,7 @@ export default function FormularioCampana({ fuente, googleActivo, comoLlegar, fe
         <label className="flex cursor-pointer items-start gap-3 p-1 text-[15px] leading-snug text-navy-500">
           <input type="checkbox" checked={promos} onChange={(e) => setPromos(e.target.checked)}
             className="mt-0.5 h-6 w-6 shrink-0 accent-navy-500" />
-          <span>Quiero que me avisen de promociones por WhatsApp <span className="text-navy-400">(opcional)</span></span>
+          <span>Avisame de ofertas por WhatsApp <span className="text-navy-400">(opcional)</span></span>
         </label>
 
         {error && (
@@ -192,7 +192,7 @@ export default function FormularioCampana({ fuente, googleActivo, comoLlegar, fe
 
         <button type="submit" disabled={enviando}
           className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-navy-500 text-[17px] font-semibold text-crema-100 transition-colors hover:bg-navy-600 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2">
-          {enviando ? "Confirmando con la tienda…" : error?.reintentar ? "Reintentar" : "Participar en el sorteo"}
+          {enviando ? "Confirmando con la tienda…" : error?.reintentar ? "Reintentar" : "¡Quiero participar!"}
         </button>
       </form>
 

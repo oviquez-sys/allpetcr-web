@@ -62,7 +62,7 @@ export function crearTextoPedido(
   if (datos.entrega === "retiro") {
     lineas.push("Entrega: retiro en tienda");
   } else {
-    lineas.push("Entrega: coordinar envío");
+    lineas.push("Entrega: envío a domicilio");
     const direccion = datos.direccion;
     const divisiones = [direccion?.provincia, direccion?.canton, direccion?.distrito]
       .filter((valor): valor is string => Boolean(valor?.trim()))

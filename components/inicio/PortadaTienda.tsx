@@ -30,26 +30,26 @@ export default function PortadaTienda({ consultaWa, prioridad = false }: { consu
 
         <div className="order-2 lg:order-1">
           <p className="text-label font-medium uppercase tracking-[0.16em] text-dorado-700">
-            Tienda de mascotas · Heredia, Costa Rica
+            Tienda de perros y gatos · Heredia
           </p>
           <h1 className="mt-3 font-display text-[2rem] leading-[1.05] text-navy-500 sm:text-[3rem] lg:text-[3.6rem]">
-            Ellos marcan el plan.
+            Ellos marcan el plan. <span className="block text-navy-400">Nosotros te lo llevamos.</span>
           </h1>
           {/* En celular va corta para que esta vista mida casi lo mismo que la
               del sorteo y la portada no salte al rotar. */}
           <p className="mt-2 max-w-md text-[15px] leading-relaxed text-navy-400 sm:hidden">
-            Alimento, accesorios e higiene para perros y gatos. Te confirmamos todo por WhatsApp antes de que pagués.
+            Pedí antes de las 4 p.m. y te llega hoy en Heredia.
           </p>
           <p className="mt-4 hidden max-w-md text-[17px] leading-relaxed text-navy-400 sm:block">
-            Alimento, accesorios e higiene para perros y gatos. En línea o en nuestra tienda de Heredia.
-            Armá tu pedido y te confirmamos existencias y total por WhatsApp antes de que pagués.
+            Cientos de productos de marcas como Hill&apos;s, NutriSource, Ruffwear y Zee.Dog. Pedí antes de las
+            4 p.m. y te llega hoy en Heredia, o retiralo gratis en la tienda.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3 sm:mt-6">
             <Link
               href="/catalogo"
               className="inline-flex items-center gap-2.5 rounded-full bg-navy-500 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-navy-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2"
             >
-              Ver productos
+              Comprar ahora
               <Flecha className="h-4 w-4" />
             </Link>
             {consultaWa && (
@@ -59,14 +59,14 @@ export default function PortadaTienda({ consultaWa, prioridad = false }: { consu
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center rounded text-sm font-medium text-navy-500 underline decoration-crema-500 underline-offset-[6px] hover:decoration-navy-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500"
               >
-                Consultar por WhatsApp
+                Preguntanos por WhatsApp
               </a>
             )}
             <Link
               href="#tienda"
               className="hidden min-h-11 sm:inline-flex items-center rounded text-sm font-medium text-navy-500 underline decoration-crema-500 underline-offset-[6px] hover:decoration-navy-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500"
             >
-              Visitanos en Heredia
+              Cómo llegar a la tienda
             </Link>
           </div>
         </div>

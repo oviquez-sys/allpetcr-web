@@ -34,7 +34,7 @@ export default function BotonCampana({ href, tono = "claro" }: { href: string; t
     <Link href={href}
       className={`inline-flex h-14 w-full items-center justify-center gap-2 rounded-full px-8 text-[17px] font-semibold shadow-md shadow-navy-900/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2 sm:w-auto ${
         oscuro ? "bg-dorado-500 text-navy-900 hover:bg-dorado-400" : "bg-navy-500 text-crema-100 hover:bg-navy-600"}`}>
-      Registrarme para el sorteo
+      Quiero participar
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
         strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
     </Link>

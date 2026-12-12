@@ -211,7 +211,7 @@ export default function TerminosPage() {
             <strong>Entrega a domicilio:</strong> el costo y el plazo de entrega te los{" "}
             {enLinea ? "mostramos en el resumen, antes de pagar" : "confirmamos por WhatsApp, en el resumen completo que recibís antes de aceptar la compra"}.
             Más detalles en{" "}
-            <Link href="/envios" className={enlaceLegal}>Entregas y cómo comprar</Link>.
+            <Link href="/envios" className={enlaceLegal}>Envíos y retiro</Link>.
           </li>
           <li>
             Si no cumplimos el plazo de entrega que aceptaste, podés cancelar la compra y te devolvemos todo lo

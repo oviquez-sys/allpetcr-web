@@ -63,9 +63,9 @@ export const metadata = { alternates: { canonical: "/" } };
  */
 
 const pasos = [
-  { n: "1", titulo: "Armá tu pedido", texto: "Sin registro y sin tarjeta." },
-  { n: "2", titulo: "Confirmamos por WhatsApp", texto: "Te confirmamos existencias y total antes de que pagués." },
-  { n: "3", titulo: "Retirás o te lo enviamos", texto: "Retiro sin costo o entrega el mismo día en Heredia (pedidos antes de las 4 p.m.)." },
+  { n: "1", titulo: "Elegí tus productos", texto: "Sin crear cuenta y sin tarjeta." },
+  { n: "2", titulo: "Te escribimos por WhatsApp", texto: "Confirmamos que hay y el total antes de que pagués." },
+  { n: "3", titulo: "Te llega o lo recogés", texto: "Entrega hoy en Heredia si pedís antes de las 4 p.m. Al resto del país, por Uber Flash o Correos de Costa Rica. O retiro gratis en la tienda." },
 ];
 
 /** Categorías con foto (17/11/2026): nombre corto para la fila de la portada
@@ -73,6 +73,7 @@ const pasos = [
  *  muestran: primero lo que más se compra. Una raíz nueva del ERP que no esté
  *  aquí aparece al final con su nombre completo. */
 const NOMBRE_CORTO: Record<string, string> = {
+  Alimento: "Alimento seco y húmedo",
   "Snacks y premios": "Snacks",
   "Comederos y bebederos": "Comederos",
   "Arena y sanitarios": "Arena",
@@ -138,7 +139,7 @@ export default async function HomePage() {
     // Alimentos solo aparece si hay alimento con existencia: una entrada que
     // lleva a una lista vacía promete algo que no hay.
     ...(totalAlimento > 0
-      ? [{ clave: "alimento", titulo: "Alimento y snacks", href: hrefCats(idsAlimento), total: totalAlimento, imagen: "/categorias/alimentos.jpg", posicion: "50% 60%" }]
+      ? [{ clave: "alimento", titulo: "Todo en alimentos", href: hrefCats(idsAlimento), total: totalAlimento, imagen: "/categorias/alimentos.jpg", posicion: "50% 60%" }]
       : []),
   ].filter((e) => e.total > 0);
 
@@ -202,17 +203,18 @@ export default async function HomePage() {
           El sorteo y la tienda en un solo bloque que cambia cada 10 s
           (components/inicio/PortadaRotativa.tsx). Antes eran dos bloques
           seguidos —uno crema y otro navy de pantalla completa— y los
-          productos quedaban a dos pantallas y media. Sin campaña, solo la
-          tienda. Mientras dure la campaña, el sorteo va primero: quien
-          escanea la tarjeta tiene que ver lo mismo que tiene en la mano. */}
+          productos quedaban a dos pantallas y media. Desde el 12/12 (revisión
+          del sitio) la tienda va PRIMERO: quien entra tiene que ver qué es
+          AllPet; el sorteo sigue en la franja roja de arriba y en la segunda
+          vista. */}
       <PortadaRotativa
-        etiquetas={[...(estadoNavidad !== "ninguna" ? ["el sorteo de Navidad"] : []), "la tienda", "el paseo"]}
+        etiquetas={["la tienda", ...(estadoNavidad !== "ninguna" ? ["el sorteo de Navidad"] : []), "el paseo"]}
         vistas={[
+          <PortadaTienda key="tienda" consultaWa={consultaWa} prioridad />,
           ...(estadoNavidad !== "ninguna"
             ? [<HeroCampana key="sorteo" estado={estadoNavidad} enPortada
                 sorteoEn={campana.erp?.sorteo_en ?? CAMPANA_IMPRESA.sorteo} />]
             : []),
-          <PortadaTienda key="tienda" consultaWa={consultaWa} prioridad={estadoNavidad === "ninguna"} />,
           <PortadaPaseo key="paseo" href={idsPaseo.length ? hrefCats(idsPaseo) : "/catalogo"} />,
         ]}
       />
@@ -224,9 +226,9 @@ export default async function HomePage() {
       <section aria-label="Por qué comprarnos" className="border-t border-crema-300 bg-crema-50">
         <ul className="mx-auto grid max-w-contenido gap-x-8 gap-y-2.5 px-4 py-4 text-[13.5px] leading-snug text-navy-500 sm:grid-cols-3 sm:px-6">
           {[
-            `Tienda real en Heredia: ${negocio.direccion.linea}`,
-            `${negocio.entrega.corta} (pedidos antes de las 4 p.m.)`,
-            "Te confirmamos existencias y total por WhatsApp antes de que pagués",
+            `${negocio.entrega.corta} si pedís antes de las 4 p.m.`,
+            `Retiro gratis en la tienda: ${negocio.direccion.linea}`,
+            "Pagás hasta que confirmemos tu pedido",
           ].map((t) => (
             <li key={t} className="flex items-start gap-2">
               <svg className="mt-0.5 h-4 w-4 shrink-0 text-dorado-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
@@ -301,7 +303,7 @@ export default async function HomePage() {
       <section className="border-t border-crema-300">
         <div className="mx-auto grid max-w-contenido gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_3fr] lg:items-start lg:gap-16 lg:py-16">
           <div>
-            <h2 className="font-display text-headline text-navy-500">Cómo comprar</h2>
+            <h2 className="font-display text-headline text-navy-500">Comprar es fácil</h2>
             <Link href="/envios" className={`mt-1 ${enlaceSecundario}`}>
               Envíos y retiro
             </Link>

@@ -180,7 +180,7 @@ export default function NavBar({ navegacion, fraseManada = null, ofertas = null,
         id={id}
         type="search"
         name="q"
-        placeholder="Buscar productos…"
+        placeholder="Buscá una marca o un producto…"
         className="w-full min-w-0 rounded bg-transparent text-sm text-navy-500 placeholder:text-navy-400 focus-visible:outline-none"
       />
       <button
@@ -225,8 +225,7 @@ export default function NavBar({ navegacion, fraseManada = null, ofertas = null,
               </Link>
             ) : (
               <AvisoBarra frase={fraseManada} normal={<>
-                Tienda en Heredia · Retiro sin costo
-                <span className="hidden sm:inline"> · Entrega el mismo día en Heredia</span>
+                Pedido antes de las 4 p.m., te llega hoy en Heredia
               </>} />
             )}
           </p>
@@ -234,13 +233,13 @@ export default function NavBar({ navegacion, fraseManada = null, ofertas = null,
             {whatsapp && (
               <li>
                 <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={enlaceBarra}>
-                  WhatsApp {negocio.telefonoVisible}
+                  Escribinos al {negocio.telefonoVisible}
                 </a>
               </li>
             )}
             <li>
               <Link href="/recompra" className={enlaceBarra}>
-                Repetir pedido
+                Volver a pedir
               </Link>
             </li>
             <li>
@@ -472,14 +471,14 @@ export default function NavBar({ navegacion, fraseManada = null, ofertas = null,
               </li>
               <li>
                 <Link href="/recompra" className={enlaceMovil}>
-                  Repetir pedido
+                  Volver a pedir
                 </Link>
                 <Link href="/contacto" className={enlaceMovil}>
                   Contacto
                 </Link>
                 {whatsapp && (
                   <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={enlaceMovil}>
-                    WhatsApp {negocio.telefonoVisible}
+                    Escribinos al {negocio.telefonoVisible}
                   </a>
                 )}
               </li>
