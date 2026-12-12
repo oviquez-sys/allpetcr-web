@@ -3,7 +3,7 @@ import Image from "next/image";
 import PortadaRotativa from "@/components/inicio/PortadaRotativa";
 import PortadaTienda from "@/components/inicio/PortadaTienda";
 import CarruselProductos from "@/components/inicio/CarruselProductos";
-import BandaLifestyle from "@/components/inicio/BandaLifestyle";
+import PortadaPaseo from "@/components/inicio/PortadaPaseo";
 import CategoriasConFoto from "@/components/inicio/CategoriasConFoto";
 import TiendaFisica from "@/components/inicio/TiendaFisica";
 import Marcas from "@/components/inicio/Marcas";
@@ -206,13 +206,14 @@ export default async function HomePage() {
           tienda. Mientras dure la campaña, el sorteo va primero: quien
           escanea la tarjeta tiene que ver lo mismo que tiene en la mano. */}
       <PortadaRotativa
-        etiquetas={estadoNavidad !== "ninguna" ? ["el sorteo de Navidad", "la tienda"] : ["la tienda"]}
+        etiquetas={[...(estadoNavidad !== "ninguna" ? ["el sorteo de Navidad"] : []), "la tienda", "el paseo"]}
         vistas={[
           ...(estadoNavidad !== "ninguna"
             ? [<HeroCampana key="sorteo" estado={estadoNavidad} enPortada
                 sorteoEn={campana.erp?.sorteo_en ?? CAMPANA_IMPRESA.sorteo} />]
             : []),
           <PortadaTienda key="tienda" consultaWa={consultaWa} prioridad={estadoNavidad === "ninguna"} />,
+          <PortadaPaseo key="paseo" href={idsPaseo.length ? hrefCats(idsPaseo) : "/catalogo"} />,
         ]}
       />
 
@@ -290,15 +291,8 @@ export default async function HomePage() {
           sinAlimentos={!!regalia?.excluye_alimentos} />
       )}
 
-      {/* ── 4. BANDA LIFESTYLE ──────────────────────────────────────────── */}
-      <BandaLifestyle
-        titulo="La calle es de los dos."
-        texto="Correas, arneses y collares para cada salida."
-        cta="Ver correas y arneses"
-        href={idsPaseo.length ? hrefCats(idsPaseo) : "/catalogo"}
-        imagen="/categorias/paseo.jpg"
-        posicion="center 60%"
-      />
+      {/* ── 4. BANDA LIFESTYLE: desde el 12/12/2026 es la tercera vista de la
+          portada rotativa (PortadaPaseo), a pedido de Oscar. */}
 
       {/* ── 6. CÓMO COMPRAR ─────────────────────────────────────────────────
           Responde "no veo botón de pagar, ¿cómo compro?". Una tienda sin
