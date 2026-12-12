@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import BloqueEditorial, { Flecha } from "@/components/inicio/BloqueEditorial";
+import PortadaRotativa from "@/components/inicio/PortadaRotativa";
+import PortadaTienda from "@/components/inicio/PortadaTienda";
 import CarruselProductos from "@/components/inicio/CarruselProductos";
 import BandaLifestyle from "@/components/inicio/BandaLifestyle";
 import CategoriasConFoto from "@/components/inicio/CategoriasConFoto";
@@ -189,163 +190,45 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* ── 0. CAMPAÑA (16/11/2026) ────────────────────────────────────────
-          Primer bloque bajo el encabezado mientras dure la Navidad AllPet
-          2026: quien escanea la tarjeta tiene que ver lo mismo que tiene en
-          la mano. Lo decide el ERP (lib/campana.ts); sin campaña no aparece. */}
-      {estadoNavidad !== "ninguna" && (
-        <HeroCampana estado={estadoNavidad} sorteoEn={campana.erp?.sorteo_en ?? CAMPANA_IMPRESA.sorteo} />
-      )}
+      {/* ── 0+1. PORTADA ROTATIVA (12/12/2026, pedido de Oscar) ────────────
+          El sorteo y la tienda en un solo bloque que cambia cada 10 s
+          (components/inicio/PortadaRotativa.tsx). Antes eran dos bloques
+          seguidos —uno crema y otro navy de pantalla completa— y los
+          productos quedaban a dos pantallas y media. Sin campaña, solo la
+          tienda. Mientras dure la campaña, el sorteo va primero: quien
+          escanea la tarjeta tiene que ver lo mismo que tiene en la mano. */}
+      <PortadaRotativa
+        etiquetas={estadoNavidad !== "ninguna" ? ["el sorteo de Navidad", "la tienda"] : ["la tienda"]}
+        vistas={[
+          ...(estadoNavidad !== "ninguna"
+            ? [<HeroCampana key="sorteo" estado={estadoNavidad} enPortada
+                sorteoEn={campana.erp?.sorteo_en ?? CAMPANA_IMPRESA.sorteo} />]
+            : []),
+          <PortadaTienda key="tienda" consultaWa={consultaWa} prioridad={estadoNavidad === "ninguna"} />,
+        ]}
+      />
 
-      {/* ── 1. HERO: LA TIENDA REAL ───────────────────────────────────────
-          27/10/2026, a pedido de Oscar ("lo que más quiero es la confianza
-          del cliente"): la foto de portada es la fachada real del local en
-          Heredia (retocada, con todo tal como está), en lugar de la escena
-          generada de perro y gato en una terraza que no existe. Quien llega
-          desde Instagram ve primero que hay una tienda de verdad, con
-          dirección, a la que puede ir.
-
-          ESCRITORIO (lg+): texto a la izquierda sobre navy y la foto entera a
-          la derecha, sin texto encima. Así la fachada y la vitrina se ven
-          limpias, y la foto (1672 px de ancho) se muestra a su tamaño real o
-          menor: nunca se estira hasta verse borrosa en una pantalla grande.
-          El navy del fondo es el mismo de la fachada, así que se funden.
-
-          CELULAR Y TABLET (< lg): la foto arriba (4:3 / 16:9, el rótulo
-          siempre queda dentro del recorte) y el texto abajo sobre el navy.
-
-          `preload` + `fetchPriority="high"`: es el elemento LCP. */}
-      <section className="relative isolate overflow-hidden bg-navy-500">
-        <div className="relative lg:grid lg:h-[calc(100svh-104px)] lg:max-h-[820px] lg:min-h-[600px] lg:grid-cols-[max(440px,calc((100vw-1180px)/2+540px))_minmax(0,1fr)]">
-          <div className="relative aspect-[16/10] bg-navy-500 sm:aspect-[16/9] lg:order-2 lg:aspect-auto lg:h-full">
-            <Image
-              src="/portada/allpet-fachada-heredia.jpg"
-              alt="Fachada de la tienda AllPetcr.com en Heredia: rótulo azul con el logo y vitrina con ropa, juguetes, camas, rascadores y alimento para perros y gatos"
-              fill
-              preload
-              fetchPriority="high"
-              sizes="(min-width: 1024px) 60vw, 100vw"
-              className="object-cover object-[50%_30%]"
-            />
-            <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-navy-500 to-transparent lg:hidden" aria-hidden="true" />
-            <div className="absolute inset-y-0 left-0 hidden w-24 bg-gradient-to-r from-navy-500 to-transparent lg:block" aria-hidden="true" />
-          </div>
-
-          <div className="relative mx-auto flex max-w-contenido px-4 pb-9 pt-1 sm:px-6 sm:pb-16 lg:order-1 lg:mx-0 lg:h-full lg:max-w-none lg:items-center lg:py-12 lg:pl-[max(1.5rem,calc((100vw-1180px)/2+1.5rem))] lg:pr-10">
-            <div className="max-w-3xl text-white">
-              <p className="text-label font-medium uppercase tracking-[0.16em] text-white/85">
-                Tienda de mascotas · Heredia, Costa Rica
-              </p>
-              {/* Un solo h1 por página, y es la declaración de marca, no el
-                  nombre (el logo ya está en el encabezado). Copy aprobado por
-                  Oscar el 26/09/2026: "Ellos marcan el plan." abre la idea que
-                  retoma "¿Cuál es el plan hoy?" más abajo. Las palabras para
-                  Google (tienda de mascotas, Heredia, perros, gatos) van en el
-                  antetítulo y el subtítulo, no en el h1. */}
-              <h1 className="mt-3 font-display text-[2.6rem] leading-[1.02] sm:mt-4 sm:text-hero lg:text-[4.25rem]">Ellos marcan el plan.</h1>
-              <p className="mt-3 max-w-md text-base font-light leading-relaxed text-white/90 sm:mt-5 sm:text-[17px]">
-                Alimento, accesorios e higiene para perros y gatos. En línea o
-                en nuestra tienda de Heredia.
-              </p>
-              {/* Cómo se compra, en la primera pantalla (auditoría F1-01 y
-                  F12-01): quien llega desde Instagram no debe bajar seis
-                  bloques para enterarse de que no hay pago en línea. */}
-              <p className="mt-3 max-w-md text-[15px] font-medium leading-relaxed text-white sm:text-base">
-                Armá tu pedido y confirmalo por WhatsApp. Te confirmamos
-                existencias y total antes de que pagués.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 sm:mt-8 sm:gap-y-4">
-                <Link
-                  href="/catalogo"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-white px-8 py-4 text-sm font-medium text-navy-500 transition-colors hover:bg-crema-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900"
-                >
-                  Ver productos
-                  <Flecha className="h-4 w-4" />
+      {/* ── 2. ¿QUÉ ANDÁS BUSCANDO? (12/12/2026) ───────────────────────────
+          Un solo bloque: Perros y Gatos como botones y debajo todas las
+          categorías con foto. Antes había además tres fotos grandes
+          (Perros, Gatos, Alimentos) que repetían lo mismo. */}
+      <section className="border-t border-crema-300 bg-white">
+        <div className="mx-auto max-w-contenido px-4 py-10 sm:px-6 lg:py-14">
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+            <h2 className="font-display text-seccion text-navy-500">¿Qué andás buscando?</h2>
+            <div className="flex flex-wrap gap-2">
+              {entradas.map((e) => (
+                <Link key={e.clave} href={e.href}
+                  className="inline-flex h-11 items-center gap-2 rounded-full border border-crema-400 bg-white px-5 text-sm font-medium text-navy-500 transition-colors hover:border-navy-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2">
+                  {e.titulo}
+                  <span className="text-xs font-normal tabular-nums text-navy-400">{e.total}</span>
                 </Link>
-                {consultaWa && (
-                  <a
-                    href={consultaWa}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center rounded text-sm font-medium text-white underline decoration-white/50 underline-offset-[6px] transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    Consultar por WhatsApp
-                  </a>
-                )}
-                <Link
-                  href="#tienda"
-                  className="inline-flex min-h-11 items-center rounded text-sm font-medium text-white underline decoration-white/50 underline-offset-[6px] transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                >
-                  Visitanos en Heredia
-                </Link>
-              </div>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ── 2. PARA QUIÉN COMPRÁS ───────────────────────────────────────────
-          CASI A SANGRE (27/09/2026, a pedido de Oscar): dentro del contenedor
-          de 1180 px, en una pantalla ancha las tres fotos quedaban chicas y
-          con dos franjas blancas a los costados. Ahora la grilla ocupa todo
-          el ancho —con un margen fino y separación mínima entre fotos, como
-          el hero— y el título se alinea con el borde de las fotos.
-          Los bloques crecen a lo ancho, NO a lo alto: las fotos son
-          horizontales, y un bloque más alto las recortaría (efecto zoom).
-          Tope de 2000 px para que en monitores enormes no se vuelvan murales.
-
-          En el celular van una debajo de otra, a lo ancho y horizontales
-          (27/09/2026): dos bloques de 176 px lado a lado recortaban la foto
-          y el título chocaba con la flecha. En tablet, la primera a lo ancho
-          y las otras dos lado a lado; en escritorio, las tres en fila. */}
-      <section className="pb-10 pt-10 lg:pb-16 lg:pt-16">
-        <div className="mx-auto flex max-w-[2000px] items-end justify-between gap-6 px-4 sm:px-6">
-          <h2 className="font-display text-seccion text-navy-500">¿Qué andás buscando?</h2>
-          <Link href="/catalogo" className={`hidden sm:inline-flex ${enlaceSecundario}`}>
-            Ver todo el catálogo
-          </Link>
-        </div>
-        {/* Celular (17/11/2026): las tres fotos se deslizan de lado, a 80 %
-            del ancho y horizontales (no se recortan), en vez de ir una debajo
-            de la otra: eran casi una pantalla cada una. Tablet y compu, igual
-            que antes. */}
-        <div className={`sin-barra mx-auto mt-6 flex max-w-[2000px] snap-x snap-mandatory gap-2 overflow-x-auto scroll-px-2 px-2 sm:mt-8 sm:grid sm:grid-cols-2 sm:gap-3 sm:overflow-visible sm:px-3 lg:mt-10 ${entradas.length === 3 ? "lg:grid-cols-3" : ""}`}>
-          {entradas.map((e, i) => (
-            <BloqueEditorial
-              key={e.clave}
-              titulo={e.titulo}
-              href={e.href}
-              detalle={`${e.total} productos`}
-              imagen={e.imagen}
-              posicion={e.posicion}
-              // En el celular cada una ocupa 80 % del ancho; en tablet la
-              // primera de tres ocupa dos columnas. Declarar menos de lo que
-              // ocupa hace que el teléfono baje media resolución y se vea
-              // blanda (auditoría de rendimiento, 26/09/2026).
-              sizes={
-                entradas.length !== 3
-                  ? "(max-width: 640px) 80vw, 50vw"
-                  : i === 0
-                    ? "(max-width: 640px) 80vw, (max-width: 1024px) 100vw, 34vw"
-                    : "(max-width: 640px) 80vw, (max-width: 1024px) 50vw, 34vw"
-              }
-              className={
-                // Horizontales, con la forma de las fotos (3:2), para que se
-                // vean casi completas: un bloque cuadrado o vertical recorta
-                // los costados y se ve "con zoom" (pedido de Oscar, 27/09).
-                `w-[80%] shrink-0 snap-start sm:w-auto ${
-                  entradas.length === 3 && i === 0
-                    ? "aspect-[3/2] sm:col-span-2 lg:col-span-1"
-                    : "aspect-[3/2] sm:aspect-[4/3] lg:aspect-[3/2]"
-                }`
-              }
-            />
-          ))}
-        </div>
-
-        {/* Todas las categorías con foto (17/11/2026). */}
-        <div className="mx-auto mt-8 max-w-contenido px-4 sm:px-6 lg:mt-12">
-          <CategoriasConFoto categorias={categoriasFoto} />
+          <div className="mt-8">
+            <CategoriasConFoto categorias={categoriasFoto} />
+          </div>
         </div>
       </section>
 

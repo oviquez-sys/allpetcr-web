@@ -25,23 +25,28 @@ import { negocio } from "@/lib/negocio";
  * inscribe, falta el sorteo) y finalizada («Este sorteo finalizó»).
  */
 export default function HeroCampana({
-  estado, sorteoEn = CAMPANA_IMPRESA.sorteo, comoTitulo = "h2", destinoRegistro = "/navidad#registro",
+  estado, sorteoEn = CAMPANA_IMPRESA.sorteo, comoTitulo = "h2", destinoRegistro = "/navidad#registro", enPortada = false,
 }: {
   estado: Exclude<EstadoCampana, "ninguna">;
   sorteoEn?: string;
   /** h1 en /navidad; h2 en la portada (la portada ya tiene su h1). */
   comoTitulo?: "h1" | "h2";
   destinoRegistro?: string;
+  /** Dentro de la portada rotativa (12/12/2026): sin la franja de colores
+   *  y con aire abajo para los puntos del carrusel. */
+  enPortada?: boolean;
 }) {
   const Titulo = comoTitulo;
   const fecha = fechaLarga(sorteoEn);
 
   return (
-    <section aria-labelledby="titulo-campana" className="relative overflow-hidden bg-[#FDF8F3]">
+    // 12/12/2026: fondo blanco (antes el crema de la tarjeta, #FDF8F3). La
+    // ilustración tiene los bordes difuminados, así que se funde igual.
+    <section aria-labelledby="titulo-campana" className="relative overflow-hidden bg-white">
       {/* Una sola ilustración en tres zonas de grilla: arriba (título),
           ilustración y abajo (fecha y botón). En celular van una debajo de
           otra; en escritorio la ilustración ocupa la columna derecha. */}
-      <div className="mx-auto grid max-w-contenido items-center gap-x-10 px-4 pb-6 pt-4 [grid-template-areas:'arriba'_'imagen'_'abajo'] sm:px-6 sm:pb-10 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:grid-rows-[auto_auto] lg:py-12 lg:[grid-template-areas:'arriba_imagen'_'abajo_imagen']">
+      <div className={`mx-auto grid max-w-contenido items-center gap-x-10 px-4 pt-4 ${enPortada ? "pb-12 sm:pb-14 lg:pb-16" : "pb-6 sm:pb-10 lg:pb-12"} [grid-template-areas:'arriba'_'imagen'_'abajo'] sm:px-6 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:grid-rows-[auto_auto] lg:pt-12 lg:[grid-template-areas:'arriba_imagen'_'abajo_imagen']`}>
         <div className="[grid-area:arriba] lg:self-end">
           {/* La fecha del sorteo va arriba, como etiqueta: en un celular chico
               es lo que permite que el botón entre en la primera pantalla. */}
@@ -110,7 +115,9 @@ export default function HeroCampana({
         </div>
       </div>
       {/* Franja de los colores de la marca, como cierre del bloque. */}
-      <div className="h-1.5 bg-[linear-gradient(90deg,#B3261E_0_33%,#CC9539_33%_66%,#011B44_66%)]" aria-hidden="true" />
+      {!enPortada && (
+        <div className="h-1.5 bg-[linear-gradient(90deg,#B3261E_0_33%,#CC9539_33%_66%,#011B44_66%)]" aria-hidden="true" />
+      )}
     </section>
   );
 }

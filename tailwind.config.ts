@@ -31,15 +31,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Fondos cálidos: la base que da el aire.
+        // Fondos. 12/12/2026, a pedido de Oscar («ya no me gusta ese beige»):
+        // los cálidos pasan a grises fríos casi blancos, con un toque del
+        // azul de la marca. Se conserva el nombre «crema» para no tocar los
+        // cientos de clases que lo usan; ahora es el gris claro de la página.
         crema: {
-          DEFAULT: "#FAF8F4",
-          50: "#FDFCFA",
-          100: "#FAF8F4",
-          200: "#F5F0E8",
-          300: "#F0EBE1",
-          400: "#E6DFD4",
-          500: "#D8CDBC",
+          DEFAULT: "#F6F7F9",
+          50: "#FBFCFD",
+          100: "#F6F7F9",
+          200: "#F0F2F5",
+          300: "#E8EBEF",
+          400: "#DDE1E7",
+          500: "#C5CCD5",
         },
         // Tinta: la identidad de marca. El 500 es el azul exacto del logo.
         navy: {

@@ -1,0 +1,76 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Flecha } from "./BloqueEditorial";
+
+/**
+ * Vista «tienda» de la portada (12/12/2026). Antes era un bloque navy de
+ * pantalla completa; ahora es claro, como la vista del sorteo, para que al
+ * rotar no salte de un fondo oscuro a uno claro. La foto es la fachada real
+ * del local (pedido de Oscar del 27/10: «lo que más quiero es la confianza
+ * del cliente»).
+ *
+ * Aquí está el único h1 de la página (copy aprobado el 26/09/2026).
+ */
+export default function PortadaTienda({ consultaWa, prioridad = false }: { consultaWa: string | null; prioridad?: boolean }) {
+  return (
+    <div className="bg-white">
+      <div className="mx-auto grid max-w-contenido items-center gap-5 px-4 pb-14 pt-5 sm:px-6 sm:pb-16 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12 lg:py-14">
+        <div className="relative order-1 aspect-[2/1] overflow-hidden rounded-2xl bg-navy-500 lg:order-2 lg:aspect-[4/3]">
+          <Image
+            src="/portada/allpet-fachada-heredia.jpg"
+            alt="Fachada de la tienda AllPetcr.com en Heredia: rótulo azul con el logo y vitrina con ropa, juguetes, camas, rascadores y alimento para perros y gatos"
+            fill
+            sizes="(min-width: 1024px) 620px, 100vw"
+            // Sin sorteo es lo primero que se ve (elemento LCP).
+            preload={prioridad}
+            fetchPriority={prioridad ? "high" : "auto"}
+            className="object-cover object-[50%_30%]"
+          />
+        </div>
+
+        <div className="order-2 lg:order-1">
+          <p className="text-label font-medium uppercase tracking-[0.16em] text-dorado-700">
+            Tienda de mascotas · Heredia, Costa Rica
+          </p>
+          <h1 className="mt-3 font-display text-[2rem] leading-[1.05] text-navy-500 sm:text-[3rem] lg:text-[3.6rem]">
+            Ellos marcan el plan.
+          </h1>
+          {/* En celular va corta para que esta vista mida casi lo mismo que la
+              del sorteo y la portada no salte al rotar. */}
+          <p className="mt-2 max-w-md text-[15px] leading-relaxed text-navy-400 sm:hidden">
+            Alimento, accesorios e higiene para perros y gatos. Te confirmamos todo por WhatsApp antes de que pagués.
+          </p>
+          <p className="mt-4 hidden max-w-md text-[17px] leading-relaxed text-navy-400 sm:block">
+            Alimento, accesorios e higiene para perros y gatos. En línea o en nuestra tienda de Heredia.
+            Armá tu pedido y te confirmamos existencias y total por WhatsApp antes de que pagués.
+          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3 sm:mt-6">
+            <Link
+              href="/catalogo"
+              className="inline-flex items-center gap-2.5 rounded-full bg-navy-500 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-navy-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2"
+            >
+              Ver productos
+              <Flecha className="h-4 w-4" />
+            </Link>
+            {consultaWa && (
+              <a
+                href={consultaWa}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center rounded text-sm font-medium text-navy-500 underline decoration-crema-500 underline-offset-[6px] hover:decoration-navy-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500"
+              >
+                Consultar por WhatsApp
+              </a>
+            )}
+            <Link
+              href="#tienda"
+              className="hidden min-h-11 sm:inline-flex items-center rounded text-sm font-medium text-navy-500 underline decoration-crema-500 underline-offset-[6px] hover:decoration-navy-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500"
+            >
+              Visitanos en Heredia
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -8,24 +8,26 @@ import BotonCampana from "./BotonCampana";
  */
 export default function BandaCampana({ zonas }: { zonas: string[] }) {
   return (
-    <section aria-labelledby="titulo-banda-campana" className="superficie-navy text-crema-100">
-      <div className="franja-dorada" />
-      <div className="mx-auto max-w-contenido px-4 py-14 sm:px-6 lg:py-16">
+    // 12/12/2026: deja de ser una banda navy (la portada tenía tres bloques
+    // oscuros). Ahora es una tarjeta clara con el borde rojo del sorteo.
+    <section aria-labelledby="titulo-banda-campana" className="bg-white">
+      <div className="mx-auto max-w-contenido px-4 py-12 sm:px-6 lg:py-16">
+      <div className="rounded-2xl border border-crema-300 border-t-4 border-t-[#B3261E] bg-crema-50 p-6 sm:p-8 lg:p-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-label uppercase text-dorado-300">Navidad AllPet 2026</p>
-            <h2 id="titulo-banda-campana" className="mt-2 font-display text-seccion">Más compras, más números</h2>
-            <p className="mt-3 max-w-xl text-[16px] font-light text-crema-200">
+            <p className="text-label font-medium uppercase text-[#B3261E]">Navidad AllPet 2026</p>
+            <h2 id="titulo-banda-campana" className="mt-2 font-display text-seccion text-navy-500">Más compras, más números</h2>
+            <p className="mt-3 max-w-xl text-[16px] text-navy-400">
               Registrate gratis y cada compra te acerca a la canasta. El sorteo es el 24 de diciembre.
             </p>
           </div>
-          <div className="shrink-0"><BotonCampana href="/navidad#registro" tono="oscuro" /></div>
+          <div className="shrink-0"><BotonCampana href="/navidad#registro" /></div>
         </div>
         <div className="mt-8">
-          <BeneficiosCampana zonas={zonas} variante="oscuro" />
+          <BeneficiosCampana zonas={zonas} />
         </div>
       </div>
-      <div className="franja-dorada" />
+      </div>
     </section>
   );
 }
