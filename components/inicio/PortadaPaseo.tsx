@@ -13,12 +13,12 @@ export default function PortadaPaseo({ href }: { href: string }) {
   return (
     <div className="bg-white">
       <div className="mx-auto grid max-w-contenido items-center gap-5 px-4 pb-14 pt-5 sm:px-6 sm:pb-16 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12 lg:py-14">
-        <div className="relative order-1 aspect-[2/1] overflow-hidden rounded-2xl bg-navy-500 lg:order-2 lg:aspect-[4/3]">
+        <div className="relative order-1 aspect-[2/1] overflow-hidden rounded-2xl bg-navy-500 lg:order-2 lg:aspect-[16/10]">
           <Image
             src="/categorias/paseo.jpg"
             alt="Persona paseando a su perro con correa al atardecer"
             fill
-            sizes="(min-width: 1024px) 620px, 100vw"
+            sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover object-[50%_60%]"
           />
         </div>

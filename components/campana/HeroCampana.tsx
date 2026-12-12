@@ -126,7 +126,7 @@ function Ilustracion({ className = "" }: { className?: string }) {
   return (
     // Bordes difuminados: la ilustración viene recortada de la tarjeta y sin
     // esto se le veían los cortes rectos sobre el crema.
-    <div className={`relative mx-auto aspect-[766/437] h-auto w-full max-w-[640px] max-h-[23svh] sm:max-h-[34svh] lg:max-h-none ${className}`}
+    <div className={`relative mx-auto aspect-[766/437] h-auto w-full max-w-[820px] max-h-[23svh] sm:max-h-[34svh] lg:max-h-none ${className}`}
       style={{
         WebkitMaskImage: "linear-gradient(to right, transparent, #000 7%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 94%, transparent)",
         WebkitMaskComposite: "source-in",
@@ -139,7 +139,7 @@ function Ilustracion({ className = "" }: { className?: string }) {
         fill
         preload
         fetchPriority="high"
-        sizes="(min-width: 1024px) 600px, 100vw"
+        sizes="(min-width: 1024px) 820px, 100vw"
         className="object-contain"
       />
     </div>

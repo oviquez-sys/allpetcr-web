@@ -116,7 +116,7 @@ function TarjetaProducto({ producto, cargaPrioritaria = false, tallas, diferida 
               alt=""
               fill
               {...(cargaPrioritaria ? { priority: true } : { loading: "lazy" as const })}
-              sizes="(max-width: 640px) 48vw, (max-width: 1280px) 32vw, 380px"
+              sizes="(max-width: 640px) 48vw, (max-width: 1280px) 32vw, 440px"
               placeholder="blur"
               blurDataURL={RELLENO_SHIMMER}
               className="object-contain p-[6%] transition-transform duration-300 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"

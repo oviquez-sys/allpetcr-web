@@ -41,7 +41,7 @@ export default function CategoriasConFoto({ categorias }: { categorias: Categori
                   alt=""
                   fill
                   loading="lazy"
-                  sizes="(min-width: 1024px) 150px, 24vw"
+                  sizes="(min-width: 1024px) 240px, 24vw"
                   className="object-contain p-[12%] transition-transform duration-300 ease-out group-hover:scale-[1.06] motion-reduce:transition-none"
                 />
               )}

@@ -104,7 +104,9 @@ const config: Config = {
         card: "16px",
       },
       maxWidth: {
-        contenido: "1180px",
+        // 12/12/2026, pedido de Oscar: aprovechar toda la pantalla. Antes 1180px
+        // dejaba casi 400px vacíos a cada lado en un monitor de 1920.
+        contenido: "1680px",
       },
     },
   },

@@ -88,7 +88,7 @@ export default function TiendaFisica() {
               src={FOTO_TIENDA.src}
               alt={FOTO_TIENDA.alt}
               fill
-              sizes="(max-width: 1024px) 100vw, 560px"
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />
           </div>
