@@ -16,7 +16,7 @@ import { leerCampana } from "@/lib/campanaServidor";
 import { CAMPANA_IMPRESA, estadoCampana } from "@/lib/campana";
 import { ESPECIES, esParaEspecie, hrefEspecie, hrefCats, idsRama, RAICES_ALIMENTO } from "@/lib/navegacion";
 import { puntajeFicha } from "@/lib/publicacion";
-import { armarVitrina } from "@/lib/vitrina";
+import { armarVitrina, rangoMarca } from "@/lib/vitrina";
 import { connection } from "next/server";
 import { getCategoriasPublico, getProductosPublico } from "@/lib/data";
 import { urlWhatsApp } from "@/lib/negocio";
@@ -28,7 +28,7 @@ export const metadata = { alternates: { canonical: "/" } };
  * ── EL ORDEN
  *   1. Hero de campaña        una foto, una frase, un botón
  *   2. Perros · Gatos · Alim.  ¿para quién comprás? (tres piezas con foto)
- *   3. En la tienda hoy        producto real, con existencia
+ *   3. Nuestros favoritos      temas y marcas destacadas, con existencia (12/12)
  *   3b. La manada (14/10/2026) invitación con el regalo de bienvenida
  *   4. Banda lifestyle         la pausa: para qué se compra
  *   (5. Comprar por actividad: retirada el 17/11/2026, ver abajo)
@@ -157,11 +157,14 @@ export default async function HomePage() {
     .map((c) => {
       const rama = new Set(idsRama(categorias, c.id));
       const enRama = disponibles.filter((p) => p.categoria_id !== null && rama.has(p.categoria_id));
+      // Desde el 12/12 las marcas destacadas (lib/vitrina.ts) ponen la foto
+      // de la categoría antes que cualquier otra marca.
+      const puntos = (p: (typeof enRama)[number]) =>
+        (p.destacado_home ? 20 : 0) + (rangoMarca(p) >= 0 ? 10 : 0) +
+        ((p.marca ?? "").trim() ? 3 : 0) + puntajeFicha(p);
       const elegido = enRama
         .filter((p) => p.imagen)
-        .sort((a, b) =>
-          (b.destacado_home ? 10 : 0) + ((b.marca ?? "").trim() ? 3 : 0) + puntajeFicha(b) -
-          ((a.destacado_home ? 10 : 0) + ((a.marca ?? "").trim() ? 3 : 0) + puntajeFicha(a)))[0];
+        .sort((a, b) => puntos(b) - puntos(a) || b.precio_venta - a.precio_venta)[0];
       return {
         id: c.id, nombre: NOMBRE_CORTO[c.nombre] ?? c.nombre, href: hrefCats([c.id]),
         total: enRama.length, imagen: elegido?.imagen ?? null, orden: posicion(c.nombre),
@@ -179,7 +182,12 @@ export default async function HomePage() {
   //
   // Ocho, no doce (26/09/2026): dos filas de cuatro en escritorio. Una
   // tercera fila convertía la portada en el catálogo.
-  const vitrina = armarVitrina(disponibles, 8);
+  const idsJuguetes = new Set(idsPorNombre(["Juguetes"]).flatMap((id) => idsRama(categorias, id)));
+  const vitrina = armarVitrina(disponibles, 8, {
+    idsJuguetes,
+    idsAlimento: new Set(idsAlimento.flatMap((id) => idsRama(categorias, id))),
+  });
+  const marcasVitrina = [...new Set(vitrina.filter((p) => rangoMarca(p) >= 0).map((p) => (p.marca ?? "").trim()))];
 
   // Acceso a WhatsApp desde la primera pantalla: en el celular, el del
   // encabezado queda dentro del menú (auditoría F13-04).
@@ -238,9 +246,10 @@ export default async function HomePage() {
           <div className="mx-auto max-w-contenido px-4 py-12 sm:px-6 sm:py-20 lg:py-28">
             <div className="mb-6 flex items-end justify-between gap-6 sm:mb-8 lg:mb-10">
               <div>
-                <h2 className="font-display text-seccion text-navy-500">En la tienda hoy</h2>
+                <h2 className="font-display text-seccion text-navy-500">Nuestros favoritos</h2>
                 <p className="mt-2 text-sm font-light text-navy-400">
-                  Disponible hoy en la tienda.
+                  Coches, ropa navideña, juguetes y lo mejor para gatos
+                  {marcasVitrina.length ? `, de marcas como ${marcasVitrina.slice(0, 3).join(", ")}` : ""}. Todo disponible hoy.
                 </p>
               </div>
               <Link href="/catalogo" className={enlaceSecundario}>

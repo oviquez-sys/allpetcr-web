@@ -103,3 +103,46 @@ describe("armarVitrina", () => {
     expect(armarVitrina(disponibles, 3)).toEqual(armarVitrina(disponibles, 3));
   });
 });
+
+describe("armarVitrina — temas y marcas destacadas", () => {
+  const hoy = new Date(2026, 11, 12);
+  it("intercala coche, marca, ropa navideña, gato y juguete, y no lo barato sin marca", () => {
+    const disponibles = [
+      p("BARATO", { nombre: "Pelota", precio_venta: 500 }),
+      p("COCHE", { nombre: "Cochecito para mascotas", precio_venta: 58000 }),
+      p("RW1", { nombre: "Arnés Front Range", marca: "Ruffwear", precio_venta: 28900 }),
+      p("NAV", { nombre: "Suéter navideño de reno", precio_venta: 2990 }),
+      p("GATO", { nombre: "Rascador", mascota: "Gato", precio_venta: 9000 }),
+      p("JUG", { nombre: "KONG Classic", marca: "KONG", categoria_id: 7, precio_venta: 12000 }),
+    ];
+    const v = armarVitrina(disponibles, 5, { dia: 0, hoy, idsJuguetes: new Set([7]) });
+    expect(v.map((x) => x.sku)).toEqual(["COCHE", "RW1", "NAV", "GATO", "JUG"]);
+  });
+
+  it("fuera de temporada no hay ropa navideña: ese lugar lo toma una marca", () => {
+    const disponibles = [
+      p("NAV", { nombre: "Suéter navideño", precio_venta: 2990 }),
+      p("RW1", { nombre: "Arnés", marca: "Ruffwear" }),
+      p("ZD1", { nombre: "Collar", marca: "Zee.Dog" }),
+    ];
+    const v = armarVitrina(disponibles, 2, { dia: 0, hoy: new Date(2026, 2, 1) });
+    expect(v.map((x) => x.sku)).toEqual(["RW1", "ZD1"]);
+  });
+
+  it("los destacados a mano del ERP siguen yendo primero", () => {
+    const disponibles = [
+      p("RW1", { nombre: "Arnés", marca: "Ruffwear" }),
+      p("DEST", { nombre: "Elegido", destacado_home: true, orden_home: 1 }),
+    ];
+    expect(armarVitrina(disponibles, 2, { dia: 0, hoy }).map((x) => x.sku)).toEqual(["DEST", "RW1"]);
+  });
+
+  it("cambia el producto elegido según el día", () => {
+    const disponibles = [
+      p("C1", { nombre: "Cochecito uno", precio_venta: 3 }),
+      p("C2", { nombre: "Cochecito dos", precio_venta: 2 }),
+    ];
+    expect(armarVitrina(disponibles, 1, { dia: 0, hoy })[0].sku).toBe("C1");
+    expect(armarVitrina(disponibles, 1, { dia: 1, hoy })[0].sku).toBe("C2");
+  });
+});
