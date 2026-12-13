@@ -224,15 +224,16 @@ export default async function HomePage() {
           por qué comprarle a AllPet aunque no espere la segunda lámina. La
           promesa de entrega sale de lib/negocio.ts, igual que en todo el sitio. */}
       <section aria-label="Por qué comprarnos" className="border-t border-crema-300 bg-crema-50">
-        <ul className="mx-auto grid max-w-contenido gap-x-8 gap-y-2.5 px-4 py-4 text-[13.5px] leading-snug text-navy-500 sm:grid-cols-3 sm:px-6">
+        <ul className="mx-auto grid max-w-contenido gap-x-8 gap-y-1.5 px-4 py-3 text-[13px] leading-snug text-navy-500 sm:grid-cols-3 sm:gap-y-2.5 sm:py-4 sm:px-6 sm:text-[13.5px]">
           {[
-            `${negocio.entrega.corta} si pedís antes de las 4 p.m.`,
-            `Retiro gratis en la tienda: ${negocio.direccion.linea}`,
-            "Pagás hasta que confirmemos tu pedido",
-          ].map((t) => (
+            { t: `${negocio.entrega.corta} si pedís antes de las 4 p.m.`, extra: "" },
+            // La dirección solo en compu: en el celular alarga la franja.
+            { t: "Retiro gratis en la tienda", extra: `: ${negocio.direccion.linea}` },
+            { t: "Pagás hasta que confirmemos tu pedido", extra: "" },
+          ].map(({ t, extra }) => (
             <li key={t} className="flex items-start gap-2">
               <svg className="mt-0.5 h-4 w-4 shrink-0 text-dorado-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-              <span>{t}</span>
+              <span>{t}{extra && <span className="hidden sm:inline">{extra}</span>}</span>
             </li>
           ))}
         </ul>
@@ -243,20 +244,20 @@ export default async function HomePage() {
           categorías con foto. Antes había además tres fotos grandes
           (Perros, Gatos, Alimentos) que repetían lo mismo. */}
       <section className="border-t border-crema-300 bg-white">
-        <div className="mx-auto max-w-contenido px-4 py-10 sm:px-6 lg:py-14">
-          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+        <div className="mx-auto max-w-contenido px-4 py-8 sm:px-6 sm:py-10 lg:py-14">
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 sm:gap-y-4">
             <h2 className="font-display text-seccion text-navy-500">¿Qué andás buscando?</h2>
             <div className="flex flex-wrap gap-2">
               {entradas.map((e) => (
                 <Link key={e.clave} href={e.href}
-                  className="inline-flex h-11 items-center gap-2 rounded-full border border-crema-400 bg-white px-5 text-sm font-medium text-navy-500 transition-colors hover:border-navy-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2">
+                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-crema-400 bg-white px-4 text-[13px] font-medium sm:h-11 sm:gap-2 sm:px-5 sm:text-sm text-navy-500 transition-colors hover:border-navy-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2">
                   {e.titulo}
-                  <span className="text-xs font-normal tabular-nums text-navy-400">{e.total}</span>
+                  <span className="hidden text-xs font-normal tabular-nums text-navy-400 sm:inline">{e.total}</span>
                 </Link>
               ))}
             </div>
           </div>
-          <div className="mt-8">
+          <div className="mt-6 sm:mt-8">
             <CategoriasConFoto categorias={categoriasFoto} />
           </div>
         </div>
@@ -265,20 +266,25 @@ export default async function HomePage() {
       {/* ── 3. EN LA TIENDA HOY ─────────────────────────────────────────── */}
       {vitrina.length > 0 && (
         <section className="bg-crema-100">
-          <div className="mx-auto max-w-contenido px-4 py-12 sm:px-6 sm:py-20 lg:py-28">
-            <div className="mb-6 flex items-end justify-between gap-6 sm:mb-8 lg:mb-10">
+          <div className="mx-auto max-w-contenido px-4 py-9 sm:px-6 sm:py-20 lg:py-28">
+            <div className="mb-5 flex items-end justify-between gap-6 sm:mb-8 lg:mb-10">
               <div>
                 <h2 className="font-display text-seccion text-navy-500">Nuestros favoritos</h2>
-                <p className="mt-2 text-sm font-light text-navy-400">
+                <p className="mt-2 hidden text-sm font-light text-navy-400 sm:block">
                   Coches, ropa navideña, juguetes y lo mejor para gatos
                   {marcasVitrina.length ? `, de marcas como ${marcasVitrina.slice(0, 3).join(", ")}` : ""}. Todo disponible hoy.
                 </p>
               </div>
-              <Link href="/catalogo" className={enlaceSecundario}>
+              <Link href="/catalogo" className={`hidden sm:inline-flex ${enlaceSecundario}`}>
                 Ver todo el catálogo
               </Link>
             </div>
             <CarruselProductos productos={vitrina} nombrePorId={nombrePorId} />
+            {/* En el celular el botón va al final de la grilla, a todo lo ancho. */}
+            <Link href="/catalogo"
+              className="mt-7 flex h-12 items-center justify-center rounded-full border border-navy-500 text-sm font-medium text-navy-500 transition-colors hover:bg-navy-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 sm:hidden">
+              Ver todo el catálogo
+            </Link>
           </div>
         </section>
       )}
@@ -301,17 +307,17 @@ export default async function HomePage() {
           pasarela tiene que explicar su mecánica o el visitante asume que
           está rota. Franja compacta: tres pasos en una línea. */}
       <section className="border-t border-crema-300">
-        <div className="mx-auto grid max-w-contenido gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_3fr] lg:items-start lg:gap-16 lg:py-16">
+        <div className="mx-auto grid max-w-contenido gap-5 px-4 py-9 sm:gap-8 sm:px-6 sm:py-14 lg:grid-cols-[1fr_3fr] lg:items-start lg:gap-16 lg:py-16">
           <div>
             <h2 className="font-display text-headline text-navy-500">Comprar es fácil</h2>
             <Link href="/envios" className={`mt-1 ${enlaceSecundario}`}>
               Envíos y retiro
             </Link>
           </div>
-          <ol className="grid gap-6 sm:grid-cols-3 sm:gap-8">
+          <ol className="grid gap-4 sm:grid-cols-3 sm:gap-8">
             {pasos.map((p) => (
-              <li key={p.n} className="flex gap-4">
-                <span className="font-display text-headline leading-none text-dorado-700" aria-hidden="true">
+              <li key={p.n} className="flex gap-3 sm:gap-4">
+                <span className="w-6 shrink-0 font-display text-[1.7rem] leading-none text-dorado-700 sm:w-auto sm:text-headline" aria-hidden="true">
                   {p.n}
                 </span>
                 <div>

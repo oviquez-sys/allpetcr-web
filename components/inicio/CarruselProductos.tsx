@@ -22,9 +22,11 @@ export default function CarruselProductos({
   nombrePorId: Map<number, string>;
 }) {
   return (
-    <ul className="sin-barra -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 sm:-mx-6 sm:gap-4 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-x-5 lg:gap-y-12 lg:overflow-visible lg:px-0 lg:pb-0">
+    // 13/12/2026 (pedido de Oscar): en el celular ya no se desliza de lado;
+    // grilla de 2 columnas con todo a la vista, igual que el catálogo.
+    <ul className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-12">
       {productos.map((p) => (
-        <li key={p.sku} className="w-[42%] shrink-0 snap-start sm:w-[30%] lg:w-auto">
+        <li key={p.sku} className="min-w-0">
           <TarjetaProducto
             producto={p}
             diferida={false}

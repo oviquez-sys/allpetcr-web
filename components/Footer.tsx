@@ -49,9 +49,11 @@ export default function Footer() {
   return (
     <footer className="superficie-navy-plana pb-20 text-crema-200 lg:pb-0">
       <div className="franja-dorada" aria-hidden="true" />
-      <div className="mx-auto max-w-contenido px-6 py-16">
-        <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
-          <div>
+      <div className="mx-auto max-w-contenido px-6 py-10 sm:py-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-9 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+          {/* Celular: la marca y los datos a todo lo ancho; los enlaces en dos
+              columnas para que el pie no ocupe tres pantallas (13/12/2026). */}
+          <div className="col-span-2 sm:col-span-1">
             {/* Sobre navy, el azul del logo desaparecería y el dorado solo
                 quedaría flotando. La versión monocroma resuelve el contraste
                 sin inventar una variante de marca que no existe. */}
@@ -100,7 +102,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <p className="mt-12 border-t border-navy-400/40 pt-6 text-xs text-navy-200">
+        <p className="mt-8 border-t border-navy-400/40 pt-6 text-xs text-navy-200 sm:mt-12">
           {/* 28/10/2026: antes decía "Cédula jurídica 3-102-969361 · 3-102-969361
               Sociedad de Responsabilidad Limitada" (el número dos veces seguidas).
               La razón social ES el número de cédula (sociedad numerada). */}

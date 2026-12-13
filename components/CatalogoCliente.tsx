@@ -345,37 +345,60 @@ export default function CatalogoCliente({
           una sola línea que se queda pegada debajo del encabezado al bajar.
           Antes, título, botón de filtros, conteo y orden ocupaban casi tres
           cuartos de la primera pantalla. */}
+      {/* 13/12/2026 (pedido de Oscar: nada que deslizar de lado en el
+          celular): la fila de botones de categorías se cambió por una lista
+          desplegable aquí, y «Filtrar» quedó como ícono para que todo quepa
+          en una línea. El conteo pasó debajo del título. */}
+      <p role="status" aria-atomic="true" className="mt-1 text-[12.5px] tabular-nums text-navy-400 md:hidden">
+        {items.length} {items.length === 1 ? "producto" : "productos"}
+      </p>
       <div className="sticky top-[var(--alto-encabezado,64px)] z-30 -mx-4 mt-3 border-b border-crema-300 bg-white/95 px-4 py-2 backdrop-blur md:hidden">
         <div className="flex items-center gap-2">
           <button
             type="button"
             aria-expanded={filtrosAbiertos}
             aria-controls="filtros-catalogo"
+            aria-label={`Filtrar${cantidadFiltros ? ` (${cantidadFiltros} activos)` : ""}`}
             onClick={() => setFiltrosAbiertos(true)}
-            className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium ${
+            className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-full border ${
               cantidadFiltros ? "border-navy-500 bg-navy-500 text-crema-100" : "border-navy-500 bg-white text-navy-500"
             }`}
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>
-            Filtrar{cantidadFiltros ? ` (${cantidadFiltros})` : ""}
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>
+            {cantidadFiltros > 0 && (
+              <span className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-dorado-500 px-1 text-[10px] font-bold text-navy-900">{cantidadFiltros}</span>
+            )}
           </button>
-          <label className="relative inline-flex h-10 min-w-0 items-center rounded-full border border-crema-500 bg-white pl-4 pr-9 text-sm text-navy-500">
+          {categoriasConProductos.length > 1 && (
+            <label className="relative inline-flex h-10 min-w-0 flex-1 items-center rounded-full border border-crema-500 bg-white pl-3.5 pr-8 text-[13px] text-navy-500">
+              <span className="sr-only">Categoría</span>
+              <select
+                value={catsElegidas.length === 1 ? String(catsElegidas[0]) : ""}
+                onChange={(e) => elegirSoloCategoria(e.target.value ? Number(e.target.value) : null)}
+                className="w-full min-w-0 appearance-none truncate bg-transparent outline-none"
+              >
+                <option value="">Categoría: todas</option>
+                {categoriasConProductos.map((c) => (
+                  <option key={c.id} value={c.id}>{c.nombre}</option>
+                ))}
+              </select>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="pointer-events-none absolute right-3" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </label>
+          )}
+          <label className="relative inline-flex h-10 min-w-0 flex-1 items-center rounded-full border border-crema-500 bg-white pl-3.5 pr-8 text-[13px] text-navy-500">
             <span className="sr-only">Ordenar</span>
             <select
               value={orden}
               onChange={(e) => setOrden(e.target.value as Orden)}
               className="w-full min-w-0 appearance-none truncate bg-transparent outline-none"
             >
-              <option value="relevancia">Disponibles primero</option>
-              <option value="precio-asc">Más baratos primero</option>
-              <option value="precio-desc">Más caros primero</option>
+              <option value="relevancia">Disponibles</option>
+              <option value="precio-asc">Más baratos</option>
+              <option value="precio-desc">Más caros</option>
               <option value="nombre">De la A a la Z</option>
             </select>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="pointer-events-none absolute right-3.5" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="pointer-events-none absolute right-3" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </label>
-          <p role="status" aria-atomic="true" className="ml-auto shrink-0 text-xs tabular-nums text-navy-400">
-            {items.length} {items.length === 1 ? "producto" : "productos"}
-          </p>
         </div>
       </div>
 
@@ -555,33 +578,12 @@ export default function CatalogoCliente({
               encabezados de lectores de pantalla. No cambia nada visible. */}
           <h2 className="sr-only">Resultados</h2>
 
-          {/* Categorías a un toque en el celular (28/10/2026): antes había
-              que abrir «Buscar y filtrar» para elegir una. Fila que se
-              desliza de lado; en tablet y compu ya están en la columna. */}
-          {categoriasConProductos.length > 1 && (
-            <nav aria-label="Categorías" className="-mx-4 mb-4 md:hidden">
-              <ul className="flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                <li>
-                  <Chip activo={catsElegidas.length === 0} onClick={() => elegirSoloCategoria(null)}>
-                    Todo
-                  </Chip>
-                </li>
-                {categoriasConProductos.map((c) => (
-                  <li key={c.id}>
-                    <Chip activo={catsElegidas.length === 1 && catsElegidas[0] === c.id} onClick={() => elegirSoloCategoria(c.id)}>
-                      {c.nombre}
-                    </Chip>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )}
 
           {/* Subcategorías: aparecen solas cuando la categoría elegida las
               tiene bien asignadas en el ERP (lib/filtrosCatalogo.ts). */}
           {raizUnica !== null && subOpciones.length > 0 && (
-            <nav aria-label={`Tipos de ${nombrePorCategoria.get(raizUnica) ?? "producto"}`} className="-mx-4 mb-4 sm:-mx-6 md:mx-0">
-              <ul className="flex gap-2 overflow-x-auto px-4 pb-1 sm:px-6 md:flex-wrap md:overflow-visible md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <nav aria-label={`Tipos de ${nombrePorCategoria.get(raizUnica) ?? "producto"}`} className="mb-4">
+              <ul className="flex flex-wrap gap-1.5 sm:gap-2">
                 <li>
                   <Chip activo={subActiva === null} onClick={() => setSub(null)} suave>
                     Todo {nombrePorCategoria.get(raizUnica)?.toLowerCase()}
@@ -728,7 +730,7 @@ function Chip({
       type="button"
       aria-pressed={activo}
       onClick={onClick}
-      className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2 ${
+      className={`inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-[13px] transition-colors sm:min-h-11 sm:px-4 sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2 ${
         activo
           ? "border-navy-500 bg-navy-500 text-crema-100"
           : suave

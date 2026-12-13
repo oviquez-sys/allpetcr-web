@@ -14,7 +14,7 @@ import { Flecha } from "./BloqueEditorial";
 export default function PortadaTienda({ consultaWa, prioridad = false }: { consultaWa: string | null; prioridad?: boolean }) {
   return (
     <div className="bg-white">
-      <div className="mx-auto grid max-w-contenido items-center gap-5 px-4 pb-14 pt-5 sm:px-6 sm:pb-16 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12 lg:py-14">
+      <div className="mx-auto grid max-w-contenido items-center gap-4 px-4 pb-10 pt-4 sm:gap-5 sm:px-6 sm:pb-16 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12 lg:py-14">
         <div className="relative order-1 aspect-[2/1] overflow-hidden rounded-2xl bg-navy-500 lg:order-2 lg:aspect-[16/10]">
           <Image
             src="/portada/allpet-fachada-heredia.jpg"
@@ -29,10 +29,10 @@ export default function PortadaTienda({ consultaWa, prioridad = false }: { consu
         </div>
 
         <div className="order-2 lg:order-1">
-          <p className="text-label font-medium uppercase tracking-[0.16em] text-dorado-700">
+          <p className="hidden text-label font-medium uppercase tracking-[0.16em] text-dorado-700 sm:block">
             Tienda de perros y gatos · Heredia
           </p>
-          <h1 className="mt-3 font-display text-[2rem] leading-[1.05] text-navy-500 sm:text-[3rem] lg:text-[3.6rem]">
+          <h1 className="font-display text-[1.7rem] leading-[1.08] text-navy-500 sm:mt-3 sm:text-[3rem] lg:text-[3.6rem]">
             Ellos marcan el plan. <span className="block text-navy-400">Nosotros te lo llevamos.</span>
           </h1>
           {/* En celular va corta para que esta vista mida casi lo mismo que la
@@ -44,10 +44,10 @@ export default function PortadaTienda({ consultaWa, prioridad = false }: { consu
             Cientos de productos de marcas como Hill&apos;s, NutriSource, Ruffwear y Zee.Dog. Pedí antes de las
             4 p.m. y te llega hoy en Heredia, o retiralo gratis en la tienda.
           </p>
-          <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3 sm:mt-6">
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-6 sm:gap-x-7">
             <Link
               href="/catalogo"
-              className="inline-flex items-center gap-2.5 rounded-full bg-navy-500 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-navy-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2"
+              className="inline-flex items-center gap-2.5 rounded-full bg-navy-500 px-6 py-3 text-sm sm:px-7 sm:py-3.5 font-medium text-white transition-colors hover:bg-navy-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2"
             >
               Comprar ahora
               <Flecha className="h-4 w-4" />
@@ -59,7 +59,8 @@ export default function PortadaTienda({ consultaWa, prioridad = false }: { consu
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center rounded text-sm font-medium text-navy-500 underline decoration-crema-500 underline-offset-[6px] hover:decoration-navy-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500"
               >
-                Preguntanos por WhatsApp
+                <span className="sm:hidden">WhatsApp</span>
+                <span className="hidden sm:inline">Preguntanos por WhatsApp</span>
               </a>
             )}
             <Link

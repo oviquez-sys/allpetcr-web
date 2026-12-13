@@ -406,7 +406,7 @@ export default async function ProductoPage({
             <PreferenciaVariante sku={producto.sku} tipo={preferencia} />
           )}
 
-          <div id="acciones-compra" className="mt-8 flex flex-wrap gap-3">
+          <div id="acciones-compra" className="mt-6 grid gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:gap-3 [&>*]:justify-center [&>*]:text-center">
             {/* Un agotado no se compra: el botón de aviso REEMPLAZA al de
                 comprar, no convive con uno deshabilitado al lado. */}
             {consulta && producto.disponible ? (

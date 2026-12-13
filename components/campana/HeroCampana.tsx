@@ -46,7 +46,7 @@ export default function HeroCampana({
       {/* Una sola ilustración en tres zonas de grilla: arriba (título),
           ilustración y abajo (fecha y botón). En celular van una debajo de
           otra; en escritorio la ilustración ocupa la columna derecha. */}
-      <div className={`mx-auto grid max-w-contenido items-center gap-x-10 px-4 pt-4 ${enPortada ? "pb-12 sm:pb-14 lg:pb-16" : "pb-6 sm:pb-10 lg:pb-12"} [grid-template-areas:'arriba'_'imagen'_'abajo'] sm:px-6 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:grid-rows-[auto_auto] lg:pt-12 lg:[grid-template-areas:'arriba_imagen'_'abajo_imagen']`}>
+      <div className={`mx-auto grid max-w-contenido items-center gap-x-10 px-4 pt-4 ${enPortada ? "pb-10 sm:pb-14 lg:pb-16" : "pb-6 sm:pb-10 lg:pb-12"} [grid-template-areas:'arriba'_'imagen'_'abajo'] sm:px-6 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:grid-rows-[auto_auto] lg:pt-12 lg:[grid-template-areas:'arriba_imagen'_'abajo_imagen']`}>
         <div className="[grid-area:arriba] lg:self-end">
           {/* La fecha del sorteo va arriba, como etiqueta: en un celular chico
               es lo que permite que el botón entre en la primera pantalla. */}
