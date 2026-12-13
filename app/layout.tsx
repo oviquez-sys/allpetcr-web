@@ -32,8 +32,8 @@ const imagenCompartir = {
 };
 
 const descripcion =
-  "Alimento, accesorios e higiene para perros y gatos en Costa Rica. " +
-  "Tienda física, asesoría honesta y precios claros. Retiro en tienda sin costo.";
+  "Tienda de perros y gatos en Heredia: alimento, accesorios e higiene. " +
+  "Entrega hoy en Heredia si pedís antes de las 4 p.m. y envíos a todo el país.";
 
 export const metadata: Metadata = {
   // Sin metadataBase, Next no puede resolver las URLs absolutas que necesitan
@@ -67,6 +67,11 @@ function esquemaNegocio() {
     name: negocio.nombre,
     description: descripcion,
     url: negocio.sitioUrl,
+    // 13/12/2026: logo y foto para Google (el resultado de búsqueda mostraba
+    // un ícono recortado). El logo es el isotipo sobre fondo blanco, sin
+    // cambiarle nada (regla de marca de Oscar).
+    logo: `${negocio.sitioUrl}/marca/allpetcr-logo-512.png`,
+    image: `${negocio.sitioUrl}/portada/allpet-fachada-heredia.jpg`,
     currenciesAccepted: "CRC",
     areaServed: { "@type": "Country", name: "Costa Rica" },
   };
