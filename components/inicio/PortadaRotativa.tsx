@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * PORTADA ROTATIVA (12/12/2026, pedido de Oscar): el sorteo y la tienda
- * comparten un solo bloque que cambia cada 10 segundos.
+ * comparten un solo bloque que cambia cada 5 segundos (antes 10; Oscar, 13/12/2026).
  *
  * Cómo se porta (lo que piden las buenas prácticas de carruseles):
  * - Las vistas se apilan en la misma celda de la grilla: el bloque toma el
@@ -17,7 +17,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
  *   de pantalla, pero su texto sigue en la página (Google lo lee igual).
  */
 export default function PortadaRotativa({
-  vistas, etiquetas, intervalo = 10_000,
+  vistas, etiquetas, intervalo = 5_000,
 }: {
   vistas: ReactNode[];
   etiquetas: string[];

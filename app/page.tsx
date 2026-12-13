@@ -200,7 +200,7 @@ export default async function HomePage() {
   return (
     <>
       {/* ── 0+1. PORTADA ROTATIVA (12/12/2026, pedido de Oscar) ────────────
-          El sorteo y la tienda en un solo bloque que cambia cada 10 s
+          El sorteo y la tienda en un solo bloque que cambia cada 5 s
           (components/inicio/PortadaRotativa.tsx). Antes eran dos bloques
           seguidos —uno crema y otro navy de pantalla completa— y los
           productos quedaban a dos pantallas y media. Desde el 12/12 (revisión
