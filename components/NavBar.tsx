@@ -49,16 +49,6 @@ import type { SeccionNav } from "@/lib/navegacion";
  * negocio sí puede cumplir.
  */
 
-function IconoBuscar({ className = "" }: { className?: string }) {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2" strokeLinecap="round" className={className} aria-hidden="true">
-      <circle cx="11" cy="11" r="7" />
-      <path d="M21 21l-4.3-4.3" />
-    </svg>
-  );
-}
-
 export default function NavBar({ navegacion, fraseManada = null, ofertas = null, campana = "ninguna" }: {
   navegacion: SeccionNav[]; fraseManada?: string | null; ofertas?: ResumenOfertas | null;
   /** Navidad AllPet 2026 (16/11/2026): manda sobre ofertas y La manada. */
@@ -167,12 +157,15 @@ export default function NavBar({ navegacion, fraseManada = null, ofertas = null,
   // con más intención de compra (ver arriba)— pero pierde el botón navy con
   // texto. El envío con Enter ya existía; el botón queda como ícono de 44px
   // para quien toca en vez de teclear. Sigue siendo un <form> GET sin JS.
+  // 15/12/2026 (Oscar: «casi no se ve»): fondo blanco con borde navy de 2px,
+  // lupa a la izquierda y botón navy «Buscar» a la derecha. Antes era gris claro sobre blanco y se perdía.
   const buscador = (id: string) => (
     <form
       action="/catalogo"
       role="search"
-      className="flex items-center gap-2 rounded-full border border-transparent bg-crema-200 py-0.5 pl-4 pr-0.5 transition-colors focus-within:border-navy-200 focus-within:bg-white"
+      className="flex items-center gap-2 rounded-full border-2 border-navy-500 bg-white py-1 pl-4 pr-1 shadow-[0_2px_10px_rgba(9,46,94,0.10)] transition-shadow focus-within:shadow-[0_0_0_4px_rgba(204,149,57,0.35)]"
     >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-navy-500" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
       <label htmlFor={id} className="sr-only">
         Buscar productos
       </label>
@@ -180,15 +173,14 @@ export default function NavBar({ navegacion, fraseManada = null, ofertas = null,
         id={id}
         type="search"
         name="q"
-        placeholder="Buscá una marca o un producto…"
-        className="w-full min-w-0 rounded bg-transparent text-sm text-navy-500 placeholder:text-navy-400 focus-visible:outline-none"
+        placeholder="Buscá productos o marcas"
+        className="h-10 w-full min-w-0 rounded bg-transparent text-[15px] text-navy-500 placeholder:text-navy-400/90 focus-visible:outline-none"
       />
       <button
         type="submit"
-        aria-label="Buscar"
-        className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-navy-500 transition-colors hover:bg-crema-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500"
+        className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-navy-500 px-4 text-sm font-medium text-white transition-colors hover:bg-navy-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dorado-500 focus-visible:ring-offset-2 lg:px-5"
       >
-        <IconoBuscar />
+        Buscar
       </button>
     </form>
   );
@@ -401,7 +393,7 @@ export default function NavBar({ navegacion, fraseManada = null, ofertas = null,
               </ul>
             </nav>
 
-            <div className="ml-auto hidden w-full max-w-xs sm:block lg:max-w-[300px]">{buscador("buscar-esc")}</div>
+            <div className="ml-auto hidden w-full max-w-sm sm:block lg:max-w-[480px] xl:max-w-[580px]">{buscador("buscar-esc")}</div>
 
             <Link
               href="/carrito"
