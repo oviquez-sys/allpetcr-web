@@ -100,7 +100,12 @@ const COCHE = /\bcoche|cochecito/i;
  * ocupa la siguiente marca destacada.
  */
 type Tema = "coche" | "navidad" | "juguete" | "gato" | "gatoCosas" | "marca";
-const PLAN: Tema[] = ["coche", "marca", "navidad", "gato", "juguete", "marca", "navidad", "gatoCosas"];
+// 14/12/2026 (Oscar): la vitrina pasó de 8 a 16 productos; la segunda mitad
+// repite los temas en otro orden para que no queden dos iguales seguidos.
+const PLAN: Tema[] = [
+  "coche", "marca", "navidad", "gato", "juguete", "marca", "navidad", "gatoCosas",
+  "marca", "juguete", "coche", "gato", "marca", "navidad", "juguete", "gatoCosas",
+];
 
 export function armarVitrina(
   disponibles: Producto[],

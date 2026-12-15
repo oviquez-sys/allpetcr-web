@@ -184,7 +184,7 @@ export default async function HomePage() {
   // Ocho, no doce (26/09/2026): dos filas de cuatro en escritorio. Una
   // tercera fila convertía la portada en el catálogo.
   const idsJuguetes = new Set(idsPorNombre(["Juguetes"]).flatMap((id) => idsRama(categorias, id)));
-  const vitrina = armarVitrina(disponibles, 8, {
+  const vitrina = armarVitrina(disponibles, 16, {
     idsJuguetes,
     idsAlimento: new Set(idsAlimento.flatMap((id) => idsRama(categorias, id))),
   });
@@ -280,11 +280,15 @@ export default async function HomePage() {
               </Link>
             </div>
             <CarruselProductos productos={vitrina} nombrePorId={nombrePorId} />
-            {/* En el celular el botón va al final de la grilla, a todo lo ancho. */}
-            <Link href="/catalogo"
-              className="mt-7 flex h-12 items-center justify-center rounded-full border border-navy-500 text-sm font-medium text-navy-500 transition-colors hover:bg-navy-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 sm:hidden">
-              Ver todo el catálogo
-            </Link>
+            {/* Al terminar la vitrina, el acceso a todo el catálogo (14/12/2026,
+                pedido de Oscar): a todo lo ancho en el celular, centrado en compu. */}
+            <div className="mt-8 flex justify-center sm:mt-12">
+              <Link href="/catalogo"
+                className="flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-navy-500 px-8 text-sm font-medium text-white transition-colors hover:bg-navy-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2 sm:w-auto sm:text-[15px]">
+                Ver todos los productos
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </Link>
+            </div>
           </div>
         </section>
       )}
