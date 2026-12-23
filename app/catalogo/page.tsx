@@ -2,6 +2,7 @@ import CatalogoCliente from "@/components/CatalogoCliente";
 import { ESPECIES, type ClaveEspecie } from "@/lib/navegacion";
 import { metadataCatalogo, type ParametrosCatalogo } from "@/lib/catalogoSeo";
 import { getCategoriasPublico, getProductosPublico } from "@/lib/data";
+import { compactarCatalogo } from "@/lib/catalogoLigero";
 
 export async function generateMetadata({
   searchParams,
@@ -102,7 +103,7 @@ export default async function CatalogoPage({
   return (
     <CatalogoCliente
       key={key}
-      productos={productos}
+      catalogo={compactarCatalogo(productos)}
       categorias={categorias}
       busquedaInicial={params.q ?? ""}
       categoriaInicial={params.c ?? ""}

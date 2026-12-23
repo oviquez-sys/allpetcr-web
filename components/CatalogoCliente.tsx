@@ -11,9 +11,11 @@ import { claveMarca, opcionesMarca, opcionesSubcategoria } from "@/lib/filtrosCa
 import { urlWhatsApp } from "@/lib/negocio";
 import type { Categoria, Producto } from "@/lib/types";
 import { enOferta } from "@/lib/ofertas";
+import { expandirCatalogo, type CatalogoCompacto } from "@/lib/catalogoLigero";
 
 interface Props {
-  productos: Producto[];
+  /** Catálogo en formato compacto (ahorra ~60 % del payload inicial); se expande una vez al montar. */
+  catalogo: CatalogoCompacto;
   categorias: Categoria[];
   busquedaInicial?: string;
   categoriaInicial?: string;
@@ -37,7 +39,7 @@ const MARCAS_A_LA_VISTA = 8;
 type Orden = "relevancia" | "precio-asc" | "precio-desc" | "nombre";
 
 export default function CatalogoCliente({
-  productos,
+  catalogo,
   categorias,
   busquedaInicial = "",
   categoriaInicial = "",
@@ -49,6 +51,9 @@ export default function CatalogoCliente({
   subInicial = null,
   ofertasInicial = false,
 }: Props) {
+  // Reconstruye el catálogo completo una sola vez por montaje; desde acá abajo
+  // `productos` es exactamente el mismo arreglo de Producto de siempre.
+  const productos = useMemo(() => expandirCatalogo(catalogo), [catalogo]);
   const [busqueda, setBusqueda] = useState(busquedaInicial);
   const [filtrosAbiertos, setFiltrosAbiertos] = useState(false);
   const [catsElegidas, setCatsElegidas] = useState<number[]>(() => {
