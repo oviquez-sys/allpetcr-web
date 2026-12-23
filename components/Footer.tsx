@@ -84,6 +84,23 @@ export default function Footer() {
               )}
               {!faltante(negocio.horarioTexto) && <p>{negocio.horarioTexto}</p>}
             </address>
+
+            {/* Redes oficiales (23/12/2026): salen de negocio.redes; solo se
+                pintan las que tengan URL cargada. */}
+            {(!faltante(negocio.redes.instagram) || !faltante(negocio.redes.facebook)) && (
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 text-sm font-medium text-white">
+                {!faltante(negocio.redes.instagram) && (
+                  <a href={negocio.redes.instagram} target="_blank" rel="noopener noreferrer" className={enlace}>
+                    Instagram ↗
+                  </a>
+                )}
+                {!faltante(negocio.redes.facebook) && (
+                  <a href={negocio.redes.facebook} target="_blank" rel="noopener noreferrer" className={enlace}>
+                    Facebook ↗
+                  </a>
+                )}
+              </div>
+            )}
           </div>
 
           {columnas.map((col) => (

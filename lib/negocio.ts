@@ -100,8 +100,8 @@ export const negocio = {
   },
 
   redes: {
-    facebook: "",
-    instagram: "",
+    facebook: "https://www.facebook.com/profile.php?id=61595678641879",
+    instagram: "https://www.instagram.com/allpetcr/",
   },
 
   /**
