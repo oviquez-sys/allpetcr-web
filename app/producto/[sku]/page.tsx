@@ -369,6 +369,9 @@ export default async function ProductoPage({
               {formatoColones(producto.precio_venta)}
             </p>
           )}
+          <p className="mt-1.5 text-[13px] text-navy-400">
+            IVA incluido · Pagás con SINPE Móvil, tarjeta (link seguro Greenpay) o efectivo al confirmar tu pedido
+          </p>
 
           {/* El estado no se comunica SOLO por color (WCAG 1.4.1): el punto
               acompaña al texto, no lo sustituye. Y no usa el dorado de marca:
@@ -446,13 +449,14 @@ export default async function ProductoPage({
             </li>
             <li className="flex items-start gap-2.5">
               <IconoConfianza tipo="envio" />
-              <span>Te llega hoy en Heredia si pedís antes de las 4 p.m. {negocio.entrega.resto}.</span>
+              <span>Te llega hoy en Heredia si pedís antes de las 4 p.m.</span>
             </li>
             <li className="flex items-start gap-2.5">
               <IconoConfianza tipo="pago" />
-              <span>Pagás hasta que confirmemos tu pedido</span>
+              <span>SINPE Móvil, tarjeta o efectivo al confirmar</span>
             </li>
           </ul>
+          <p className="mt-2.5 text-xs leading-relaxed text-navy-400">{negocio.entrega.resto}.</p>
 
           <dl className="mt-10 divide-y divide-crema-400 border-t border-crema-400 text-sm">
             <div className="flex justify-between py-3">

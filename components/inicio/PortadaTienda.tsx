@@ -35,10 +35,11 @@ export default function PortadaTienda({ consultaWa, prioridad = false }: { consu
           <h1 className="font-display text-[1.7rem] leading-[1.08] text-navy-500 sm:mt-3 sm:text-[3rem] lg:text-[3.6rem]">
             Ellos marcan el plan. <span className="block text-navy-400">Nosotros te lo llevamos.</span>
           </h1>
-          {/* En celular va corta para que esta vista mida casi lo mismo que la
-              del sorteo y la portada no salte al rotar. */}
+          {/* En celular dice la promesa completa (entrega + retiro gratis):
+              la versión anterior solo mencionaba una y dejaba a oscuras el
+              beneficio de recoger sin costo. */}
           <p className="mt-2 max-w-md text-[15px] leading-relaxed text-navy-400 sm:hidden">
-            Pedí antes de las 4 p.m. y te llega hoy en Heredia.
+            Entrega hoy en Heredia si pedís antes de las 4 p.m., o retiralo gratis en tienda.
           </p>
           <p className="mt-4 hidden max-w-md text-[17px] leading-relaxed text-navy-400 sm:block">
             Cientos de productos de marcas como Hill&apos;s, NutriSource, Ruffwear y Zee.Dog. Pedí antes de las
@@ -57,8 +58,11 @@ export default function PortadaTienda({ consultaWa, prioridad = false }: { consu
                 href={consultaWa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center rounded text-sm font-medium text-navy-500 underline decoration-crema-500 underline-offset-[6px] hover:decoration-navy-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-crema-400 bg-white px-4 text-sm font-medium text-navy-500 transition-colors hover:border-navy-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 sm:border-0 sm:bg-transparent sm:px-0 sm:underline sm:decoration-crema-500 sm:underline-offset-[6px] sm:hover:decoration-navy-500"
               >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-[#25D366] sm:text-navy-500" aria-hidden="true">
+                  <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20.5l1.6-4.6A8.4 8.4 0 1 1 21 11.5Z" />
+                </svg>
                 <span className="sm:hidden">WhatsApp</span>
                 <span className="hidden sm:inline">Preguntanos por WhatsApp</span>
               </a>
@@ -70,6 +74,12 @@ export default function PortadaTienda({ consultaWa, prioridad = false }: { consu
               Cómo llegar a la tienda
             </Link>
           </div>
+          {/* Métodos de pago a la vista desde el primer bloque: antes solo se
+              descubrían al final del checkout («tarjeta» solo aparecía tras
+              armar el pedido). Texto igual al que confirma el checkout. */}
+          <p className="mt-3 text-[13px] leading-snug text-navy-400">
+            Pagás al confirmar por <strong className="font-medium text-navy-500">SINPE Móvil, tarjeta</strong> (link seguro) o <strong className="font-medium text-navy-500">efectivo</strong>. IVA incluido.
+          </p>
         </div>
       </div>
     </div>

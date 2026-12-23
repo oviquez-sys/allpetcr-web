@@ -101,6 +101,13 @@ function esquemaNegocio() {
       closes: h.cierra,
     }));
   }
+  // Datos de pago y enlace a Maps verificados (ayudan a Google a entender la
+  // tienda local; los métodos de pago son los mismos del checkout).
+  base.priceRange = "₡";
+  base.paymentAccepted = "SINPE Móvil, tarjeta de crédito/débito, efectivo";
+  if (!faltante(negocio.resenasUrl)) base.hasMap = negocio.resenasUrl;
+  const redes = [negocio.redes.instagram, negocio.redes.facebook].filter((u) => typeof u === "string" && u.trim().length > 0);
+  if (redes.length > 0) base.sameAs = redes;
   return base;
 }
 

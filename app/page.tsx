@@ -63,7 +63,7 @@ export const metadata = { alternates: { canonical: "/" } };
  */
 
 const pasos = [
-  { n: "1", titulo: "Elegí tus productos", texto: "Sin crear cuenta y sin tarjeta." },
+  { n: "1", titulo: "Elegí tus productos", texto: "Sin crear cuenta. Aceptamos SINPE Móvil, tarjeta y efectivo." },
   { n: "2", titulo: "Te escribimos por WhatsApp", texto: "Confirmamos que hay y el total antes de que pagués." },
   { n: "3", titulo: "Te llega o lo recogés", texto: "Entrega hoy en Heredia si pedís antes de las 4 p.m. Al resto del país, por Uber Flash o Correos de Costa Rica. O retiro gratis en la tienda." },
 ];
@@ -229,7 +229,7 @@ export default async function HomePage() {
             { t: `${negocio.entrega.corta} si pedís antes de las 4 p.m.`, extra: "" },
             // La dirección solo en compu: en el celular alarga la franja.
             { t: "Retiro gratis en la tienda", extra: `: ${negocio.direccion.linea}` },
-            { t: "Pagás hasta que confirmemos tu pedido", extra: "" },
+            { t: "Pagás al confirmar: SINPE Móvil, tarjeta o efectivo", extra: "" },
           ].map(({ t, extra }) => (
             <li key={t} className="flex items-start gap-2">
               <svg className="mt-0.5 h-4 w-4 shrink-0 text-dorado-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>

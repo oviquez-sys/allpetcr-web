@@ -1,16 +1,29 @@
 import CatalogoCliente from "@/components/CatalogoCliente";
 import { ESPECIES, type ClaveEspecie } from "@/lib/navegacion";
+import { metadataCatalogo, type ParametrosCatalogo } from "@/lib/catalogoSeo";
 import { getCategoriasPublico, getProductosPublico } from "@/lib/data";
 
-export const metadata = {
-  // Sin sufijo manual: app/layout.tsx ya agrega " | AllPetcr.com" vía su template.
-  // Escribirlo acá también duplicaba el sufijo en la pestaña y en resultados
-  // de búsqueda ("Catálogo | AllPetcr.com | AllPet").
-  title: "Catálogo",
-  alternates: { canonical: "/catalogo" },
-  description:
-    "Juguetes, collares, camas e higiene para perros y gatos en Costa Rica. Buscá y filtrá por categoría y disponibilidad. Retiro en tienda sin costo.",
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<ParametrosCatalogo>;
+}) {
+  const [params, categorias, productos] = await Promise.all([
+    searchParams,
+    getCategoriasPublico(),
+    getProductosPublico(),
+  ]);
+  const m = metadataCatalogo(params, categorias, productos);
+  return {
+    // Sin sufijo manual: app/layout.tsx agrega " | AllPetcr.com" vía template.
+    title: m.title,
+    description: m.description,
+    alternates: { canonical: m.canonical },
+    // Búsquedas y combinaciones arbitrarias: canonical a /catalogo (sin mezclar
+    // noindex, para que Google siga rastreando los enlaces dentro de la página).
+    ...(m.indexable ? { robots: { index: true, follow: true } } : {}),
+  };
+}
 
 /**
  * Parámetros que entiende el catálogo:
@@ -37,7 +50,7 @@ export const metadata = {
 export default async function CatalogoPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; c?: string; cats?: string; para?: string; orden?: string; disponibles?: string; marca?: string; sub?: string; ofertas?: string }>;
+  searchParams: Promise<ParametrosCatalogo>;
 }) {
   const [productos, categorias, params] = await Promise.all([
     getProductosPublico(),

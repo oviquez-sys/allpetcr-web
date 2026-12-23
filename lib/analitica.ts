@@ -12,9 +12,14 @@
  *   - no se carga ningún script de medición,
  *   - la política de seguridad (CSP) no abre nada para Cloudflare,
  *   - la política de privacidad sigue diciendo que no se usa analítica.
- * Al ponerlo, las tres cosas cambian juntas en la misma publicación.
+ *
+ * Se puede definir sin editar código con la variable de entorno
+ * NEXT_PUBLIC_CF_ANALYTICS_TOKEN (en DigitalOcean → App → Settings →
+ * App-Level Environment Variables, marcada para build y run), o pegando el
+ * valor abajo. Al activarlo, recordá actualizar FECHA_ANALITICA para que la
+ * política de privacidad muestre la fecha real de inicio de medición.
  */
-export const TOKEN_ANALITICA = "";
+export const TOKEN_ANALITICA = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN?.trim() ?? "";
 
 export const analiticaActiva = TOKEN_ANALITICA.trim().length > 0;
 

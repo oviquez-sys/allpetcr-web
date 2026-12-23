@@ -3,24 +3,30 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
- * PORTADA ROTATIVA (12/12/2026, pedido de Oscar): el sorteo y la tienda
- * comparten un solo bloque que cambia cada 5 segundos (antes 10; Oscar, 13/12/2026).
+ * PORTADA ROTATIVA: el sorteo, la tienda y el paseo comparten un solo bloque
+ * que la persona cambia con los puntos de abajo.
  *
- * Cómo se porta (lo que piden las buenas prácticas de carruseles):
+ * Auditoría CRO/velocidad (diciembre 2026): se DESACTIVA el cambio automático
+ * por defecto (`intervalo = 0`; se puede reactivar pasando milisegundos).
+ * Por qué: con autoplay cada 5 s, el LCP móvil medido en producción subía a
+ * ~7,5 s (Google pide <2,5 s) porque el carrusel seguía pintando láminas
+ * nuevas; además contradecía DESIGN.md («no autoplay carousel») y durante
+ * la transición de 700 ms se veían dos títulos y dos botones superpuestos.
+ *
+ * Cómo se porta (buenas prácticas de carruseles):
  * - Las vistas se apilan en la misma celda de la grilla: el bloque toma el
  *   alto de la más alta y la página no salta al cambiar.
- * - Se detiene mientras el mouse está encima, mientras algo adentro tiene el
- *   foco (alguien está por tocar un botón) y para siempre si la persona elige
- *   una vista con los puntos: decidió qué quiere ver.
- * - Quien pidió menos movimiento en su teléfono no ve el cambio automático.
- * - La vista que no se ve queda `inert`: no recibe foco ni la lee un lector
- *   de pantalla, pero su texto sigue en la página (Google lo lee igual).
+ * - Los puntos van en flujo normal debajo de la lámina (no en `absolute`),
+ *   para que nunca tapen botones ni texto en pantallas chicas.
+ * - La vista que no se ve queda `inert` y `aria-hidden`: no recibe foco ni la
+ *   lee un lector de pantalla, pero su texto sigue en el HTML (Google lo lee).
  */
 export default function PortadaRotativa({
-  vistas, etiquetas, intervalo = 5_000,
+  vistas, etiquetas, intervalo = 0,
 }: {
   vistas: ReactNode[];
   etiquetas: string[];
+  /** Milisegundos para rotar solo; 0 (por defecto) = solo cambio manual. */
   intervalo?: number;
 }) {
   const [activa, setActiva] = useState(0);
@@ -39,7 +45,7 @@ export default function PortadaRotativa({
   }, []);
 
   useEffect(() => {
-    if (vistas.length < 2 || pausa || elegida || quieto) return;
+    if (intervalo <= 0 || vistas.length < 2 || pausa || elegida || quieto) return;
     const t = window.setTimeout(() => setActiva((i) => (i + 1) % vistas.length), intervalo);
     return () => window.clearTimeout(t);
   }, [activa, pausa, elegida, quieto, vistas.length, intervalo]);
@@ -65,7 +71,8 @@ export default function PortadaRotativa({
             aria-roledescription="vista"
             aria-label={`${i + 1} de ${vistas.length}: ${etiquetas[i] ?? ""}`}
             inert={i !== activa}
-            className={`flex flex-col justify-start transition lg:justify-center-opacity duration-700 ease-out [grid-area:1/1] motion-reduce:transition-none ${
+            aria-hidden={i !== activa}
+            className={`flex flex-col justify-start transition-opacity duration-700 ease-out [grid-area:1/1] lg:justify-center motion-reduce:transition-none ${
               i === activa ? "relative z-10 opacity-100" : "pointer-events-none opacity-0"
             }`}
           >
@@ -74,7 +81,7 @@ export default function PortadaRotativa({
         ))}
       </div>
 
-      <div className="absolute inset-x-0 bottom-3 z-20 flex justify-center gap-2 sm:bottom-5">
+      <div className="flex justify-center gap-1 bg-white pb-4 pt-1 sm:pb-5">
         {vistas.map((_, i) => (
           <button
             key={i}
@@ -82,7 +89,7 @@ export default function PortadaRotativa({
             onClick={() => { setActiva(i); setElegida(true); }}
             aria-label={`Ver ${etiquetas[i] ?? `vista ${i + 1}`}`}
             aria-current={i === activa}
-            className="group flex h-8 items-center px-1 focus-visible:outline-none"
+            className="group flex h-11 min-w-11 items-center justify-center px-1 focus-visible:outline-none"
           >
             <span
               className={`block h-2 rounded-full transition-all duration-300 group-focus-visible:ring-2 group-focus-visible:ring-navy-500 group-focus-visible:ring-offset-2 ${

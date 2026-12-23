@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import CarritoCliente from "@/components/CarritoCliente";
-import { getProductos, getProductosPublico } from "@/lib/data";
+import { getProductosPublico } from "@/lib/data";
+import { resumirProductos } from "@/lib/resumenProducto";
 import { leerCampana } from "@/lib/campanaServidor";
 import { estadoCampana } from "@/lib/campana";
 
@@ -13,13 +14,14 @@ export const metadata = {
 export default async function CarritoPage() {
   // Siempre en cada visita: la compilación no tiene ERP (16/11/2026).
   await connection();
-  // El catálogo se pasa completo para resolver el carrito contra los precios
-  // vigentes: lo guardado en el navegador nunca se usa para calcular totales.
-  // 28/10/2026: si el ERP no responde, el carrito se sigue viendo con la copia
-  // de hasta 60 s del catálogo (la misma de Inicio y Catálogo) en vez de una
-  // pantalla de error. Mirar el carrito no compromete nada: el checkout vuelve
-  // a verificar precio y existencias contra el ERP en vivo antes de armar el
-  // pedido, y si el ERP sigue caído lo dice ahí.
-  const [productos, campana] = await Promise.all([getProductos().catch(() => getProductosPublico()), leerCampana()]);
-  return <CarritoCliente productos={productos} campanaAbierta={estadoCampana(campana) === "abierta"} />;
+  // 23/12/2026 (auditoría CRO/velocidad): se usa la copia compartida de 60 s
+  // (`getProductosPublico`, stale-while-revalidate) en vez de consultar el ERP
+  // en vivo y bloquear el render. Antes /carrito tardaba 3,5–6 s de TTFB bajo
+  // solo 4 visitas simultáneas y a veces respondía 503. Ver un carrito no
+  // compromete ningún precio: el checkout sigue verificando precio y stock
+  // EN VIVO en /api/checkout antes de armar el pedido de WhatsApp.
+  // Además se pasan objetos recortados (`resumirProductos`) sin descripción
+  // ni etiquetas para bajar el HTML inicial de ~900 KB a menos de la mitad.
+  const [productos, campana] = await Promise.all([getProductosPublico(), leerCampana()]);
+  return <CarritoCliente productos={resumirProductos(productos)} campanaAbierta={estadoCampana(campana) === "abierta"} />;
 }

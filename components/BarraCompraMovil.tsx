@@ -32,17 +32,30 @@ export default function BarraCompraMovil({ producto, idAcciones, consulta }: Pro
 
   useEffect(() => {
     const acciones = document.getElementById(idAcciones);
-    if (!acciones || typeof IntersectionObserver === "undefined") return;
-    const observador = new IntersectionObserver(
-      ([entrada]) => {
-        // Visible solo cuando los botones de la ficha NO se ven y el
-        // cliente ya pasó la foto o todavía no llegó a ellos.
-        setVisible(!entrada.isIntersecting);
-      },
-      { threshold: 0 },
-    );
-    observador.observe(acciones);
-    return () => observador.disconnect();
+    if (!acciones) return;
+    // Visible SOLO cuando el cliente ya pasó los botones de la ficha
+    // (`bottom < 0`, quedaron arriba del borde superior de la pantalla).
+    // Antes bastaba con que NO se vieran (`!isIntersecting`), así que aparecía
+    // también ANTES de llegar a ellos y tapaba la descripción o el título.
+    // Se mide en scroll/resize (y al montar) porque IntersectionObserver con
+    // umbral 0 no dispara cuando pasa de "abajo del viewport" a "arriba del
+    // viewport" sin intersectarlo en el camino (por ejemplo tras un salto).
+    let raf = 0;
+    const medir = () => {
+      raf = 0;
+      setVisible(acciones.getBoundingClientRect().bottom < 0);
+    };
+    const alScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(medir);
+    };
+    medir();
+    window.addEventListener("scroll", alScroll, { passive: true });
+    window.addEventListener("resize", alScroll);
+    return () => {
+      window.removeEventListener("scroll", alScroll);
+      window.removeEventListener("resize", alScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
   }, [idAcciones]);
 
   if (!producto.disponible) return null;

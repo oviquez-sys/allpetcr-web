@@ -3,9 +3,9 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import TarjetaProducto from "@/components/TarjetaProducto";
 import { ESPECIES, esParaEspecie, idsRama, type ClaveEspecie } from "@/lib/navegacion";
-import { coincideProducto, puntajeCoincidencia } from "@/lib/busqueda";
+import { coincideProducto } from "@/lib/busqueda";
 import { presentacionVisible } from "@/lib/formato";
-import { puntajeFicha } from "@/lib/publicacion";
+import { ordenarPorRelevancia } from "@/lib/ordenCatalogo";
 import { agruparTallas } from "@/lib/variantes";
 import { claveMarca, opcionesMarca, opcionesSubcategoria } from "@/lib/filtrosCatalogo";
 import { urlWhatsApp } from "@/lib/negocio";
@@ -223,37 +223,19 @@ export default function CatalogoCliente({
 
   const filtrados = useMemo(() => {
     const term = busquedaDiferida.trim().toLowerCase();
-    let lista = marcas.length ? sinMarca.filter((p) => marcas.includes(claveMarca(p.marca))) : [...sinMarca];
+    const lista = marcas.length ? sinMarca.filter((p) => marcas.includes(claveMarca(p.marca))) : [...sinMarca];
     if (orden === "precio-asc") lista.sort((a, b) => a.precio_venta - b.precio_venta);
     else if (orden === "precio-desc") lista.sort((a, b) => b.precio_venta - a.precio_venta);
     else if (orden === "nombre") lista.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
     else {
-      // Relevancia: lo que se puede comprar hoy va primero. Mostrar agotados
-      // arriba es una de las formas más rápidas de frustrar a un cliente.
-      // Después, las fichas completas (foto, descripción, marca) antes que
-      // las que faltan terminar — ver puntajeFicha en lib/publicacion.ts.
-      // sort es estable: a igual puntaje se conserva el orden del ERP.
-      // Con búsqueda (28/10/2026): entre los disponibles, primero lo que
-      // mejor coincide (la palabra en el NOMBRE pesa más que en la
-      // descripción; ver puntajeCoincidencia en lib/busqueda.ts).
-      const coincidencia = new Map<string, number>();
-      if (term) {
-        for (const p of lista) {
-          coincidencia.set(
-            p.sku,
-            puntajeCoincidencia({ nombre: p.nombre, categorias: categoriasDe(p.categoria_id) }, term),
-          );
-        }
-      }
-      lista.sort(
-        (a, b) =>
-          Number(b.disponible) - Number(a.disponible) ||
-          (coincidencia.get(b.sku) ?? 0) - (coincidencia.get(a.sku) ?? 0) ||
-          puntajeFicha(b) - puntajeFicha(a),
-      );
+      // Destacados / relevancia (23/12/2026): disponibles primero, coincidencia
+      // en nombre cuando hay búsqueda, y en el catálogo abierto intercalado
+      // por categoría raíz para no mostrar un alimento para conejo o 10
+      // arneses iguales seguidos (ver lib/ordenCatalogo.ts).
+      return ordenarPorRelevancia(lista, term, categorias, categoriasDe);
     }
     return lista;
-  }, [sinMarca, marcas, busquedaDiferida, orden, categoriasDe]);
+  }, [sinMarca, marcas, busquedaDiferida, orden, categorias, categoriasDe]);
 
   // Catálogo por bloques de 24, no los 184 de una sola pasada — hallazgo de
   // la auditoría: sin corte, recorrer el catálogo completo (~28.000px) no
@@ -334,7 +316,17 @@ export default function CatalogoCliente({
 
   return (
     <div className="mx-auto max-w-contenido px-4 py-6 sm:px-6 sm:py-12">
-      <h1 className="font-display text-[1.75rem] leading-tight text-navy-500 sm:text-headline">{soloOfertas ? "Ofertas" : especie ? `Productos para ${especie === "perro" ? "perros" : "gatos"}` : "Todo para ellos"}</h1>
+      <h1 className="font-display text-[1.75rem] leading-tight text-navy-500 sm:text-headline">
+        {soloOfertas
+          ? "Ofertas"
+          : catsElegidas.length === 1 && nombrePorCategoria.get(catsElegidas[0])
+            ? especie
+              ? `${nombrePorCategoria.get(catsElegidas[0])} para ${especie === "perro" ? "perros" : "gatos"}`
+              : nombrePorCategoria.get(catsElegidas[0])
+            : especie
+              ? `Productos para ${especie === "perro" ? "perros" : "gatos"}`
+              : "Todo para ellos"}
+      </h1>
       {hayFiltros && <p className="mt-2 text-sm text-navy-400 sm:mt-3">{[busqueda && `Búsqueda: ${busqueda}`, ...catsElegidas.map((id) => nombrePorCategoria.get(id)), subActiva !== null && nombrePorCategoria.get(subActiva), ...marcas.map((m) => nombreMarca.get(m) ?? m), soloDisponibles && "Con existencias"].filter(Boolean).join(" · ")}</p>}
 
       {/* md, no lg: a ~900px (tablet) el panel de filtros a ancho completo
@@ -392,7 +384,7 @@ export default function CatalogoCliente({
               onChange={(e) => setOrden(e.target.value as Orden)}
               className="w-full min-w-0 appearance-none truncate bg-transparent outline-none"
             >
-              <option value="relevancia">Disponibles</option>
+              <option value="relevancia">Destacados</option>
               <option value="precio-asc">Más baratos</option>
               <option value="precio-desc">Más caros</option>
               <option value="nombre">De la A a la Z</option>
@@ -611,7 +603,7 @@ export default function CatalogoCliente({
                 onChange={(e) => setOrden(e.target.value as Orden)}
                 className="rounded-lg border border-crema-400 bg-white px-3 py-1.5 text-sm text-navy-500 outline-none focus:border-navy-300"
               >
-                <option value="relevancia">Disponibles primero</option>
+                <option value="relevancia">Destacados primero</option>
                 <option value="precio-asc">Más baratos primero</option>
                 <option value="precio-desc">Más caros primero</option>
                 <option value="nombre">De la A a la Z</option>
