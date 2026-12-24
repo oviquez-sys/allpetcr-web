@@ -68,8 +68,8 @@ export const negocio = {
     pais: "Costa Rica",
     /** Coordenadas para Google Maps y datos estructurados.
      *  Se obtienen en Google Maps: clic derecho sobre el local → copiar. */
-    lat: null as number | null,
-    lng: null as number | null,
+    lat: 9.9995184 as number | null,
+    lng: -84.1134066 as number | null,
   },
 
   /** Horario en formato schema.org. Mo,Tu,We,Th,Fr,Sa,Su
